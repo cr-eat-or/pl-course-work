@@ -1,0 +1,19 @@
+[  6%] Building C object CMakeFiles/unishop.dir/src/product.c.o
+[ 12%] Building C object CMakeFiles/unishop.dir/src/cart.c.o
+[ 18%] Building C object CMakeFiles/unishop.dir/src/pricing.c.o
+[ 25%] Building C object CMakeFiles/unishop.dir/src/auth.c.o
+[ 31%] Building C object CMakeFiles/unishop.dir/src/order.c.o
+[ 37%] Building C object CMakeFiles/unishop.dir/src/storage.c.o
+[ 43%] Building C object CMakeFiles/unishop.dir/src/files.c.o
+[ 50%] Linking C static library libunishop.a
+[ 50%] Built target unishop
+[ 56%] Building C object CMakeFiles/unishop_cli.dir/src/main.c.o
+[ 62%] Linking C executable unishop_cli
+[ 62%] Built target unishop_cli
+[ 68%] Building C object CMakeFiles/unishop_tests.dir/tests/test_main.c.o
+[ 75%] Building C object CMakeFiles/unishop_tests.dir/tests/minitest.c.o
+[ 81%] Building C object CMakeFiles/unishop_tests.dir/tests/test_catalog.c.o
+[ 87%] Building C object CMakeFiles/unishop_tests.dir/tests/test_account_order.c.o
+[ 93%] Building C object CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.o
+[100%] Linking C executable unishop_tests
+[100%] Built target unishop_tests

@@ -1,4 +1,5 @@
 #include "minitest.h"
+#include "suites.h"
 
 #include "unishop/order.h"
 #include "unishop/storage.h"
@@ -37,5 +38,8 @@ int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
     MT_RUN(test_regular_total);
+    run_catalog_tests();
+    run_account_order_tests();
+    run_storage_files_tests();
     return MT_RESULT();
 }

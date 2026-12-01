@@ -38,7 +38,14 @@ target_link_libraries(unishop_cli PRIVATE unishop)
 
 include(CTest)
 if(BUILD_TESTING)
-    add_executable(unishop_tests tests/test_main.c)
+    add_executable(unishop_tests
+        tests/test_main.c
+        tests/minitest.c
+        tests/test_catalog.c
+        tests/test_account_order.c
+        tests/test_storage_files.c
+    )
+    target_include_directories(unishop_tests PRIVATE tests)
     target_link_libraries(unishop_tests PRIVATE unishop)
     add_test(NAME unishop_tests COMMAND unishop_tests)
 endif()

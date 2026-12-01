@@ -4,8 +4,8 @@
 #include <stdio.h>
 #include <string.h>
 
-static int mt_failures = 0;
-static int mt_tests = 0;
+extern int mt_failures;
+extern int mt_tests;
 
 #define MT_ASSERT_TRUE(expr) do { \
     if (!(expr)) { \

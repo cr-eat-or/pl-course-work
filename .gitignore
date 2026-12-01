@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+._*
+__MACOSX/
+
+# Сборки CMake (build, build-san, build-cov, build-scan, build-fuzz и т.д.)
+build*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+.cache/
+
+# Объектные файлы и бинарники
+*.o
+*.a
+*.so
+*.dylib
+
+# Сырые данные покрытия (готовые отчёты в coverage/ НЕ игнорируем, их сдаём)
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+
+# Дампы и временные файлы отладчиков и Valgrind
+core
+core.*
+vgcore.*
+*.dSYM/
+
+# Редакторы
+.vscode/
+.idea/
+*.swp
+*~

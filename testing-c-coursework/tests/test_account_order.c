@@ -98,7 +98,7 @@ static void test_registration_table(void) {
     static const registration_row_t rows[] = {
         {"eight-valid", "Study123", 1},
         {"seven-short", "Study12", 0},
-        {"no-digit", "abcdefgh", 0},
+        {"no-digit", "abcdefghi", 0},
         {"no-letter", "123456789", 0},
         {"valid-long", "Study1234", 1}
     };

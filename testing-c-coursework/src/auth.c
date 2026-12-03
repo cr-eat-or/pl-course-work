@@ -5,6 +5,23 @@
 #include <stdlib.h>
 #include <string.h>
 
+static int valid_password(const char *password) {
+    int has_letter = 0;
+    int has_digit = 0;
+    if (strlen(password) < 8) {
+        return 0;
+    }
+    for (const unsigned char *p = (const unsigned char *)password; *p; ++p) {
+        if (isalpha(*p)) {
+            has_letter = 1;
+        }
+        if (isdigit(*p)) {
+            has_digit = 1;
+        }
+    }
+    return has_letter && has_digit;
+}
+
 static int normalize_username(const char *username, char *normalized) {
     size_t length = strlen(username);
     if (length == 0 || length >= US_USER_MAX) {
@@ -50,7 +67,7 @@ int us_auth_register(us_auth_t *auth, const char *username, const char *password
                      const char *email) {
     us_user_t *user;
     char normalized[US_USER_MAX];
-    if (!auth || !username || !password || !email || strlen(password) <= 8) {
+    if (!auth || !username || !password || !email || !valid_password(password)) {
         return US_ERR_ARGUMENT;
     }
     if (!normalize_username(username, normalized)) {

@@ -1,8 +1,21 @@
 #include "unishop/auth.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+static int normalize_username(const char *username, char *normalized) {
+    size_t length = strlen(username);
+    if (length == 0 || length >= US_USER_MAX) {
+        return 0;
+    }
+    for (size_t i = 0; i < length; ++i) {
+        normalized[i] = (char)tolower((unsigned char)username[i]);
+    }
+    normalized[length] = '\0';
+    return 1;
+}
 
 static unsigned long weak_hash(const char *text) {
     unsigned long hash = 5381;
@@ -15,8 +28,12 @@ static unsigned long weak_hash(const char *text) {
 
 static us_user_t *find_user(us_auth_t *auth, const char *username) {
     size_t i;
+    char normalized[US_USER_MAX];
+    if (!normalize_username(username, normalized)) {
+        return NULL;
+    }
     for (i = 0; i < auth->count; ++i) {
-        if (strcmp(auth->users[i].username, username) == 0) {
+        if (strcmp(auth->users[i].username, normalized) == 0) {
             return &auth->users[i];
         }
     }
@@ -32,14 +49,18 @@ void us_auth_init(us_auth_t *auth) {
 int us_auth_register(us_auth_t *auth, const char *username, const char *password,
                      const char *email) {
     us_user_t *user;
+    char normalized[US_USER_MAX];
     if (!auth || !username || !password || !email || strlen(password) <= 8) {
+        return US_ERR_ARGUMENT;
+    }
+    if (!normalize_username(username, normalized)) {
         return US_ERR_ARGUMENT;
     }
     if (find_user(auth, username)) {
         return US_ERR_STATE;
     }
     user = &auth->users[auth->count++];
-    strcpy(user->username, username);
+    strcpy(user->username, normalized);
     sprintf(user->password_hash, "%lx", weak_hash(password));
     strcpy(user->email, email);
     user->failed_attempts = 0;

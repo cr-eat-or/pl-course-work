@@ -40,6 +40,7 @@ static void test_normalized_duplicate(void) {
     MT_ASSERT_TRUE(us_auth_register(&auth, "student", "Other1234", "b@example.test") != US_OK);
     MT_ASSERT_INT_EQ(1, auth.count);
     MT_ASSERT_STR_EQ("student", auth.users[0].username);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "STUDENT", "Study1234", 1000));
 }
 
 static void test_reset_token_single_use(void) {

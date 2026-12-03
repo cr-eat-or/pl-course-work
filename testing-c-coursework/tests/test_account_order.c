@@ -52,6 +52,8 @@ static void test_reset_token_single_use(void) {
     MT_ASSERT_INT_EQ(US_OK, us_auth_reset_password(&auth, "student", token, "Newpass123", 1001));
     MT_ASSERT_TRUE(us_auth_reset_password(&auth, "student", token, "Otherpass123", 1002) != US_OK);
     MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "student", "Newpass123", 1003));
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_reset_password(&auth, "student", "", "Otherpass123", 0));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "student", "Newpass123", 1004));
 }
 
 static void test_order_pay_null(void) {

@@ -1,6 +1,241 @@
 #include "minitest.h"
 #include "suites.h"
+#include "unishop/auth.h"
+#include "unishop/order.h"
+
+/* ---------- UNIT ---------- */
+
+static void test_auth_init_empty(void) {
+    us_auth_t auth;
+    auth.count = 1;
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(0, auth.count);
+}
+
+static void test_register_null(void) {
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_register(NULL, "student", "Study1234", "a@example.test"));
+}
+
+static void test_login_valid(void) {
+    us_auth_t auth;
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "student", "Study1234", "a@example.test"));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "student", "Study1234", 1000));
+}
+
+static void test_login_resets_failures(void) {
+    us_auth_t auth;
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "student", "Study1234", "a@example.test"));
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_login(&auth, "student", "wrong", 1000));
+    MT_ASSERT_INT_EQ(1, auth.users[0].failed_attempts);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "student", "Study1234", 1001));
+    MT_ASSERT_INT_EQ(0, auth.users[0].failed_attempts);
+}
+
+static void test_normalized_duplicate(void) {
+    us_auth_t auth;
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "Student", "Study1234", "a@example.test"));
+    MT_ASSERT_TRUE(us_auth_register(&auth, "student", "Other1234", "b@example.test") != US_OK);
+    MT_ASSERT_INT_EQ(1, auth.count);
+    MT_ASSERT_STR_EQ("student", auth.users[0].username);
+}
+
+static void test_reset_token_single_use(void) {
+    us_auth_t auth;
+    char token[US_TOKEN_MAX];
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "student", "Study1234", "a@example.test"));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_issue_reset(&auth, "student", 1000, token, sizeof(token)));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_reset_password(&auth, "student", token, "Newpass123", 1001));
+    MT_ASSERT_TRUE(us_auth_reset_password(&auth, "student", token, "Otherpass123", 1002) != US_OK);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "student", "Newpass123", 1003));
+}
+
+static void test_order_pay_null(void) {
+    MT_ASSERT_TRUE(us_order_pay(NULL) != US_OK);
+}
+
+static void test_order_reservation_rollback(void) {
+    us_product_t first, second;
+    us_cart_t cart;
+    us_order_t order;
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&first, "A", "A", 1000, 5));
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&second, "B", "B", 500, 1));
+    us_cart_init(&cart);
+    MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &first, 2));
+    MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &second, 2));
+    MT_ASSERT_TRUE(us_order_create(&order, 1, "student", &cart, NULL, 0, 0) != US_OK);
+    MT_ASSERT_INT_EQ(5, first.stock);
+    MT_ASSERT_INT_EQ(1, second.stock);
+    MT_ASSERT_INT_EQ(2, cart.count);
+    MT_ASSERT_INT_EQ(2, cart.lines[0].quantity);
+    MT_ASSERT_INT_EQ(2, cart.lines[1].quantity);
+}
+
+/* ---------- TABLE-DRIVEN ---------- */
+
+typedef struct {
+    const char *name;
+    const char *password;
+    int succeeds;
+} registration_row_t;
+
+static void check_registration_row(const registration_row_t *row) {
+    us_auth_t auth;
+    int rc;
+    us_auth_init(&auth);
+    rc = us_auth_register(&auth, "student", row->password, "a@example.test");
+    MT_ASSERT_INT_EQ(row->succeeds, rc == US_OK);
+    MT_ASSERT_INT_EQ(row->succeeds, auth.count);
+}
+
+static void test_registration_table(void) {
+    static const registration_row_t rows[] = {
+        {"eight-valid", "Study123", 1},
+        {"seven-short", "Study12", 0},
+        {"no-digit", "abcdefgh", 0},
+        {"no-letter", "123456789", 0},
+        {"valid-long", "Study1234", 1}
+    };
+    for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); ++i) {
+        int before = mt_failures;
+        check_registration_row(&rows[i]);
+        if (mt_failures != before) fprintf(stderr, "  ^ упала строка таблицы: %s\n", rows[i].name);
+    }
+}
+
+typedef struct {
+    const char *name;
+    int reset;
+    time_t at;
+    int succeeds;
+} time_row_t;
+
+static void check_time_row(const time_row_t *row) {
+    us_auth_t auth;
+    char token[US_TOKEN_MAX];
+    int rc;
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "student", "Study1234", "a@example.test"));
+    if (row->reset) {
+        MT_ASSERT_INT_EQ(US_OK, us_auth_issue_reset(&auth, "student", 1000, token, sizeof(token)));
+        rc = us_auth_reset_password(&auth, "student", token, "Newpass123", row->at);
+    } else {
+        for (int i = 0; i < 5; ++i) {
+            MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_login(&auth, "student", "wrong", 1000));
+        }
+        rc = us_auth_login(&auth, "student", "Study1234", row->at);
+    }
+    MT_ASSERT_INT_EQ(row->succeeds, rc == US_OK);
+}
+
+static void test_auth_time_table(void) {
+    static const time_row_t rows[] = {
+        {"locked-before-end", 0, 1599, 0},
+        {"unlocked-at-end", 0, 1600, 1},
+        {"reset-before-expiry", 1, 1899, 1},
+        {"reset-after-expiry", 1, 1901, 0}
+    };
+    for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); ++i) {
+        int before = mt_failures;
+        check_time_row(&rows[i]);
+        if (mt_failures != before) fprintf(stderr, "  ^ упала строка таблицы: %s\n", rows[i].name);
+    }
+}
+
+typedef struct {
+    const char *name;
+    us_order_status_t initial;
+    int (*operation)(us_order_t *);
+    int succeeds;
+    us_order_status_t final;
+    int stock;
+} transition_row_t;
+
+static void check_transition_row(const transition_row_t *row) {
+    us_product_t product;
+    us_order_t order = {0};
+    int rc;
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "A", "Item", 1000, 5));
+    order.status = row->initial;
+    order.cart.count = 1;
+    order.cart.lines[0].product = &product;
+    order.cart.lines[0].quantity = 2;
+    rc = row->operation(&order);
+    MT_ASSERT_INT_EQ(row->succeeds, rc == US_OK);
+    MT_ASSERT_INT_EQ(row->final, order.status);
+    MT_ASSERT_INT_EQ(row->stock, product.stock);
+}
+
+static void test_order_transitions_table(void) {
+    static const transition_row_t rows[] = {
+        {"new-pay", US_ORDER_NEW, us_order_pay, 1, US_ORDER_PAID, 5},
+        {"new-ship", US_ORDER_NEW, us_order_ship, 0, US_ORDER_NEW, 5},
+        {"new-cancel", US_ORDER_NEW, us_order_cancel, 1, US_ORDER_CANCELLED, 7},
+        {"paid-pay", US_ORDER_PAID, us_order_pay, 0, US_ORDER_PAID, 5},
+        {"paid-ship", US_ORDER_PAID, us_order_ship, 1, US_ORDER_SHIPPED, 5},
+        {"paid-cancel", US_ORDER_PAID, us_order_cancel, 0, US_ORDER_PAID, 5},
+        {"shipped-pay", US_ORDER_SHIPPED, us_order_pay, 0, US_ORDER_SHIPPED, 5},
+        {"shipped-ship", US_ORDER_SHIPPED, us_order_ship, 0, US_ORDER_SHIPPED, 5},
+        {"shipped-cancel", US_ORDER_SHIPPED, us_order_cancel, 0, US_ORDER_SHIPPED, 5},
+        {"cancelled-pay", US_ORDER_CANCELLED, us_order_pay, 0, US_ORDER_CANCELLED, 5},
+        {"cancelled-ship", US_ORDER_CANCELLED, us_order_ship, 0, US_ORDER_CANCELLED, 5},
+        {"cancelled-cancel", US_ORDER_CANCELLED, us_order_cancel, 0, US_ORDER_CANCELLED, 5}
+    };
+    for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); ++i) {
+        int before = mt_failures;
+        check_transition_row(&rows[i]);
+        if (mt_failures != before) fprintf(stderr, "  ^ упала строка таблицы: %s\n", rows[i].name);
+    }
+}
+
+/* ---------- INTEGRATION ---------- */
+
+static void test_integration_register_login_reset_login(void) {
+    us_auth_t auth;
+    char token[US_TOKEN_MAX];
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "student", "Study1234", "a@example.test"));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "student", "Study1234", 1000));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_issue_reset(&auth, "student", 1001, token, sizeof(token)));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_reset_password(&auth, "student", token, "Newpass123", 1002));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "student", "Newpass123", 1003));
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_login(&auth, "student", "Study1234", 1004));
+}
+
+static void test_integration_cart_to_order_snapshot(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_order_t order;
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "A", "Item", 1000, 10));
+    us_cart_init(&cart);
+    MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &product, 2));
+    MT_ASSERT_INT_EQ(US_OK, us_order_create(&order, 7, "student", &cart, NULL, 0, 0));
+    MT_ASSERT_INT_EQ(8, product.stock);
+    MT_ASSERT_INT_EQ(0, cart.count);
+    MT_ASSERT_INT_EQ(US_ORDER_NEW, order.status);
+    MT_ASSERT_INT_EQ(2499, order.price.total);
+    MT_ASSERT_INT_EQ(1, order.cart.count);
+    MT_ASSERT_INT_EQ(2, order.cart.lines[0].quantity);
+    us_cart_clear(&cart);
+    MT_ASSERT_INT_EQ(1, order.cart.count);
+    MT_ASSERT_INT_EQ(2, order.cart.lines[0].quantity);
+}
 
 void run_account_order_tests(void) {
-    /* студент 2: сюда добавляются MT_RUN(...) */
+    MT_RUN(test_auth_init_empty);
+    MT_RUN(test_register_null);
+    MT_RUN(test_login_valid);
+    MT_RUN(test_login_resets_failures);
+    MT_RUN(test_normalized_duplicate);
+    MT_RUN(test_reset_token_single_use);
+    MT_RUN(test_order_pay_null);
+    MT_RUN(test_order_reservation_rollback);
+    MT_RUN(test_registration_table);
+    MT_RUN(test_auth_time_table);
+    MT_RUN(test_order_transitions_table);
+    MT_RUN(test_integration_register_login_reset_login);
+    MT_RUN(test_integration_cart_to_order_snapshot);
 }

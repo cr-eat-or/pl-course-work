@@ -57,6 +57,27 @@ static void test_normalized_duplicate(void) {
     MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "STUDENT", "Study1234", 1000));
 }
 
+static void test_issue_reset_respects_output_capacity(void) {
+    us_auth_t auth;
+    char previous[US_TOKEN_MAX];
+    char output[US_TOKEN_MAX] = "unchanged";
+    time_t expires;
+
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "student", "Study1234", "a@example.test"));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_issue_reset(&auth, "student", 1000, previous, sizeof(previous)));
+    expires = auth.users[0].reset_expires;
+
+    MT_ASSERT_INT_EQ(US_ERR_RANGE, us_auth_issue_reset(&auth, "student", 1001, output, 0));
+    MT_ASSERT_STR_EQ("unchanged", output);
+    MT_ASSERT_STR_EQ(previous, auth.users[0].reset_token);
+    MT_ASSERT_INT_EQ(expires, auth.users[0].reset_expires);
+
+    MT_ASSERT_INT_EQ(US_OK, us_auth_issue_reset(&auth, "student", 1002, output, strlen(previous) + 1));
+    MT_ASSERT_STR_EQ(auth.users[0].reset_token, output);
+    MT_ASSERT_INT_EQ(1902, auth.users[0].reset_expires);
+}
+
 static void test_reset_token_single_use(void) {
     us_auth_t auth;
     char token[US_TOKEN_MAX];
@@ -261,6 +282,7 @@ void run_account_order_tests(void) {
     MT_RUN(test_login_valid);
     MT_RUN(test_login_resets_failures);
     MT_RUN(test_normalized_duplicate);
+    MT_RUN(test_issue_reset_respects_output_capacity);
     MT_RUN(test_reset_token_single_use);
     MT_RUN(test_order_pay_null);
     MT_RUN(test_order_accepts_max_username_length);

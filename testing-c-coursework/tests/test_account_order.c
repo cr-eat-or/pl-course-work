@@ -60,6 +60,19 @@ static void test_order_pay_null(void) {
     MT_ASSERT_TRUE(us_order_pay(NULL) != US_OK);
 }
 
+static void test_order_accepts_max_username_length(void) {
+    char username[US_USER_MAX];
+    us_cart_t cart;
+    us_order_t order;
+
+    memset(username, 'a', sizeof(username) - 1);
+    username[sizeof(username) - 1] = '\0';
+    us_cart_init(&cart);
+
+    MT_ASSERT_INT_EQ(US_OK, us_order_create(&order, 1, username, &cart, NULL, 0, 0));
+    MT_ASSERT_STR_EQ(username, order.username);
+}
+
 static void test_order_reservation_rollback(void) {
     us_product_t first, second;
     us_cart_t cart;
@@ -235,6 +248,7 @@ void run_account_order_tests(void) {
     MT_RUN(test_normalized_duplicate);
     MT_RUN(test_reset_token_single_use);
     MT_RUN(test_order_pay_null);
+    MT_RUN(test_order_accepts_max_username_length);
     MT_RUN(test_order_reservation_rollback);
     MT_RUN(test_registration_table);
     MT_RUN(test_auth_time_table);

@@ -5,9 +5,14 @@
 int us_order_create(us_order_t *order, unsigned id, const char *username,
                     us_cart_t *cart, const char *coupon, int vip, int tax_basis_points) {
     size_t i;
+    size_t username_length;
     int rc;
     if (!order || !username || !cart) {
         return US_ERR_ARGUMENT;
+    }
+    username_length = strlen(username);
+    if (username_length >= sizeof(order->username)) {
+        return US_ERR_RANGE;
     }
     for (i = 0; i < cart->count; ++i) {
         rc = us_product_reserve(cart->lines[i].product, cart->lines[i].quantity);
@@ -24,7 +29,7 @@ int us_order_create(us_order_t *order, unsigned id, const char *username,
         return rc;
     }
     order->id = id;
-    strcpy(order->username, username);
+    memcpy(order->username, username, username_length + 1);
     order->cart = *cart;
     order->status = US_ORDER_NEW;
     us_cart_clear(cart);

@@ -16,6 +16,20 @@ static void test_register_null(void) {
     MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_register(NULL, "student", "Study1234", "a@example.test"));
 }
 
+static void test_register_accepts_max_email_length(void) {
+    const char domain[] = "@example.test";
+    char email[US_EMAIL_MAX];
+    us_auth_t auth;
+
+    memset(email, 'a', sizeof(email) - sizeof(domain));
+    memcpy(email + sizeof(email) - sizeof(domain), domain, sizeof(domain));
+    us_auth_init(&auth);
+
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "student", "Study1234", email));
+    MT_ASSERT_INT_EQ(1, auth.count);
+    MT_ASSERT_STR_EQ(email, auth.users[0].email);
+}
+
 static void test_login_valid(void) {
     us_auth_t auth;
     us_auth_init(&auth);
@@ -243,6 +257,7 @@ static void test_integration_cart_to_order_snapshot(void) {
 void run_account_order_tests(void) {
     MT_RUN(test_auth_init_empty);
     MT_RUN(test_register_null);
+    MT_RUN(test_register_accepts_max_email_length);
     MT_RUN(test_login_valid);
     MT_RUN(test_login_resets_failures);
     MT_RUN(test_normalized_duplicate);

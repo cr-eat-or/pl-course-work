@@ -67,6 +67,7 @@ int us_auth_register(us_auth_t *auth, const char *username, const char *password
                      const char *email) {
     us_user_t *user;
     char normalized[US_USER_MAX];
+    size_t email_length;
     if (!auth || !username || !password || !email || !valid_password(password)) {
         return US_ERR_ARGUMENT;
     }
@@ -76,10 +77,14 @@ int us_auth_register(us_auth_t *auth, const char *username, const char *password
     if (find_user(auth, username)) {
         return US_ERR_STATE;
     }
+    email_length = strlen(email);
+    if (email_length >= sizeof(user->email)) {
+        return US_ERR_RANGE;
+    }
     user = &auth->users[auth->count++];
     strcpy(user->username, normalized);
     sprintf(user->password_hash, "%lx", weak_hash(password));
-    strcpy(user->email, email);
+    memcpy(user->email, email, email_length + 1);
     user->failed_attempts = 0;
     user->locked_until = 0;
     user->reset_token[0] = '\0';

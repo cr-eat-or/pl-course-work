@@ -1,0 +1,43 @@
+scan-build: Using '/usr/lib/llvm-18/bin/clang' for static analysis
+Change Dir: '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-scan'
+
+Run Clean Command: /usr/bin/ninja -v clean
+[1/1] /usr/bin/ninja  -t clean 
+Cleaning... 10 files.
+
+Run Build Command(s): /usr/bin/ninja -v
+[1/10] /usr/share/clang/scan-build-18/libexec/ccc-analyzer  -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/pricing.c.o -MF CMakeFiles/unishop.dir/src/pricing.c.o.d -o CMakeFiles/unishop.dir/src/pricing.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/pricing.c
+[2/10] /usr/share/clang/scan-build-18/libexec/ccc-analyzer  -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/cart.c.o -MF CMakeFiles/unishop.dir/src/cart.c.o.d -o CMakeFiles/unishop.dir/src/cart.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/cart.c
+[3/10] /usr/share/clang/scan-build-18/libexec/ccc-analyzer  -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/product.c.o -MF CMakeFiles/unishop.dir/src/product.c.o.d -o CMakeFiles/unishop.dir/src/product.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c:10:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   10 |     strcpy(product->sku, sku);
+      |     ^~~~~~
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c:11:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   11 |     strcpy(product->name, name);
+      |     ^~~~~~
+2 warnings generated.
+[4/10] /usr/share/clang/scan-build-18/libexec/ccc-analyzer  -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/storage.c.o -MF CMakeFiles/unishop.dir/src/storage.c.o.d -o CMakeFiles/unishop.dir/src/storage.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/storage.c
+[5/10] /usr/share/clang/scan-build-18/libexec/ccc-analyzer  -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/order.c.o -MF CMakeFiles/unishop.dir/src/order.c.o.d -o CMakeFiles/unishop.dir/src/order.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/order.c
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/order.c:27:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   27 |     strcpy(order->username, username);
+      |     ^~~~~~
+1 warning generated.
+[6/10] /usr/share/clang/scan-build-18/libexec/ccc-analyzer  -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/auth.c.o -MF CMakeFiles/unishop.dir/src/auth.c.o.d -o CMakeFiles/unishop.dir/src/auth.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/auth.c
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/auth.c:80:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   80 |     strcpy(user->username, normalized);
+      |     ^~~~~~
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/auth.c:82:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+   82 |     strcpy(user->email, email);
+      |     ^~~~~~
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/auth.c:127:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+  127 |     strcpy(token, user->reset_token);
+      |     ^~~~~~
+3 warnings generated.
+[7/10] /usr/share/clang/scan-build-18/libexec/ccc-analyzer  -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -MD -MT CMakeFiles/unishop_cli.dir/src/main.c.o -MF CMakeFiles/unishop_cli.dir/src/main.c.o.d -o CMakeFiles/unishop_cli.dir/src/main.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/main.c
+[8/10] /usr/share/clang/scan-build-18/libexec/ccc-analyzer  -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/files.c.o -MF CMakeFiles/unishop.dir/src/files.c.o.d -o CMakeFiles/unishop.dir/src/files.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/files.c
+[9/10] : && /usr/bin/cmake -E rm -f libunishop.a && /usr/bin/ar qc libunishop.a  CMakeFiles/unishop.dir/src/product.c.o CMakeFiles/unishop.dir/src/cart.c.o CMakeFiles/unishop.dir/src/pricing.c.o CMakeFiles/unishop.dir/src/auth.c.o CMakeFiles/unishop.dir/src/order.c.o CMakeFiles/unishop.dir/src/storage.c.o CMakeFiles/unishop.dir/src/files.c.o && /usr/bin/ranlib libunishop.a && :
+[10/10] : && /usr/share/clang/scan-build-18/libexec/ccc-analyzer -g  CMakeFiles/unishop_cli.dir/src/main.c.o -o unishop_cli  libunishop.a  -lm && :
+
+scan-build: Analysis run complete.
+scan-build: 6 bugs found.
+scan-build: Run 'scan-view /mnt/c/Users/parap/pl_course_work/testing-c-coursework/artifacts/07-static-analysis/clang-extra-report/2026-12-06-232857-380-1' to examine bug reports.

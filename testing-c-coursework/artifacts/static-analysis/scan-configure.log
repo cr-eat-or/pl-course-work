@@ -1,0 +1,13 @@
+scan-build: Using '/usr/lib/llvm-18/bin/clang' for static analysis
+-- The C compiler identification is Clang 18.1.3
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/share/clang/scan-build-18/libexec/ccc-analyzer - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (4.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-scan
+scan-build: Analysis run complete.
+scan-build: Removing directory '/tmp/scan-build-2026-12-06-232714-383-1' because it contains no reports.
+scan-build: No bugs found.

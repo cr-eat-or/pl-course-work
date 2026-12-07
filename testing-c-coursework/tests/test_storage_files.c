@@ -264,6 +264,35 @@ static void test_repository_load_preserves_data_on_open_failure(void) {
     MT_ASSERT_INT_EQ(3, repo.products[0].stock);
 }
 
+static void test_repository_load_preserves_data_on_invalid_file(void) {
+    const char path[] = "unishop-test-invalid-repository.bin";
+    us_repository_t repo = {.products = {{.sku = "KEEP", .stock = 3}}, .count = 1};
+    const us_repository_t oversized = {.count = US_PRODUCTS_MAX + 1};
+    us_repository_t unterminated = {.count = 1};
+    memset(unterminated.products[0].name, 'X', sizeof(unterminated.products[0].name));
+    const struct { const void *data; size_t length; } cases[] = {
+        {"short", sizeof("short") - 1},
+        {&oversized, sizeof(oversized)},
+        {&unterminated, sizeof(unterminated)},
+    };
+
+    for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+        FILE *fixture = fopen(path, "wbx");
+        MT_ASSERT_TRUE(fixture != NULL);
+        size_t written = fwrite(cases[i].data, 1, cases[i].length, fixture);
+        int closed = fclose(fixture);
+        int status = us_repository_load(&repo, path);
+        int removed = remove(path);
+        MT_ASSERT_INT_EQ(cases[i].length, written);
+        MT_ASSERT_INT_EQ(0, closed);
+        MT_ASSERT_INT_EQ(0, removed);
+        MT_ASSERT_INT_EQ(US_ERR_FORMAT, status);
+        MT_ASSERT_INT_EQ(1, repo.count);
+        MT_ASSERT_STR_EQ("KEEP", repo.products[0].sku);
+        MT_ASSERT_INT_EQ(3, repo.products[0].stock);
+    }
+}
+
 static void test_export_csv_rejects_regular_file_as_directory(void) {
     const char path[] = "unishop-test-export-parent";
     const us_repository_t repo = {0};
@@ -428,6 +457,7 @@ void run_storage_files_tests(void) {
     MT_RUN(test_repository_rejects_new_product_at_capacity);
     MT_RUN(test_repository_save_rejects_empty_path);
     MT_RUN(test_repository_load_preserves_data_on_open_failure);
+    MT_RUN(test_repository_load_preserves_data_on_invalid_file);
     MT_RUN(test_export_csv_rejects_regular_file_as_directory);
     MT_RUN(test_parse_product_line_respects_explicit_size);
     MT_RUN(test_parse_product_line_preserves_64_bit_price);

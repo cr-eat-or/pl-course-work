@@ -70,6 +70,7 @@ int us_repository_save(const us_repository_t *repo, const char *path) {
 
 int us_repository_load(us_repository_t *repo, const char *path) {
     FILE *file;
+    us_repository_t loaded;
     if (!repo || !path) {
         return US_ERR_ARGUMENT;
     }
@@ -77,7 +78,22 @@ int us_repository_load(us_repository_t *repo, const char *path) {
     if (!file) {
         return US_ERR_IO;
     }
-    fread(repo, sizeof(*repo), 1, file);
-    fclose(file);
+    size_t read = fread(&loaded, 1, sizeof(loaded), file);
+    int trailing = read == sizeof(loaded) ? fgetc(file) : EOF;
+    int io_error = ferror(file);
+    if (fclose(file) != 0 || io_error) {
+        return US_ERR_IO;
+    }
+    if (read != sizeof(loaded) || trailing != EOF || loaded.count > US_PRODUCTS_MAX) {
+        return US_ERR_FORMAT;
+    }
+    for (size_t i = 0; i < loaded.count; ++i) {
+        const us_product_t *product = &loaded.products[i];
+        if (!memchr(product->sku, '\0', sizeof(product->sku)) ||
+            !memchr(product->name, '\0', sizeof(product->name))) {
+            return US_ERR_FORMAT;
+        }
+    }
+    *repo = loaded;
     return US_OK;
 }

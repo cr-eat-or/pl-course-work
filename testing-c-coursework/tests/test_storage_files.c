@@ -195,6 +195,151 @@ static void test_integration_import_repository_export(void) {
     MT_ASSERT_TRUE(at_end);
 }
 
+static void test_repository_search_preserves_result_on_no_match(void) {
+    const us_repository_t repo = {
+        .products = {{.sku = "KB-1", .name = "Keyboard"}}, .count = 1
+    };
+    us_product_t result = {.sku = "KEEP", .stock = 13};
+
+    MT_ASSERT_INT_EQ(0, us_repository_search(&repo, "Mouse", &result, 1));
+    MT_ASSERT_STR_EQ("KEEP", result.sku);
+    MT_ASSERT_INT_EQ(13, result.stock);
+}
+
+static void test_repository_replaces_existing_product_at_capacity(void) {
+    us_repository_t repo = {0};
+    for (size_t i = 0; i < US_PRODUCTS_MAX; ++i) {
+        us_product_t product = {.stock = 1};
+        snprintf(product.sku, sizeof(product.sku), "P-%u", (unsigned)i);
+        MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+    }
+    us_product_t replacement = {.stock = 5};
+    snprintf(replacement.sku, sizeof(replacement.sku), "P-%u", (unsigned)(US_PRODUCTS_MAX - 1));
+
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &replacement));
+    MT_ASSERT_INT_EQ(US_PRODUCTS_MAX, repo.count);
+    MT_ASSERT_INT_EQ(5, repo.products[US_PRODUCTS_MAX - 1].stock);
+    MT_ASSERT_INT_EQ(1, repo.products[0].stock);
+}
+
+static void test_repository_save_rejects_empty_path(void) {
+    const us_repository_t repo = {0};
+
+    MT_ASSERT_INT_EQ(US_ERR_IO, us_repository_save(&repo, ""));
+}
+
+static void test_repository_load_preserves_data_on_open_failure(void) {
+    us_repository_t repo = {.products = {{.sku = "KB-1", .stock = 3}}, .count = 1};
+
+    MT_ASSERT_INT_EQ(US_ERR_IO, us_repository_load(&repo, ""));
+    MT_ASSERT_INT_EQ(1, repo.count);
+    MT_ASSERT_STR_EQ("KB-1", repo.products[0].sku);
+    MT_ASSERT_INT_EQ(3, repo.products[0].stock);
+}
+
+static void test_export_csv_rejects_regular_file_as_directory(void) {
+    const char path[] = "unishop-test-export-parent";
+    const us_repository_t repo = {0};
+    FILE *fixture = fopen(path, "wx");
+    MT_ASSERT_TRUE(fixture != NULL);
+    fclose(fixture);
+
+    int status = us_export_csv(&repo, path, "products.csv");
+    int removed = remove(path);
+
+    MT_ASSERT_INT_EQ(0, removed);
+    MT_ASSERT_INT_EQ(US_ERR_IO, status);
+}
+
+static void test_parse_product_line_respects_explicit_size(void) {
+    const uint8_t line[] = "KB-1,Keyboard,2500,37";
+    us_product_t product;
+
+    MT_ASSERT_INT_EQ(US_OK, us_parse_product_line(line, sizeof(line) - 2, &product));
+    MT_ASSERT_INT_EQ(3, product.stock);
+}
+
+static void test_parse_product_line_preserves_64_bit_price(void) {
+    const uint8_t line[] = "KB-1,Keyboard,5000000000,3";
+    us_product_t product;
+
+    MT_ASSERT_INT_EQ(US_OK, us_parse_product_line(line, sizeof(line) - 1, &product));
+    MT_ASSERT_INT_EQ(INT64_C(5000000000), product.price_cents);
+}
+
+static void test_repository_search_arguments_table(void) {
+    const us_repository_t repo = {
+        .products = {{.sku = "KB-1", .name = "Keyboard"}}, .count = 1
+    };
+    us_product_t result = {0};
+    const struct {
+        const us_repository_t *repo;
+        const char *query;
+        us_product_t *result;
+        size_t expected;
+    } rows[] = {
+        {NULL, "Keyboard", &result, 0},
+        {&repo, NULL, &result, 0},
+        {&repo, "Keyboard", NULL, 0},
+        {&repo, "Keyboard", &result, 1},
+    };
+
+    for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); ++i) {
+        size_t found = us_repository_search(rows[i].repo, rows[i].query, rows[i].result, 1);
+        MT_ASSERT_INT_EQ(rows[i].expected, found);
+    }
+    MT_ASSERT_STR_EQ("KB-1", result.sku);
+}
+
+static void test_parse_product_line_endings_table(void) {
+    static const char *const rows[] = {
+        "KB-1,Keyboard,2500,3",
+        "KB-1,Keyboard,2500,3\n",
+        "KB-1,Keyboard,2500,3\r\n",
+    };
+
+    for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); ++i) {
+        us_product_t product;
+        MT_ASSERT_INT_EQ(US_OK, us_parse_product_line((const uint8_t *)rows[i],
+                                                      strlen(rows[i]), &product));
+        MT_ASSERT_STR_EQ("KB-1", product.sku);
+        MT_ASSERT_STR_EQ("Keyboard", product.name);
+        MT_ASSERT_INT_EQ(2500, product.price_cents);
+        MT_ASSERT_INT_EQ(3, product.stock);
+    }
+}
+
+static void test_integration_import_save_load_search(void) {
+    const char path[] = "unishop-test-import-roundtrip.bin";
+    const uint8_t keyboard[] = "KB-1,Wireless Keyboard,2500,3";
+    const uint8_t mouse[] = "MS-1,Wired Mouse,1500,5";
+    us_repository_t original = {0};
+    us_repository_t loaded = {0};
+    us_product_t product = {0};
+    us_product_t results[2];
+
+    MT_ASSERT_INT_EQ(US_OK, us_parse_product_line(keyboard, sizeof(keyboard) - 1, &product));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&original, &product));
+    MT_ASSERT_INT_EQ(US_OK, us_parse_product_line(mouse, sizeof(mouse) - 1, &product));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&original, &product));
+
+    FILE *fixture = fopen(path, "wbx");
+    MT_ASSERT_TRUE(fixture != NULL);
+    fclose(fixture);
+    int saved = us_repository_save(&original, path);
+    int loaded_status = us_repository_load(&loaded, path);
+    int removed = remove(path);
+
+    MT_ASSERT_INT_EQ(0, removed);
+    MT_ASSERT_INT_EQ(US_OK, saved);
+    MT_ASSERT_INT_EQ(US_OK, loaded_status);
+    MT_ASSERT_INT_EQ(2, loaded.count);
+    MT_ASSERT_INT_EQ(1, us_repository_search(&loaded, "Wireless", results, 2));
+    MT_ASSERT_STR_EQ("KB-1", results[0].sku);
+    MT_ASSERT_INT_EQ(2500, results[0].price_cents);
+    MT_ASSERT_INT_EQ(3, results[0].stock);
+}
+
 void run_storage_files_tests(void) {
     MT_RUN(test_repository_init_clears_count);
     MT_RUN(test_repository_put_copies_product);
@@ -206,4 +351,14 @@ void run_storage_files_tests(void) {
     MT_RUN(test_parse_product_line_table);
     MT_RUN(test_integration_repository_save_load);
     MT_RUN(test_integration_import_repository_export);
+    MT_RUN(test_repository_search_preserves_result_on_no_match);
+    MT_RUN(test_repository_replaces_existing_product_at_capacity);
+    MT_RUN(test_repository_save_rejects_empty_path);
+    MT_RUN(test_repository_load_preserves_data_on_open_failure);
+    MT_RUN(test_export_csv_rejects_regular_file_as_directory);
+    MT_RUN(test_parse_product_line_respects_explicit_size);
+    MT_RUN(test_parse_product_line_preserves_64_bit_price);
+    MT_RUN(test_repository_search_arguments_table);
+    MT_RUN(test_parse_product_line_endings_table);
+    MT_RUN(test_integration_import_save_load_search);
 }

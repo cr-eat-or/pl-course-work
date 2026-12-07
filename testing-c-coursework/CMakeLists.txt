@@ -48,6 +48,28 @@ if(BUILD_TESTING)
     target_include_directories(unishop_tests PRIVATE tests)
     target_link_libraries(unishop_tests PRIVATE unishop)
     add_test(NAME unishop_tests COMMAND unishop_tests)
+
+    add_executable(unishop_tests_pcp tests/test_product_cart_pricing.c tests/minitest.c)
+    target_link_libraries(unishop_tests_pcp PRIVATE unishop)
+    foreach(pcp_test
+        test_product_init_long_strings
+        test_product_init_negative_price
+        test_product_reserve_whole_stock
+        test_product_reserve_zero_quantity
+        test_product_release_invalid_quantity
+        test_cart_add_capacity
+        test_cart_add_zero_quantity
+        test_cart_add_same_sku_sums
+        test_cart_remove_middle_and_full
+        test_cart_subtotal_large_values
+        test_pricing_negative_tax
+        test_pricing_fixed_coupon_cap
+        test_pricing_tax_overflow
+        test_pricing_invalid_cart
+        test_pricing_table_regression
+        test_pricing_error_keeps_output)
+        add_test(NAME ${pcp_test} COMMAND unishop_tests_pcp ${pcp_test})
+    endforeach()
 endif()
 
 if(BUILD_FUZZERS)

@@ -342,6 +342,29 @@ static void test_integration_import_save_load_search(void) {
     MT_ASSERT_INT_EQ(3, results[0].stock);
 }
 
+static void test_parse_product_line_invalid_fields_table(void) {
+    static const struct {
+        const char *line;
+        int status;
+    } rows[] = {
+        {"KB-1,Keyboard,-1,3", US_ERR_ARGUMENT},
+        {"KB-1,Keyboard,9223372036854775808,3", US_ERR_RANGE},
+        {"KB-1,Keyboard,2500,999999999999999999999", US_ERR_RANGE},
+        {"KB-1,Keyboard,2500,3items", US_ERR_FORMAT},
+        {"KB-1,Keyboard,2500,3,extra", US_ERR_FORMAT},
+        {"KB-1,Keyboard,2500,3\nMS-1,Mouse,1500,5", US_ERR_FORMAT},
+    };
+
+    for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); ++i) {
+        us_product_t product = {.sku = "KEEP", .price_cents = 17, .stock = 13};
+        const uint8_t *line = (const uint8_t *)rows[i].line;
+        MT_ASSERT_INT_EQ(rows[i].status, us_parse_product_line(line, strlen(rows[i].line), &product));
+        MT_ASSERT_STR_EQ("KEEP", product.sku);
+        MT_ASSERT_INT_EQ(17, product.price_cents);
+        MT_ASSERT_INT_EQ(13, product.stock);
+    }
+}
+
 static void test_parse_product_line_accepts_maximum_fields(void) {
     char sku[US_SKU_MAX];
     char name[US_NAME_MAX];
@@ -384,5 +407,6 @@ void run_storage_files_tests(void) {
     MT_RUN(test_repository_search_arguments_table);
     MT_RUN(test_parse_product_line_endings_table);
     MT_RUN(test_integration_import_save_load_search);
+    MT_RUN(test_parse_product_line_invalid_fields_table);
     MT_RUN(test_parse_product_line_accepts_maximum_fields);
 }

@@ -1,5 +1,8 @@
 #include "unishop/files.h"
 
+#include <errno.h>
+#include <inttypes.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35,23 +38,70 @@ int us_backup_file(const char *source, const char *destination) {
     return system(command);
 }
 
+static intmax_t parse_decimal(const char *field, intmax_t maximum, int *status) {
+    char *end;
+    intmax_t value;
+
+    errno = 0;
+    value = strtoimax(field, &end, 10);
+    if (end == field || *end != '\0') {
+        *status = US_ERR_FORMAT;
+    } else if (errno == ERANGE || value > maximum) {
+        *status = US_ERR_RANGE;
+    } else if (value < 0) {
+        *status = US_ERR_ARGUMENT;
+    }
+    return value;
+}
+
 int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
     enum { DECIMAL_FIELD_SIZE = 21 };
-    char buffer[US_SKU_MAX + US_NAME_MAX + 2 * DECIMAL_FIELD_SIZE + 3];
-    char sku[US_SKU_MAX];
-    char name[US_NAME_MAX];
-    long long price;
-    int stock;
+    char line[US_SKU_MAX + US_NAME_MAX + 2 * DECIMAL_FIELD_SIZE + 3];
+    char *fields[4] = {line};
+    int status = US_OK;
+    intmax_t price;
+    intmax_t stock;
+
     if (!data || !product) {
         return US_ERR_ARGUMENT;
     }
-    if (size >= sizeof(buffer)) {
+    if (size >= sizeof(line)) {
         return US_ERR_RANGE;
     }
-    memcpy(buffer, data, size);
-    buffer[size] = '\0';
-    if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d", sku, name, &price, &stock) != 4) {
+    if (memchr(data, '\0', size)) {
         return US_ERR_FORMAT;
     }
-    return us_product_init(product, sku, name, price, stock);
+    if (size > 0 && data[size - 1] == '\n') {
+        --size;
+        if (size > 0 && data[size - 1] == '\r') {
+            --size;
+        }
+    }
+    if (memchr(data, '\r', size) || memchr(data, '\n', size)) {
+        return US_ERR_FORMAT;
+    }
+    memcpy(line, data, size);
+    line[size] = '\0';
+
+    for (size_t i = 1; i < sizeof(fields) / sizeof(fields[0]); ++i) {
+        char *separator = strchr(fields[i - 1], ',');
+        if (!separator || separator == fields[i - 1]) {
+            return US_ERR_FORMAT;
+        }
+        *separator = '\0';
+        fields[i] = separator + 1;
+    }
+    if (strlen(fields[0]) >= US_SKU_MAX || strlen(fields[1]) >= US_NAME_MAX) {
+        return US_ERR_RANGE;
+    }
+
+    price = parse_decimal(fields[2], INT64_MAX, &status);
+    if (status != US_OK) {
+        return status;
+    }
+    stock = parse_decimal(fields[3], INT_MAX, &status);
+    if (status != US_OK) {
+        return status;
+    }
+    return us_product_init(product, fields[0], fields[1], (int64_t)price, (int)stock);
 }

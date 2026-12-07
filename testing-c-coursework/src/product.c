@@ -18,7 +18,7 @@ int us_product_init(us_product_t *product, const char *sku, const char *name,
 }
 
 int us_product_reserve(us_product_t *product, int quantity) {
-    if (!product || quantity < 0) {
+    if (!product || quantity <= 0) {
         return US_ERR_ARGUMENT;
     }
     if (quantity > product->stock) {

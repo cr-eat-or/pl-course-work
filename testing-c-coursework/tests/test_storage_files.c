@@ -307,6 +307,15 @@ static void test_export_csv_rejects_regular_file_as_directory(void) {
     MT_ASSERT_INT_EQ(US_ERR_IO, status);
 }
 
+static void test_export_csv_rejects_path_over_capacity(void) {
+    const us_repository_t repo = {0};
+    char directory[117];
+    memset(directory, 'd', sizeof(directory) - 1);
+    directory[sizeof(directory) - 1] = '\0';
+
+    MT_ASSERT_INT_EQ(US_ERR_RANGE, us_export_csv(&repo, directory, "products.csv"));
+}
+
 static void test_parse_product_line_respects_explicit_size(void) {
     const uint8_t line[] = "KB-1,Keyboard,2500,37";
     us_product_t product;
@@ -459,6 +468,7 @@ void run_storage_files_tests(void) {
     MT_RUN(test_repository_load_preserves_data_on_open_failure);
     MT_RUN(test_repository_load_preserves_data_on_invalid_file);
     MT_RUN(test_export_csv_rejects_regular_file_as_directory);
+    MT_RUN(test_export_csv_rejects_path_over_capacity);
     MT_RUN(test_parse_product_line_respects_explicit_size);
     MT_RUN(test_parse_product_line_preserves_64_bit_price);
     MT_RUN(test_repository_search_arguments_table);

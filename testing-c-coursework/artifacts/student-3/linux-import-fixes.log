@@ -1,0 +1,144 @@
+﻿Alpine Linux run preserved from the local coursework artifacts. Test fixture passwords were removed.
+=== LOG versions ===
+3.22.8
+Alpine clang version 20.1.8
+valgrind-3.25.1
+
+=== LOG memory ===
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (2.5s)
+-- Generating done (0.3s)
+-- Build files have been written to: /tmp/unishop/build-val
+[  6%] [32mBuilding C object CMakeFiles/unishop.dir/src/product.c.o[0m
+[ 12%] [32mBuilding C object CMakeFiles/unishop.dir/src/cart.c.o[0m
+[ 18%] [32mBuilding C object CMakeFiles/unishop.dir/src/pricing.c.o[0m
+[ 25%] [32mBuilding C object CMakeFiles/unishop.dir/src/auth.c.o[0m
+[ 31%] [32mBuilding C object CMakeFiles/unishop.dir/src/order.c.o[0m
+[ 37%] [32mBuilding C object CMakeFiles/unishop.dir/src/storage.c.o[0m
+[ 43%] [32mBuilding C object CMakeFiles/unishop.dir/src/files.c.o[0m
+[ 50%] [32m[1mLinking C static library libunishop.a[0m
+[ 50%] Built target unishop
+[ 62%] [32mBuilding C object CMakeFiles/unishop_tests.dir/tests/test_main.c.o[0m
+[ 62%] [32mBuilding C object CMakeFiles/unishop_cli.dir/src/main.c.o[0m
+[ 68%] [32m[1mLinking C executable unishop_cli[0m
+[ 75%] [32mBuilding C object CMakeFiles/unishop_tests.dir/tests/minitest.c.o[0m
+[ 75%] Built target unishop_cli
+[ 81%] [32mBuilding C object CMakeFiles/unishop_tests.dir/tests/test_catalog.c.o[0m
+[ 87%] [32mBuilding C object CMakeFiles/unishop_tests.dir/tests/test_account_order.c.o[0m
+[ 93%] [32mBuilding C object CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.o[0m
+[100%] [32m[1mLinking C executable unishop_tests[0m
+[100%] Built target unishop_tests
+==2074== Memcheck, a memory error detector
+==2074== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==2074== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==2074== Command: ./unishop_tests
+==2074== 
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+/tmp/unishop/tests/test_catalog.c:29: assertion failed: strcmp(("AB-1"), (product.sku)) == 0
+[FAIL] test_sku_is_trimmed_and_uppercased
+/tmp/unishop/tests/test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-at-threshold
+/tmp/unishop/tests/test_catalog.c:64: assertion failed: (long long)(row->shipping) == (long long)(out.shipping)
+  ^ упала строка таблицы: free-ship-at-5000
+/tmp/unishop/tests/test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-vip-tax20
+[FAIL] test_price_table
+[PASS] test_integration_products_to_cart_to_subtotal
+[PASS] test_auth_init_empty
+[PASS] test_register_null
+[PASS] test_register_accepts_max_email_length
+[PASS] test_login_valid
+bad password: [test fixture removed]
+[PASS] test_login_resets_failures
+[PASS] test_normalized_duplicate
+[PASS] test_issue_reset_respects_output_capacity
+[PASS] test_reset_token_single_use
+[PASS] test_order_pay_null
+[PASS] test_order_accepts_max_username_length
+[PASS] test_order_reservation_rollback
+[PASS] test_registration_table
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+[PASS] test_auth_time_table
+[PASS] test_order_transitions_table
+bad password: [test fixture removed]
+[PASS] test_integration_register_login_reset_login
+[PASS] test_integration_cart_to_order_snapshot
+[PASS] test_repository_init_clears_count
+[PASS] test_repository_put_copies_product
+[PASS] test_repository_put_replaces_same_sku
+[PASS] test_repository_find_requires_exact_sku
+[PASS] test_repository_rejects_missing_arguments
+[PASS] test_file_operations_reject_missing_arguments
+[PASS] test_repository_search_table
+[PASS] test_parse_product_line_table
+[PASS] test_integration_repository_save_load
+[PASS] test_integration_import_repository_export
+[PASS] test_repository_search_preserves_result_on_no_match
+[PASS] test_repository_replaces_existing_product_at_capacity
+[PASS] test_repository_save_rejects_empty_path
+[PASS] test_repository_load_preserves_data_on_open_failure
+[PASS] test_export_csv_rejects_regular_file_as_directory
+[PASS] test_parse_product_line_respects_explicit_size
+[PASS] test_parse_product_line_preserves_64_bit_price
+[PASS] test_repository_search_arguments_table
+[PASS] test_parse_product_line_endings_table
+[PASS] test_integration_import_save_load_search
+[PASS] test_parse_product_line_invalid_fields_table
+[PASS] test_parse_product_line_accepts_maximum_fields
+44 tests, 4 failures
+==2074== 
+==2074== HEAP SUMMARY:
+==2074==     in use at exit: 0 bytes in 0 blocks
+==2074==   total heap usage: 10 allocs, 10 frees, 12,640 bytes allocated
+==2074== 
+==2074== All heap blocks were freed -- no leaks are possible
+==2074== 
+==2074== For lists of detected and suppressed errors, rerun with: -s
+==2074== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+Valgrind command exit code: 1
+
+=== LOG fuzz-import ===
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 20261207
+INFO: Loaded 1 modules   (143 inline 8-bit counters): 143 [0x561c2ff28058, 0x561c2ff280e7), 
+INFO: Loaded 1 PC tables (143 PCs): 143 [0x561c2ff280e8,0x561c2ff289d8), 
+INFO:        2 files found in corpus
+INFO: seed corpus: files: 2 min: 19b max: 21b total: 40b rss: 35Mb
+#1000000	DONE   cov: 46 ft: 58 corp: 21/320b lim: 512 exec/s: 43478 rss: 131Mb
+Done 1000000 runs in 23 second(s)
+stat::number_of_executed_units: 1000000
+stat::average_exec_per_sec:     43478
+stat::new_units_added:          124
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              131
+
+libFuzzer exit code: 0
+
+=== LOG control ===
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 20261207
+INFO: Loaded 1 modules   (143 inline 8-bit counters): 143 [0x55e0e4cda058, 0x55e0e4cda0e7), 
+INFO: Loaded 1 PC tables (143 PCs): 143 [0x55e0e4cda0e8,0x55e0e4cda9d8), 
+INFO: A corpus is not provided, starting from an empty corpus
+#10000	DONE   cov: 1 ft: 1 corp: 1/1b lim: 98 exec/s: 0 rss: 35Mb
+Done 10000 runs in 0 second(s)
+
+Control exit code: 0
+

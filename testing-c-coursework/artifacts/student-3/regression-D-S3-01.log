@@ -1,0 +1,151 @@
+D-S3-01 | Windows Clang ASan + UBSan
+Flags: -std=c11 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -Iinclude -Itests
+ASAN_OPTIONS=detect_leaks=0
+UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+Test storage file from: 5c32b5b
+Local absolute paths were reduced to project-relative paths; login fixture values were removed.
+
+=== before | src/files.c from e6c629d ===
+tests\test_catalog.c:29: assertion failed: strcmp(("AB-1"), (product.sku)) == 0
+tests\test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-at-threshold
+tests\test_catalog.c:64: assertion failed: (long long)(row->shipping) == (long long)(out.shipping)
+  ^ упала строка таблицы: free-ship-at-5000
+tests\test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-vip-tax20
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+=================================================================
+==22108==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x00ba7cd500c0 at pc 0x7ff96f14c1fc bp 0x00ba7cd4f790 sp 0x00ba7cd4f7d8
+WRITE of size 112 at 0x00ba7cd500c0 thread T0
+    #0 0x7ff96f14c1fb in __asan_memcpy (build-tools\clang64\clang64\bin\libclang_rt.asan_dynamic-x86_64.dll+0x18004c1fb)
+    #1 0x7ff6850968d7 in us_parse_product_line build-win\verify-defects-han8h0w8\D-S3-01\before/files.c:47:5
+    #2 0x7ff6850a5ab9 in test_parse_product_line_accepts_maximum_fields build-win\verify-defects-han8h0w8\D-S3-01\before/test_storage_files.c:358:29
+    #3 0x7ff6850a5ab9 in run_storage_files_tests build-win\verify-defects-han8h0w8\D-S3-01\before/test_storage_files.c:387:12
+    #4 0x7ff68509eb28 in main tests/test_main.c:43:5
+    #5 0x7ff685091238 in __tmainCRTStartup (unishop_tests.exe+0x140001238)
+    #6 0x7ff68509125f in mainCRTStartup (unishop_tests.exe+0x14000125f)
+    #7 0x7ffa99f07373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #8 0x7ffa9a21cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+
+Address 0x00ba7cd500c0 is located in stack of thread T0 at offset 128 in frame
+    #0 0x7ff6850967a7 in us_parse_product_line build-win\verify-defects-han8h0w8\D-S3-01\before/files.c:38
+
+  This frame has 5 object(s):
+    [32, 128) 'buffer' (line 39)
+    [160, 176) 'sku' (line 40) <== Memory access at offset 128 partially underflows this variable
+    [192, 256) 'name' (line 41) <== Memory access at offset 128 partially underflows this variable
+    [288, 296) 'price' (line 42)
+    [320, 324) 'stock' (line 43)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp, SEH and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow build-win\verify-defects-han8h0w8\D-S3-01\before/files.c:47:5 in us_parse_product_line
+Shadow bytes around the buggy address:
+  0x00ba7cd4fe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00ba7cd4fe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00ba7cd4ff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00ba7cd4ff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00ba7cd50000: 00 00 00 00 00 00 00 00 f1 f1 f1 f1 00 00 00 00
+=>0x00ba7cd50080: 00 00 00 00 00 00 00 00[f2]f2 f2 f2 00 00 f2 f2
+  0x00ba7cd50100: 00 00 00 00 00 00 00 00 f2 f2 f2 f2 00 f2 f2 f2
+  0x00ba7cd50180: 04 f3 f3 f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00ba7cd50200: 00 00 00 00 00 00 00 00 f1 f1 f1 f1 00 00 f2 f2
+  0x00ba7cd50280: 00 00 00 00 00 00 00 00 f2 f2 f2 f2 00 00 00 00
+  0x00ba7cd50300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==22108==ABORTING
+Process exit code: 1
+
+=== after | src/files.c from 5c32b5b ===
+tests\test_catalog.c:29: assertion failed: strcmp(("AB-1"), (product.sku)) == 0
+tests\test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-at-threshold
+tests\test_catalog.c:64: assertion failed: (long long)(row->shipping) == (long long)(out.shipping)
+  ^ упала строка таблицы: free-ship-at-5000
+tests\test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-vip-tax20
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+[FAIL] test_sku_is_trimmed_and_uppercased
+[FAIL] test_price_table
+[PASS] test_integration_products_to_cart_to_subtotal
+[PASS] test_auth_init_empty
+[PASS] test_register_null
+[PASS] test_register_accepts_max_email_length
+[PASS] test_login_valid
+[PASS] test_login_resets_failures
+[PASS] test_normalized_duplicate
+[PASS] test_issue_reset_respects_output_capacity
+[PASS] test_reset_token_single_use
+[PASS] test_order_pay_null
+[PASS] test_order_accepts_max_username_length
+[PASS] test_order_reservation_rollback
+[PASS] test_registration_table
+[PASS] test_auth_time_table
+[PASS] test_order_transitions_table
+[PASS] test_integration_register_login_reset_login
+[PASS] test_integration_cart_to_order_snapshot
+[PASS] test_repository_init_clears_count
+[PASS] test_repository_put_copies_product
+[PASS] test_repository_put_replaces_same_sku
+[PASS] test_repository_find_requires_exact_sku
+[PASS] test_repository_rejects_missing_arguments
+[PASS] test_file_operations_reject_missing_arguments
+[PASS] test_repository_search_table
+[PASS] test_parse_product_line_table
+[PASS] test_integration_repository_save_load
+[PASS] test_integration_import_repository_export
+[PASS] test_repository_search_preserves_result_on_no_match
+[PASS] test_repository_replaces_existing_product_at_capacity
+[PASS] test_repository_save_rejects_empty_path
+[PASS] test_repository_load_preserves_data_on_open_failure
+[PASS] test_export_csv_rejects_regular_file_as_directory
+[PASS] test_parse_product_line_respects_explicit_size
+[PASS] test_parse_product_line_preserves_64_bit_price
+[PASS] test_repository_search_arguments_table
+[PASS] test_parse_product_line_endings_table
+[PASS] test_integration_import_save_load_search
+[PASS] test_parse_product_line_accepts_maximum_fields
+43 tests, 4 failures
+Process exit code: 1

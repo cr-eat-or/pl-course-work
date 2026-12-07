@@ -316,6 +316,44 @@ static void test_export_csv_rejects_path_over_capacity(void) {
     MT_ASSERT_INT_EQ(US_ERR_RANGE, us_export_csv(&repo, directory, "products.csv"));
 }
 
+static void test_backup_file_copies_binary_data_with_long_paths(void) {
+    const char source[] = "unishop backup source with spaces abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz.bin";
+    const char destination[] = "unishop backup destination with spaces abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz.bin";
+    const unsigned char expected[] = {'A', 0, '\n', 255};
+    unsigned char actual[sizeof(expected) + 1];
+
+    FILE *fixture = fopen(source, "wbx");
+    MT_ASSERT_TRUE(fixture != NULL);
+    size_t written = fwrite(expected, 1, sizeof(expected), fixture);
+    int closed = fclose(fixture);
+    FILE *target = fopen(destination, "wbx");
+    if (!target) {
+        remove(source);
+    }
+    MT_ASSERT_TRUE(target != NULL);
+    int target_closed = fclose(target);
+    int same_path = us_backup_file(source, source);
+    int copied = us_backup_file(source, destination);
+    FILE *backup = fopen(destination, "rb");
+    size_t read = 0;
+    if (backup) {
+        read = fread(actual, 1, sizeof(actual), backup);
+        fclose(backup);
+    }
+    int target_removed = remove(destination);
+    int removed = remove(source);
+
+    MT_ASSERT_INT_EQ(sizeof(expected), written);
+    MT_ASSERT_INT_EQ(0, closed);
+    MT_ASSERT_INT_EQ(0, target_closed);
+    MT_ASSERT_INT_EQ(0, target_removed);
+    MT_ASSERT_INT_EQ(0, removed);
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, same_path);
+    MT_ASSERT_INT_EQ(US_OK, copied);
+    MT_ASSERT_INT_EQ(sizeof(expected), read);
+    MT_ASSERT_TRUE(memcmp(expected, actual, sizeof(expected)) == 0);
+}
+
 static void test_parse_product_line_respects_explicit_size(void) {
     const uint8_t line[] = "KB-1,Keyboard,2500,37";
     us_product_t product;
@@ -469,6 +507,7 @@ void run_storage_files_tests(void) {
     MT_RUN(test_repository_load_preserves_data_on_invalid_file);
     MT_RUN(test_export_csv_rejects_regular_file_as_directory);
     MT_RUN(test_export_csv_rejects_path_over_capacity);
+    MT_RUN(test_backup_file_copies_binary_data_with_long_paths);
     MT_RUN(test_parse_product_line_respects_explicit_size);
     MT_RUN(test_parse_product_line_preserves_64_bit_price);
     MT_RUN(test_repository_search_arguments_table);

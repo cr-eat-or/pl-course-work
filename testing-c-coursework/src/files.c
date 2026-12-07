@@ -32,13 +32,55 @@ int us_export_csv(const us_repository_t *repo, const char *directory, const char
     return US_OK;
 }
 
+static int copy_stream(FILE *input, FILE *output) {
+    unsigned char buffer[4096];
+    size_t read;
+
+    while ((read = fread(buffer, 1, sizeof(buffer), input)) != 0) {
+        if (fwrite(buffer, 1, read, output) != read) {
+            return US_ERR_IO;
+        }
+    }
+    return ferror(input) ? US_ERR_IO : US_OK;
+}
+
 int us_backup_file(const char *source, const char *destination) {
-    char command[256];
     if (!source || !destination) {
         return US_ERR_ARGUMENT;
     }
-    sprintf(command, "cp %s %s", source, destination);
-    return system(command);
+    if (strcmp(source, destination) == 0) {
+        return US_ERR_ARGUMENT;
+    }
+
+    FILE *input = fopen(source, "rb");
+    if (!input) {
+        return US_ERR_IO;
+    }
+    /* Finish reading before opening the destination, which may alias the source. */
+    FILE *staged = tmpfile();
+    if (!staged) {
+        fclose(input);
+        return US_ERR_IO;
+    }
+    int status = copy_stream(input, staged);
+    if (fclose(input) != 0 || fseek(staged, 0, SEEK_SET) != 0) {
+        status = US_ERR_IO;
+    }
+    if (status == US_OK) {
+        FILE *output = fopen(destination, "wb");
+        if (!output) {
+            status = US_ERR_IO;
+        } else {
+            status = copy_stream(staged, output);
+            if (fclose(output) != 0) {
+                status = US_ERR_IO;
+            }
+        }
+    }
+    if (fclose(staged) != 0) {
+        status = US_ERR_IO;
+    }
+    return status;
 }
 
 static intmax_t parse_decimal(const char *field, intmax_t maximum, int *status) {

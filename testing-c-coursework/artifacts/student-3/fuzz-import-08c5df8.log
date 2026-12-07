@@ -1,0 +1,183 @@
+Fuzz import on classic 08c5df8db2d97db0e60b36659712e63f481b6baf
+Initial run (ASan, UBSan, LeakSanitizer); controlled comparison follows.
+The control callback returned 0 without calling the parser.
+Repeated identical addr2line warnings are shown once per run.
+
+=== INITIAL IMPORT RUN ===
+clang -std=c11 -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined -Iinclude fuzz/fuzz_import.c src/files.c src/product.c -o /tmp/student-fuzz
+ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 /tmp/student-fuzz /tmp/student-corpus -seed=20261207 -runs=1000000 -max_total_time=900 -max_len=64 -rss_limit_mb=512 -print_final_stats=1 -verbosity=0 -save_artifacts=0
+
+
+WARNING: unrecognized flag '-save_artifacts=0'; use -help=1 to list all flags
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO:        2 files found in /tmp/student-corpus
+INFO: seed corpus: files: 2 min: 19b max: 21b total: 40b rss: 37Mb
+###### Recommended dictionary. ######
+"\377\377\377\377" # Uses: 83784
+###### End of recommended dictionary. ######
+stat::number_of_executed_units: 1000000
+stat::average_exec_per_sec:     43478
+stat::new_units_added:          106
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              102
+
+=================================================================
+==2372==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x5650b526e4d0  (/tmp/student-fuzz+0x15c4d0) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #1 0x5650b52b4f28  (/tmp/student-fuzz+0x1a2f28) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #2 0x5650b51839f3  (/tmp/student-fuzz+0x719f3) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #3 0x7f487b711455  (/lib/ld-musl-x86_64.so.1+0x41455) (BuildId: 986a74df4394717ee2838c5c7d53f87e81825f6d)
+    #4 0x7ffd8d1d6dfe  ([stack]+0x20dfe)
+
+Indirect leak of 48 byte(s) in 1 object(s) allocated from:
+    #0 0x5650b526e4d0  (/tmp/student-fuzz+0x15c4d0) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #1 0x5650b52b4f28  (/tmp/student-fuzz+0x1a2f28) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #2 0x5650b51839f3  (/tmp/student-fuzz+0x719f3) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #3 0x7f487b711455  (/lib/ld-musl-x86_64.so.1+0x41455) (BuildId: 986a74df4394717ee2838c5c7d53f87e81825f6d)
+    #4 0x7ffd8d1d6dfe  ([stack]+0x20dfe)
+
+SUMMARY: AddressSanitizer: 56 byte(s) leaked in 2 allocation(s).
+MS: 1 ShuffleBytes-; base unit: 5f27c9daa39421ceabf903221d9f7ba91a8bd9df
+
+
+artifact_prefix='./'; Test unit written to ./crash-da39a3ee5e6b4b0d3255bfef95601890afd80709
+Base64:
+stat::number_of_executed_units: 1000000
+stat::average_exec_per_sec:     41666
+stat::new_units_added:          106
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              103
+libFuzzer exit code: 1
+
+=== CONTROLLED COMPARISON ===
+x86_64
+3.22.8
+Alpine clang version 20.1.8
+
+=== FUZZ IMPORT classic ===
+clang -std=c11 -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined -Iinclude fuzz/fuzz_import.c src/files.c src/product.c -o /tmp/student-fuzz
+
+=== FUZZ control ===
+detect_leaks=1; runs=1000000; seed=20261207; max_len=64; rss_limit_mb=512; max_total_time=900
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO:        2 files found in /tmp/student-corpus-control
+INFO: seed corpus: files: 2 min: 19b max: 21b total: 40b rss: 33Mb
+stat::number_of_executed_units: 1000000
+stat::average_exec_per_sec:     66666
+stat::new_units_added:          7
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              93
+
+=================================================================
+==1963==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x55f655f084d0  (/tmp/student-noop+0x15c4d0) (BuildId: 59b8704c6552b461944d353bc514bf49b691cb49)
+    #1 0x55f655f4ed98  (/tmp/student-noop+0x1a2d98) (BuildId: 59b8704c6552b461944d353bc514bf49b691cb49)
+    #2 0x55f655e1d9f3  (/tmp/student-noop+0x719f3) (BuildId: 59b8704c6552b461944d353bc514bf49b691cb49)
+    #3 0x7fad9d5f6455  (/lib/ld-musl-x86_64.so.1+0x41455) (BuildId: 986a74df4394717ee2838c5c7d53f87e81825f6d)
+    #4 0x7fff7f335dd9  ([stack]+0x20dd9)
+    #5 0x6f6f6e2d746e6563  (<unknown module>)
+
+Indirect leak of 48 byte(s) in 1 object(s) allocated from:
+    #0 0x55f655f084d0  (/tmp/student-noop+0x15c4d0) (BuildId: 59b8704c6552b461944d353bc514bf49b691cb49)
+    #1 0x55f655f4ed98  (/tmp/student-noop+0x1a2d98) (BuildId: 59b8704c6552b461944d353bc514bf49b691cb49)
+    #2 0x55f655e1d9f3  (/tmp/student-noop+0x719f3) (BuildId: 59b8704c6552b461944d353bc514bf49b691cb49)
+    #3 0x7fad9d5f6455  (/lib/ld-musl-x86_64.so.1+0x41455) (BuildId: 986a74df4394717ee2838c5c7d53f87e81825f6d)
+    #4 0x7fff7f335dd9  ([stack]+0x20dd9)
+    #5 0x6f6f6e2d746e6563  (<unknown module>)
+
+SUMMARY: AddressSanitizer: 56 byte(s) leaked in 2 allocation(s).
+MS: 3 CrossOver-ChangeBinInt-EraseBytes-; base unit: aff024fe4ab0fece4091de044c58c9ae4233383a
+
+
+artifact_prefix='/tmp/fuzz-output/'; Test unit written to /tmp/fuzz-output/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709
+Base64:
+stat::number_of_executed_units: 1000000
+stat::average_exec_per_sec:     62500
+stat::new_units_added:          7
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              94
+0x000000000015c4d0
+addr2line: DWARF error: mangled line number section (bad file number)
+___interceptor_malloc
+/home/buildozer/aports/main/llvm-runtimes/src/llvm-project-20.1.8.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:67
+0x00000000001a2d98
+operator new(unsigned long)
+cxa_noexception.cpp:?
+0x00000000000719f3
+main
+/home/buildozer/aports/main/llvm-runtimes/src/llvm-project-20.1.8.src/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20
+libFuzzer exit code: 1
+
+=== FUZZ import-with-lsan ===
+detect_leaks=1; runs=1000000; seed=20261207; max_len=64; rss_limit_mb=512; max_total_time=900
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO:        2 files found in /tmp/student-corpus-import-with-lsan
+INFO: seed corpus: files: 2 min: 19b max: 21b total: 40b rss: 37Mb
+###### Recommended dictionary. ######
+"\377\377\377\377" # Uses: 83847
+###### End of recommended dictionary. ######
+stat::number_of_executed_units: 1000000
+stat::average_exec_per_sec:     43478
+stat::new_units_added:          106
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              103
+
+=================================================================
+==1973==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x557619e394d0  (/tmp/student-fuzz+0x15c4d0) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #1 0x557619e7ff28  (/tmp/student-fuzz+0x1a2f28) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #2 0x557619d4e9f3  (/tmp/student-fuzz+0x719f3) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #3 0x7f4cb8e4c455  (/lib/ld-musl-x86_64.so.1+0x41455) (BuildId: 986a74df4394717ee2838c5c7d53f87e81825f6d)
+    #4 0x7ffc1f245dd0  ([stack]+0x20dd0)
+
+Indirect leak of 48 byte(s) in 1 object(s) allocated from:
+    #0 0x557619e394d0  (/tmp/student-fuzz+0x15c4d0) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #1 0x557619e7ff28  (/tmp/student-fuzz+0x1a2f28) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #2 0x557619d4e9f3  (/tmp/student-fuzz+0x719f3) (BuildId: 6f04b9870ea49b409ca87ee62ade8e5efd9d4981)
+    #3 0x7f4cb8e4c455  (/lib/ld-musl-x86_64.so.1+0x41455) (BuildId: 986a74df4394717ee2838c5c7d53f87e81825f6d)
+    #4 0x7ffc1f245dd0  ([stack]+0x20dd0)
+
+SUMMARY: AddressSanitizer: 56 byte(s) leaked in 2 allocation(s).
+MS: 1 ChangeBinInt-; base unit: 16438e76c03d6f6f00539571264b6081cfda100c
+
+
+artifact_prefix='/tmp/fuzz-output/'; Test unit written to /tmp/fuzz-output/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709
+Base64:
+stat::number_of_executed_units: 1000000
+stat::average_exec_per_sec:     41666
+stat::new_units_added:          106
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              104
+0x000000000015c4d0
+addr2line: DWARF error: mangled line number section (bad file number)
+___interceptor_malloc
+/home/buildozer/aports/main/llvm-runtimes/src/llvm-project-20.1.8.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:67
+0x00000000001a2f28
+operator new(unsigned long)
+cxa_noexception.cpp:?
+0x00000000000719f3
+main
+/home/buildozer/aports/main/llvm-runtimes/src/llvm-project-20.1.8.src/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20
+libFuzzer exit code: 1
+
+=== FUZZ import-asan-ubsan ===
+detect_leaks=0; runs=1000000; seed=20261207; max_len=64; rss_limit_mb=512; max_total_time=900
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO:        2 files found in /tmp/student-corpus-import-asan-ubsan
+INFO: seed corpus: files: 2 min: 19b max: 21b total: 40b rss: 35Mb
+###### Recommended dictionary. ######
+"\377\377\377\377" # Uses: 83214
+###### End of recommended dictionary. ######
+stat::number_of_executed_units: 1000000
+stat::average_exec_per_sec:     45454
+stat::new_units_added:          107
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              103
+libFuzzer exit code: 0

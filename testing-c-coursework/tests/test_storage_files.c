@@ -239,6 +239,16 @@ static void test_repository_replaces_existing_product_at_capacity(void) {
     MT_ASSERT_INT_EQ(1, repo.products[0].stock);
 }
 
+static void test_repository_rejects_new_product_at_capacity(void) {
+    us_repository_t repo = {.count = US_PRODUCTS_MAX};
+    const us_product_t extra = {.sku = "NEW"};
+    repo.products[US_PRODUCTS_MAX - 1].stock = 3;
+
+    MT_ASSERT_INT_EQ(US_ERR_RANGE, us_repository_put(&repo, &extra));
+    MT_ASSERT_INT_EQ(US_PRODUCTS_MAX, repo.count);
+    MT_ASSERT_INT_EQ(3, repo.products[US_PRODUCTS_MAX - 1].stock);
+}
+
 static void test_repository_save_rejects_empty_path(void) {
     const us_repository_t repo = {0};
 
@@ -415,6 +425,7 @@ void run_storage_files_tests(void) {
     MT_RUN(test_repository_search_preserves_result_on_no_match);
     MT_RUN(test_repository_search_respects_result_capacity);
     MT_RUN(test_repository_replaces_existing_product_at_capacity);
+    MT_RUN(test_repository_rejects_new_product_at_capacity);
     MT_RUN(test_repository_save_rejects_empty_path);
     MT_RUN(test_repository_load_preserves_data_on_open_failure);
     MT_RUN(test_export_csv_rejects_regular_file_as_directory);

@@ -163,6 +163,56 @@ static void test_integration_repository_save_load(void) {
     MT_ASSERT_INT_EQ(3, stored->stock);
 }
 
+static void test_repository_save_writes_only_active_fields(void) {
+    const char path[] = "unishop-test-snapshot-format.bin";
+    const unsigned char expected[] = {
+        'U', 'S', 'H', 'P', 1, 1, 2, 4,
+        'K', '1', 'K', 'e', 'y', 's',
+        0xc4, 0x09, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0
+    };
+    unsigned char actual[sizeof(expected) + 1];
+    us_repository_t repo;
+    us_product_t product;
+    us_repository_init(&repo);
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "K1", "Keys", 2500, 3));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+
+    FILE *fixture = fopen(path, "wbx");
+    MT_ASSERT_TRUE(fixture != NULL);
+    fclose(fixture);
+    int saved = us_repository_save(&repo, path);
+    FILE *snapshot = fopen(path, "rb");
+    size_t read = 0;
+    if (snapshot) {
+        read = fread(actual, 1, sizeof(actual), snapshot);
+        fclose(snapshot);
+    }
+    int removed = remove(path);
+
+    MT_ASSERT_INT_EQ(0, removed);
+    MT_ASSERT_INT_EQ(US_OK, saved);
+    MT_ASSERT_INT_EQ(sizeof(expected), read);
+    MT_ASSERT_TRUE(memcmp(expected, actual, sizeof(expected)) == 0);
+
+    const us_repository_t legacy = {
+        .products = {{.sku = "USHP", .name = "Legacy", .price_cents = 19, .stock = 2}},
+        .count = 1
+    };
+    fixture = fopen(path, "wbx");
+    MT_ASSERT_TRUE(fixture != NULL);
+    size_t written = fwrite(&legacy, 1, sizeof(legacy), fixture);
+    int closed = fclose(fixture);
+    int loaded = us_repository_load(&repo, path);
+    removed = remove(path);
+    MT_ASSERT_INT_EQ(sizeof(legacy), written);
+    MT_ASSERT_INT_EQ(0, closed);
+    MT_ASSERT_INT_EQ(0, removed);
+    MT_ASSERT_INT_EQ(US_OK, loaded);
+    MT_ASSERT_INT_EQ(1, repo.count);
+    MT_ASSERT_STR_EQ("USHP", repo.products[0].sku);
+    MT_ASSERT_INT_EQ(19, repo.products[0].price_cents);
+}
+
 static void test_integration_import_repository_export(void) {
     const char path[] = "unishop-test-export.csv";
     const uint8_t line[] = {'K', 'B', '-', '1', ',', 'K', 'e', 'y', 'b', 'o', 'a', 'r', 'd',
@@ -266,6 +316,9 @@ static void test_repository_load_preserves_data_on_open_failure(void) {
 
 static void test_repository_load_preserves_data_on_invalid_file(void) {
     const char path[] = "unishop-test-invalid-repository.bin";
+    const unsigned char unknown_version[] = {'U', 'S', 'H', 'P', 2, 0};
+    const unsigned char truncated_record[] = {'U', 'S', 'H', 'P', 1, 1, 2, 3, 'A'};
+    const unsigned char trailing_data[] = {'U', 'S', 'H', 'P', 1, 0, 'X'};
     us_repository_t repo = {.products = {{.sku = "KEEP", .stock = 3}}, .count = 1};
     const us_repository_t oversized = {.count = US_PRODUCTS_MAX + 1};
     us_repository_t unterminated = {.count = 1};
@@ -274,6 +327,9 @@ static void test_repository_load_preserves_data_on_invalid_file(void) {
         {"short", sizeof("short") - 1},
         {&oversized, sizeof(oversized)},
         {&unterminated, sizeof(unterminated)},
+        {unknown_version, sizeof(unknown_version)},
+        {truncated_record, sizeof(truncated_record)},
+        {trailing_data, sizeof(trailing_data)},
     };
 
     for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
@@ -497,6 +553,7 @@ void run_storage_files_tests(void) {
     MT_RUN(test_repository_search_table);
     MT_RUN(test_parse_product_line_table);
     MT_RUN(test_integration_repository_save_load);
+    MT_RUN(test_repository_save_writes_only_active_fields);
     MT_RUN(test_integration_import_repository_export);
     MT_RUN(test_repository_search_preserves_result_on_no_match);
     MT_RUN(test_repository_search_respects_result_capacity);

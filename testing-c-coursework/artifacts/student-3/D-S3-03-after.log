@@ -1,0 +1,70 @@
+﻿Windows Clang flags: -std=c11 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -Iinclude -Itests
+ASAN_OPTIONS=detect_leaks=0
+UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+Build exit code: 0
+unishop-classic\testing-c-coursework\tests\test_catalog.c:29: assertion failed: strcmp(("AB-1"), (product.sku)) == 0
+unishop-classic\testing-c-coursework\tests\test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-at-threshold
+unishop-classic\testing-c-coursework\tests\test_catalog.c:64: assertion failed: (long long)(row->shipping) == (long long)(out.shipping)
+  ^ упала строка таблицы: free-ship-at-5000
+unishop-classic\testing-c-coursework\tests\test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-vip-tax20
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+[FAIL] test_sku_is_trimmed_and_uppercased
+[FAIL] test_price_table
+[PASS] test_integration_products_to_cart_to_subtotal
+[PASS] test_auth_init_empty
+[PASS] test_register_null
+[PASS] test_register_accepts_max_email_length
+[PASS] test_login_valid
+[PASS] test_login_resets_failures
+[PASS] test_normalized_duplicate
+[PASS] test_issue_reset_respects_output_capacity
+[PASS] test_reset_token_single_use
+[PASS] test_order_pay_null
+[PASS] test_order_accepts_max_username_length
+[PASS] test_order_reservation_rollback
+[PASS] test_registration_table
+[PASS] test_auth_time_table
+[PASS] test_order_transitions_table
+[PASS] test_integration_register_login_reset_login
+[PASS] test_integration_cart_to_order_snapshot
+[PASS] test_repository_init_clears_count
+[PASS] test_repository_put_copies_product
+[PASS] test_repository_put_replaces_same_sku
+[PASS] test_repository_find_requires_exact_sku
+[PASS] test_repository_rejects_missing_arguments
+[PASS] test_file_operations_reject_missing_arguments
+[PASS] test_repository_search_table
+[PASS] test_parse_product_line_table
+[PASS] test_integration_repository_save_load
+[PASS] test_integration_import_repository_export
+[PASS] test_repository_search_preserves_result_on_no_match
+[PASS] test_repository_search_respects_result_capacity
+[PASS] test_repository_replaces_existing_product_at_capacity
+[PASS] test_repository_save_rejects_empty_path
+[PASS] test_repository_load_preserves_data_on_open_failure
+[PASS] test_export_csv_rejects_regular_file_as_directory
+[PASS] test_parse_product_line_respects_explicit_size
+[PASS] test_parse_product_line_preserves_64_bit_price
+[PASS] test_repository_search_arguments_table
+[PASS] test_parse_product_line_endings_table
+[PASS] test_integration_import_save_load_search
+[PASS] test_parse_product_line_invalid_fields_table
+[PASS] test_parse_product_line_accepts_maximum_fields
+45 tests, 4 failures
+Test exit code: 1

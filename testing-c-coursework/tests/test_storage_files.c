@@ -197,6 +197,21 @@ static void test_integration_import_repository_export(void) {
     MT_ASSERT_TRUE(at_end);
 }
 
+static void test_repository_search_respects_result_capacity(void) {
+    us_repository_t repo;
+    const us_product_t first = {.sku = "A", .name = "Keyboard"};
+    const us_product_t second = {.sku = "B", .name = "Keyboard"};
+    us_product_t results[1] = {{.sku = "KEEP"}};
+
+    us_repository_init(&repo);
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &first));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &second));
+    MT_ASSERT_INT_EQ(1, us_repository_search(&repo, "Keyboard", results, 1));
+    MT_ASSERT_STR_EQ("A", results[0].sku);
+    MT_ASSERT_INT_EQ(0, us_repository_search(&repo, "Keyboard", results, 0));
+    MT_ASSERT_STR_EQ("A", results[0].sku);
+}
+
 static void test_repository_search_preserves_result_on_no_match(void) {
     const us_repository_t repo = {
         .products = {{.sku = "KB-1", .name = "Keyboard"}}, .count = 1
@@ -398,6 +413,7 @@ void run_storage_files_tests(void) {
     MT_RUN(test_integration_repository_save_load);
     MT_RUN(test_integration_import_repository_export);
     MT_RUN(test_repository_search_preserves_result_on_no_match);
+    MT_RUN(test_repository_search_respects_result_capacity);
     MT_RUN(test_repository_replaces_existing_product_at_capacity);
     MT_RUN(test_repository_save_rejects_empty_path);
     MT_RUN(test_repository_load_preserves_data_on_open_failure);

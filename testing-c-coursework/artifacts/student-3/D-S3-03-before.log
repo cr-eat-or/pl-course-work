@@ -1,0 +1,134 @@
+Windows Clang flags: -std=c11 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -Iinclude -Itests
+ASAN_OPTIONS=detect_leaks=0
+UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+Build exit code: 0
+unishop-classic\testing-c-coursework\tests\test_catalog.c:29: assertion failed: strcmp(("AB-1"), (product.sku)) == 0
+unishop-classic\testing-c-coursework\tests\test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-at-threshold
+unishop-classic\testing-c-coursework\tests\test_catalog.c:64: assertion failed: (long long)(row->shipping) == (long long)(out.shipping)
+  ^ упала строка таблицы: free-ship-at-5000
+unishop-classic\testing-c-coursework\tests\test_catalog.c:62: assertion failed: (long long)(row->discount) == (long long)(out.discount)
+  ^ упала строка таблицы: save10-vip-tax20
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+bad password: [test fixture removed]
+=================================================================
+==22380==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x00c7f41362b0 at pc 0x7ff98d06c1fc bp 0x00c7f412e9c0 sp 0x00c7f412ea08
+WRITE of size 96 at 0x00c7f41362b0 thread T0
+    #0 0x7ff98d06c1fb in __asan_memcpy (build-tools\clang64\clang64\bin\libclang_rt.asan_dynamic-x86_64.dll+0x18004c1fb)
+    #1 0x7ff779756e5d in us_repository_search unishop-classic\testing-c-coursework\src/storage.c:48:32
+    #2 0x7ff7797623b1 in test_repository_search_respects_result_capacity unishop-classic\testing-c-coursework\tests/test_storage_files.c:209:25
+    #3 0x7ff7797623b1 in run_storage_files_tests unishop-classic\testing-c-coursework\tests/test_storage_files.c:416:12
+    #4 0x7ff77975f118 in main unishop-classic\testing-c-coursework\tests/test_main.c:43:5
+    #5 0x7ff779751238 in __tmainCRTStartup (unishop-classic\testing-c-coursework\build-win\student3-D-S3-03-before.exe+0x140001238)
+    #6 0x7ff77975125f in mainCRTStartup (unishop-classic\testing-c-coursework\build-win\student3-D-S3-03-before.exe+0x14000125f)
+    #7 0x7ffa99f07373  (C:\Windows\System32\KERNEL32.DLL+0x180017373)
+    #8 0x7ffa9a21cc90  (C:\Windows\SYSTEM32\ntdll.dll+0x18004cc90)
+System.Management.Automation.RemoteException
+Address 0x00c7f41362b0 is located in stack of thread T0 at offset 28368 in frame
+    #0 0x7ff77975f667 in run_storage_files_tests unishop-classic\testing-c-coursework\tests/test_storage_files.c:404
+System.Management.Automation.RemoteException
+  This frame has 58 object(s):
+    [32, 48) 'sku' (line 384)
+    [64, 128) 'name' (line 385)
+    [160, 416) 'line' (line 386)
+    [480, 576) 'product' (line 387)
+    [608, 704) 'product' (line 374)
+    [736, 770) 'path' (line 330)
+    [816, 846) 'keyboard' (line 331)
+    [880, 904) 'mouse' (line 332)
+    [944, 4024) 'original' (line 333)
+    [4160, 7240) 'loaded' (line 334)
+    [7376, 7472) 'product' (line 335)
+    [7504, 7696) 'results' (line 336)
+    [7760, 7856) 'product' (line 319)
+    [7888, 10968) 'repo' (line 288)
+    [11104, 11200) 'result' (line 291)
+    [11232, 11259) 'line' (line 280)
+    [11296, 11392) 'product' (line 281)
+    [11424, 11446) 'line' (line 272)
+    [11488, 11584) 'product' (line 273)
+    [11616, 11643) 'path' (line 258)
+    [11680, 14760) 'repo' (line 259)
+    [14896, 17976) 'repo' (line 249)
+    [18112, 21192) 'repo' (line 243)
+    [21328, 24408) 'repo' (line 227)
+    [24544, 24640) 'product' (line 229)
+    [24672, 24768) 'replacement' (line 233)
+    [24800, 27880) 'repo' (line 201)
+    [28016, 28112) 'first' (line 202)
+    [28144, 28240) 'second' (line 203)
+    [28272, 28368) 'results' (line 204)
+    [28400, 31480) 'repo' (line 216) <== Memory access at offset 28368 partially underflows this variable
+    [31616, 31712) 'result' (line 219)
+    [31744, 31768) 'path' (line 167)
+    [31808, 31828) 'line' (line 168)
+    [31872, 34952) 'repo' (line 170)
+    [35088, 35184) 'product' (line 171)
+    [35216, 35280) 'header' (line 172)
+    [35312, 35376) 'row' (line 173)
+    [35408, 35436) 'path' (line 141)
+    [35472, 38552) 'original' (line 142)
+    [38688, 41768) 'loaded' (line 143)
+    [41904, 42000) 'product' (line 144)
+    [42032, 42128) 'product' (line 127)
+    [42160, 45240) 'repo' (line 90)
+    [45376, 45472) 'product' (line 91)
+    [45504, 45696) 'results' (line 92)
+    [45760, 48840) 'repo' (line 70)
+    [48976, 49072) 'product' (line 71)
+    [49104, 49125) 'line' (line 72)
+    [49168, 52248) 'repo' (line 58)
+    [52384, 52480) 'product' (line 59)
+    [52512, 55592) 'repo' (line 48)
+    [55728, 55824) 'product' (line 49)
+    [55856, 58936) 'repo' (line 31)
+    [59072, 59168) 'product' (line 32)
+    [59200, 62280) 'repo' (line 17)
+    [62416, 62512) 'product' (line 18)
+    [62544, 65624) 'repo' (line 8)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp, SEH and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow unishop-classic\testing-c-coursework\src/storage.c:48:32 in us_repository_search
+Shadow bytes around the buggy address:
+  0x00c7f4136000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00c7f4136080: 00 00 00 00 00 00 00 00 00 f2 f2 f2 f2 f2 f2 f2
+  0x00c7f4136100: f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00 00 00
+  0x00c7f4136180: 00 00 00 00 00 00 f2 f2 f2 f2 00 00 00 00 00 00
+  0x00c7f4136200: 00 00 00 00 00 00 f2 f2 f2 f2 00 00 00 00 00 00
+=>0x00c7f4136280: 00 00 00 00 00 00[f2]f2 f2 f2 f8 f8 f8 f8 f8 f8
+  0x00c7f4136300: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x00c7f4136380: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x00c7f4136400: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x00c7f4136480: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x00c7f4136500: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==22380==ABORTING
+Test exit code: 1

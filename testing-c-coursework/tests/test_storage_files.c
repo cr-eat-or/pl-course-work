@@ -1,6 +1,209 @@
 #include "minitest.h"
 #include "suites.h"
+#include "unishop/files.h"
+
+static void test_repository_init_clears_count(void) {
+    us_repository_t repo = {.count = 1};
+
+    us_repository_init(&repo);
+
+    MT_ASSERT_INT_EQ(0, repo.count);
+    MT_ASSERT_TRUE(us_repository_find(&repo, "KB-1") == NULL);
+}
+
+static void test_repository_put_copies_product(void) {
+    us_repository_t repo;
+    us_product_t product;
+    us_repository_init(&repo);
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "KB-1", "Keyboard", 2500, 3));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+    product.stock = 1;
+
+    us_product_t *stored = us_repository_find(&repo, "KB-1");
+    MT_ASSERT_TRUE(stored != NULL);
+    MT_ASSERT_INT_EQ(1, repo.count);
+    MT_ASSERT_INT_EQ(3, stored->stock);
+}
+
+static void test_repository_put_replaces_same_sku(void) {
+    us_repository_t repo;
+    us_product_t product;
+    us_repository_init(&repo);
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "KB-1", "Old", 2500, 3));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "KB-1", "New", 3000, 4));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+
+    us_product_t *stored = us_repository_find(&repo, "KB-1");
+    MT_ASSERT_TRUE(stored != NULL);
+    MT_ASSERT_INT_EQ(1, repo.count);
+    MT_ASSERT_STR_EQ("New", stored->name);
+    MT_ASSERT_INT_EQ(3000, stored->price_cents);
+    MT_ASSERT_INT_EQ(4, stored->stock);
+}
+
+static void test_repository_find_requires_exact_sku(void) {
+    us_repository_t repo;
+    us_product_t product;
+    us_repository_init(&repo);
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "KB-10", "Keyboard", 2500, 3));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+
+    MT_ASSERT_TRUE(us_repository_find(&repo, "KB-1") == NULL);
+}
+
+static void test_repository_rejects_missing_arguments(void) {
+    us_repository_t repo = {0};
+    us_product_t product = {0};
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_repository_put(NULL, &product));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_repository_put(&repo, NULL));
+    MT_ASSERT_TRUE(us_repository_find(&repo, NULL) == NULL);
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_repository_save(&repo, NULL));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_repository_load(&repo, NULL));
+    MT_ASSERT_INT_EQ(0, repo.count);
+}
+
+static void test_file_operations_reject_missing_arguments(void) {
+    const us_repository_t repo = {0};
+    us_product_t product;
+    const uint8_t line[] = "KB-1,Keyboard,2500,3";
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_export_csv(&repo, NULL, "test.csv"));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_backup_file(NULL, "test.bak"));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_parse_product_line(NULL, 0, &product));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_parse_product_line(line, sizeof(line) - 1, NULL));
+}
+
+static void test_repository_search_table(void) {
+    static const struct {
+        const char *query;
+        size_t count;
+        const char *first_sku;
+    } rows[] = {
+        {"Wireless", 2, "KB-1"},
+        {"Mouse", 1, "MS-1"},
+        {"Monitor", 0, NULL},
+    };
+    us_repository_t repo;
+    us_product_t product;
+    us_product_t results[2];
+    us_repository_init(&repo);
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "KB-1", "Wireless Keyboard", 2500, 3));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "MS-1", "Wireless Mouse", 1500, 5));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+
+    for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); ++i) {
+        size_t found = us_repository_search(&repo, rows[i].query, results,
+                                             sizeof(results) / sizeof(results[0]));
+        MT_ASSERT_INT_EQ(rows[i].count, found);
+        if (found != 0) {
+            MT_ASSERT_STR_EQ(rows[i].first_sku, results[0].sku);
+        }
+        if (found == 2) {
+            MT_ASSERT_STR_EQ("MS-1", results[1].sku);
+        }
+    }
+}
+
+static void test_parse_product_line_table(void) {
+    static const struct {
+        const char *line;
+        int status;
+        int stock;
+    } rows[] = {
+        {"KB-1,Keyboard,2500,3", US_OK, 3},
+        {"KB-1,Keyboard,2500,0", US_OK, 0},
+        {"KB-1,Keyboard,2500", US_ERR_FORMAT, 0},
+        {"KB-1,Keyboard,price,3", US_ERR_FORMAT, 0},
+        {"KB-1,Keyboard,2500,-1", US_ERR_ARGUMENT, 0},
+        {"", US_ERR_FORMAT, 0},
+    };
+
+    for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]); ++i) {
+        us_product_t product;
+        int status = us_parse_product_line((const uint8_t *)rows[i].line,
+                                           strlen(rows[i].line), &product);
+        MT_ASSERT_INT_EQ(rows[i].status, status);
+        if (status == US_OK) {
+            MT_ASSERT_STR_EQ("KB-1", product.sku);
+            MT_ASSERT_STR_EQ("Keyboard", product.name);
+            MT_ASSERT_INT_EQ(2500, product.price_cents);
+            MT_ASSERT_INT_EQ(rows[i].stock, product.stock);
+        }
+    }
+}
+
+static void test_integration_repository_save_load(void) {
+    const char path[] = "unishop-test-repository.bin";
+    us_repository_t original = {0};
+    us_repository_t loaded = {0};
+    us_product_t product = {0};
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "KB-1", "Keyboard", 2500, 3));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&original, &product));
+
+    FILE *fixture = fopen(path, "wbx");
+    MT_ASSERT_TRUE(fixture != NULL);
+    fclose(fixture);
+    int saved = us_repository_save(&original, path);
+    int read_status = us_repository_load(&loaded, path);
+    int removed = remove(path);
+
+    MT_ASSERT_INT_EQ(0, removed);
+    MT_ASSERT_INT_EQ(US_OK, saved);
+    MT_ASSERT_INT_EQ(US_OK, read_status);
+    MT_ASSERT_INT_EQ(1, loaded.count);
+    us_product_t *stored = us_repository_find(&loaded, "KB-1");
+    MT_ASSERT_TRUE(stored != NULL);
+    MT_ASSERT_STR_EQ("Keyboard", stored->name);
+    MT_ASSERT_INT_EQ(2500, stored->price_cents);
+    MT_ASSERT_INT_EQ(3, stored->stock);
+}
+
+static void test_integration_import_repository_export(void) {
+    const char path[] = "unishop-test-export.csv";
+    const uint8_t line[] = {'K', 'B', '-', '1', ',', 'K', 'e', 'y', 'b', 'o', 'a', 'r', 'd',
+                            ',', '2', '5', '0', '0', ',', '3'};
+    us_repository_t repo = {0};
+    us_product_t product;
+    char header[64] = {0};
+    char row[64] = {0};
+    MT_ASSERT_INT_EQ(US_OK, us_parse_product_line(line, sizeof(line), &product));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+
+    FILE *fixture = fopen(path, "wx");
+    MT_ASSERT_TRUE(fixture != NULL);
+    fclose(fixture);
+    int exported = us_export_csv(&repo, ".", path);
+    FILE *csv = fopen(path, "r");
+    int rows_read = 0;
+    int at_end = 0;
+    if (csv != NULL) {
+        rows_read += fgets(header, sizeof(header), csv) != NULL;
+        rows_read += fgets(row, sizeof(row), csv) != NULL;
+        at_end = fgetc(csv) == EOF && feof(csv);
+        fclose(csv);
+    }
+    int removed = remove(path);
+
+    MT_ASSERT_INT_EQ(0, removed);
+    MT_ASSERT_INT_EQ(US_OK, exported);
+    MT_ASSERT_INT_EQ(2, rows_read);
+    MT_ASSERT_STR_EQ("sku,name,price_cents,stock\n", header);
+    MT_ASSERT_STR_EQ("KB-1,Keyboard,2500,3\n", row);
+    MT_ASSERT_TRUE(at_end);
+}
 
 void run_storage_files_tests(void) {
-    /* студент 3: сюда добавляются MT_RUN(...) */
+    MT_RUN(test_repository_init_clears_count);
+    MT_RUN(test_repository_put_copies_product);
+    MT_RUN(test_repository_put_replaces_same_sku);
+    MT_RUN(test_repository_find_requires_exact_sku);
+    MT_RUN(test_repository_rejects_missing_arguments);
+    MT_RUN(test_file_operations_reject_missing_arguments);
+    MT_RUN(test_repository_search_table);
+    MT_RUN(test_parse_product_line_table);
+    MT_RUN(test_integration_repository_save_load);
+    MT_RUN(test_integration_import_repository_export);
 }

@@ -2,6 +2,8 @@
 #include "suites.h"
 #include "unishop/files.h"
 
+#include <limits.h>
+
 static void test_repository_init_clears_count(void) {
     us_repository_t repo = {.count = 1};
 
@@ -340,6 +342,27 @@ static void test_integration_import_save_load_search(void) {
     MT_ASSERT_INT_EQ(3, results[0].stock);
 }
 
+static void test_parse_product_line_accepts_maximum_fields(void) {
+    char sku[US_SKU_MAX];
+    char name[US_NAME_MAX];
+    char line[256];
+    us_product_t product;
+    memset(sku, 'A', sizeof(sku) - 1);
+    memset(name, 'B', sizeof(name) - 1);
+    sku[sizeof(sku) - 1] = '\0';
+    name[sizeof(name) - 1] = '\0';
+
+    int length = snprintf(line, sizeof(line), "%s,%s,%lld,%d\r\n",
+                          sku, name, (long long)INT64_MAX, INT_MAX);
+    MT_ASSERT_TRUE(length > 0 && (size_t)length < sizeof(line));
+    MT_ASSERT_INT_EQ(US_OK, us_parse_product_line((const uint8_t *)line,
+                                                 (size_t)length, &product));
+    MT_ASSERT_STR_EQ(sku, product.sku);
+    MT_ASSERT_STR_EQ(name, product.name);
+    MT_ASSERT_INT_EQ(INT64_MAX, product.price_cents);
+    MT_ASSERT_INT_EQ(INT_MAX, product.stock);
+}
+
 void run_storage_files_tests(void) {
     MT_RUN(test_repository_init_clears_count);
     MT_RUN(test_repository_put_copies_product);
@@ -361,4 +384,5 @@ void run_storage_files_tests(void) {
     MT_RUN(test_repository_search_arguments_table);
     MT_RUN(test_parse_product_line_endings_table);
     MT_RUN(test_integration_import_save_load_search);
+    MT_RUN(test_parse_product_line_accepts_maximum_fields);
 }

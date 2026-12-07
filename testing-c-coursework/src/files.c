@@ -36,13 +36,17 @@ int us_backup_file(const char *source, const char *destination) {
 }
 
 int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
-    char buffer[96];
+    enum { DECIMAL_FIELD_SIZE = 21 };
+    char buffer[US_SKU_MAX + US_NAME_MAX + 2 * DECIMAL_FIELD_SIZE + 3];
     char sku[US_SKU_MAX];
     char name[US_NAME_MAX];
     long long price;
     int stock;
     if (!data || !product) {
         return US_ERR_ARGUMENT;
+    }
+    if (size >= sizeof(buffer)) {
+        return US_ERR_RANGE;
     }
     memcpy(buffer, data, size);
     buffer[size] = '\0';

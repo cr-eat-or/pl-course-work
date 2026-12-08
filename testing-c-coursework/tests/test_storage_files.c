@@ -352,6 +352,80 @@ static void test_repository_load_preserves_data_on_invalid_file(void) {
     }
 }
 
+static void test_repository_snapshot_roundtrip_at_capacity(void) {
+    const char path[] = "unishop-test-snapshot-capacity.bin";
+    us_repository_t original = {.count = US_PRODUCTS_MAX};
+    us_repository_t loaded = {0};
+
+    for (size_t i = 0; i < original.count; ++i) {
+        us_product_t *product = &original.products[i];
+        snprintf(product->sku, sizeof(product->sku), "P-%u", (unsigned)i);
+        memset(product->name, 'A' + (int)(i % 26), sizeof(product->name) - 1);
+        product->price_cents = INT64_MAX - (int64_t)i;
+        product->stock = INT_MAX - (int)i;
+    }
+
+    FILE *fixture = fopen(path, "wbx");
+    MT_ASSERT_TRUE(fixture != NULL);
+    fclose(fixture);
+    int saved = us_repository_save(&original, path);
+    int status = us_repository_load(&loaded, path);
+    int removed = remove(path);
+
+    MT_ASSERT_INT_EQ(0, removed);
+    MT_ASSERT_INT_EQ(US_OK, saved);
+    MT_ASSERT_INT_EQ(US_OK, status);
+    MT_ASSERT_INT_EQ(original.count, loaded.count);
+    for (size_t i = 0; i < original.count; ++i) {
+        MT_ASSERT_STR_EQ(original.products[i].sku, loaded.products[i].sku);
+        MT_ASSERT_STR_EQ(original.products[i].name, loaded.products[i].name);
+        MT_ASSERT_INT_EQ(original.products[i].price_cents, loaded.products[i].price_cents);
+        MT_ASSERT_INT_EQ(original.products[i].stock, loaded.products[i].stock);
+    }
+}
+
+static void test_repository_load_rejects_invalid_snapshot_fields(void) {
+    const char path[] = "unishop-test-snapshot-fields.bin";
+    const unsigned char valid[] = {'U', 'S', 'H', 'P', 1, 1, 1, 1, 'A', 'B',
+                                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    const struct { size_t length; size_t offset; unsigned char value; } cases[] = {
+        {5, 5, 0},                         /* Missing count. */
+        {6, 5, US_PRODUCTS_MAX + 1},       /* Excess count. */
+        {6, 6, 0},                         /* Missing SKU length. */
+        {7, 7, 0},                         /* Missing name length. */
+        {8, 6, US_SKU_MAX},                /* SKU too long. */
+        {8, 7, US_NAME_MAX},               /* Name too long. */
+        {9, 8, 'A'},                       /* Missing name bytes. */
+        {sizeof(valid) - 1, 8, 'A'},       /* Truncated numeric fields. */
+        {sizeof(valid), 8, 0},             /* Embedded NUL in SKU. */
+        {sizeof(valid), 9, 0},             /* Embedded NUL in name. */
+        {sizeof(valid), 17, 0x80},         /* Price exceeds INT64_MAX. */
+        {sizeof(valid), 21, 0x80},         /* Stock exceeds INT32_MAX. */
+        {sizeof(valid), 5, 2},             /* First record valid, second missing. */
+    };
+
+    for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+        unsigned char snapshot[sizeof(valid)];
+        us_repository_t repo = {.products = {{.sku = "KEEP", .stock = 3}}, .count = 1};
+        memcpy(snapshot, valid, sizeof(snapshot));
+        snapshot[cases[i].offset] = cases[i].value;
+        FILE *fixture = fopen(path, "wbx");
+        MT_ASSERT_TRUE(fixture != NULL);
+        size_t written = fwrite(snapshot, 1, cases[i].length, fixture);
+        int closed = fclose(fixture);
+        int status = us_repository_load(&repo, path);
+        int removed = remove(path);
+
+        MT_ASSERT_INT_EQ(cases[i].length, written);
+        MT_ASSERT_INT_EQ(0, closed);
+        MT_ASSERT_INT_EQ(0, removed);
+        MT_ASSERT_INT_EQ(US_ERR_FORMAT, status);
+        MT_ASSERT_INT_EQ(1, repo.count);
+        MT_ASSERT_STR_EQ("KEEP", repo.products[0].sku);
+        MT_ASSERT_INT_EQ(3, repo.products[0].stock);
+    }
+}
+
 static void test_export_csv_rejects_regular_file_as_directory(void) {
     const char path[] = "unishop-test-export-parent";
     const us_repository_t repo = {0};
@@ -575,6 +649,8 @@ void run_storage_files_tests(void) {
     MT_RUN(test_repository_save_rejects_empty_path);
     MT_RUN(test_repository_load_preserves_data_on_open_failure);
     MT_RUN(test_repository_load_preserves_data_on_invalid_file);
+    MT_RUN(test_repository_snapshot_roundtrip_at_capacity);
+    MT_RUN(test_repository_load_rejects_invalid_snapshot_fields);
     MT_RUN(test_export_csv_rejects_regular_file_as_directory);
     MT_RUN(test_export_csv_rejects_path_over_capacity);
 #if defined(__linux__)

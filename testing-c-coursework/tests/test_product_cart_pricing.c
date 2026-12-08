@@ -259,6 +259,70 @@ static void test_pricing_error_keeps_output(void) {
     MT_ASSERT_INT_EQ(777, price.total);
 }
 
+/* Проверка обработки SKU, состоящего только из пробелов */
+static void test_product_init_sku_only_spaces(void) {
+    us_product_t p;
+
+    MT_ASSERT_INT_EQ(
+        US_ERR_ARGUMENT,
+        us_product_init(&p, "   ", "Name", 100, 1)
+    );
+}
+
+/* Проверка, что нулевое количество нельзя добавить к запасу */
+static void test_product_release_zero_quantity(void) {
+    us_product_t p;
+
+    us_product_init(&p, "A", "A", 100, 3);
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_product_release(&p, 0));
+    MT_ASSERT_INT_EQ(3, p.stock);
+}
+
+/* Проверка допустимого пополнения запаса ровно до INT_MAX */
+static void test_product_release_int_max_boundary(void) {
+    us_product_t p;
+
+    us_product_init(&p, "A", "A", 100, INT_MAX - 1);
+
+    MT_ASSERT_INT_EQ(US_OK, us_product_release(&p, 1));
+    MT_ASSERT_INT_EQ(INT_MAX, p.stock);
+}
+
+/* Проверка расчёта стоимости корзины ровно на максимальной вместимости */
+static void test_pricing_cart_at_max_capacity(void) {
+    us_product_t items[US_CART_MAX];
+    us_cart_t cart;
+    us_price_t price;
+    int i;
+
+    make_products(items, US_CART_MAX, 5);
+    us_cart_init(&cart);
+
+    for (i = 0; i < US_CART_MAX; ++i) {
+        MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &items[i], 1));
+    }
+
+    MT_ASSERT_INT_EQ(US_CART_MAX, cart.count);
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, NULL, 0, 0, &price));
+    MT_ASSERT_TRUE(price.subtotal == (int64_t)US_CART_MAX * 1000);
+}
+
+/* Проверка корректной обработки обычной корзины с одним товаром */
+static void test_pricing_single_item_cart(void) {
+    us_product_t p;
+    us_cart_t cart;
+    us_price_t price;
+
+    cart_with_one(&cart, &p, 1200, 2);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, NULL, 0, 0, &price));
+    MT_ASSERT_INT_EQ(2400, price.subtotal);
+    MT_ASSERT_INT_EQ(2899, price.total);
+}
+
 /* ---------- запуск ---------- */
 
 typedef struct {
@@ -285,6 +349,11 @@ static const test_case_t TESTS[] = {
     TC(test_pricing_invalid_cart),
     TC(test_pricing_table_regression),
     TC(test_pricing_error_keeps_output),
+    TC(test_product_init_sku_only_spaces),
+    TC(test_product_release_zero_quantity),
+    TC(test_product_release_int_max_boundary),
+    TC(test_pricing_cart_at_max_capacity),
+    TC(test_pricing_single_item_cart),
 };
 
 int main(int argc, char **argv) {

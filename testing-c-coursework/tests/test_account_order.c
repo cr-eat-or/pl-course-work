@@ -30,6 +30,92 @@ static void test_register_accepts_max_email_length(void) {
     MT_ASSERT_STR_EQ(email, auth.users[0].email);
 }
 
+static void test_auth_rejects_invalid_login_arguments(void) {
+    us_auth_t auth;
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_login(NULL, "student", "Study1234", 1000));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_login(&auth, NULL, "Study1234", 1000));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_login(&auth, "student", NULL, 1000));
+}
+
+static void test_registration_username_boundaries(void) {
+    us_auth_t auth;
+    char name[US_USER_MAX + 1];
+    memset(name, 'a', sizeof(name) - 1);
+    name[sizeof(name) - 1] = '\0';
+    us_auth_init(&auth);
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_register(&auth, "", "Study1234", "a@example.test"));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_register(&auth, name, "Study1234", "a@example.test"));
+    MT_ASSERT_INT_EQ(0, auth.count);
+    name[US_USER_MAX - 1] = '\0';
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, name, "Study1234", "a@example.test"));
+    MT_ASSERT_STR_EQ(name, auth.users[0].username);
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_login(&auth, "", "Study1234", 1000));
+}
+
+static void test_register_rejects_email_past_field_limit(void) {
+    us_auth_t auth;
+    char email[US_EMAIL_MAX + 1];
+    const char domain[] = "@example.test";
+    memset(email, 'a', sizeof(email) - sizeof(domain));
+    memcpy(email + sizeof(email) - sizeof(domain), domain, sizeof(domain));
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_ERR_RANGE, us_auth_register(&auth, "student", "Study1234", email));
+    MT_ASSERT_INT_EQ(0, auth.count);
+}
+
+static void test_reset_rejects_invalid_arguments(void) {
+    us_auth_t auth;
+    char token[US_TOKEN_MAX] = "unchanged";
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_issue_reset(NULL, "student", 1000, token, sizeof(token)));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_issue_reset(&auth, NULL, 1000, token, sizeof(token)));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_issue_reset(&auth, "student", 1000, NULL, sizeof(token)));
+    MT_ASSERT_INT_EQ(US_ERR_NOT_FOUND, us_auth_issue_reset(&auth, "unknown", 1000, token, sizeof(token)));
+    MT_ASSERT_STR_EQ("unchanged", token);
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_reset_password(NULL, "student", token, "Newpass123", 1001));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_reset_password(&auth, NULL, token, "Newpass123", 1001));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_reset_password(&auth, "student", NULL, "Newpass123", 1001));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_auth_reset_password(&auth, "student", token, NULL, 1001));
+}
+
+static void test_reset_rejects_mismatched_token(void) {
+    us_auth_t auth;
+    char token[US_TOKEN_MAX];
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "student", "Study1234", "a@example.test"));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_issue_reset(&auth, "student", 1000, token, sizeof(token)));
+
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_reset_password(&auth, "student", "invalid", "Newpass123", 1001));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "student", "Study1234", 1002));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_reset_password(&auth, "student", token, "Newpass123", 1003));
+}
+
+static void test_order_rejects_invalid_arguments(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_order_t order = {0};
+    char name[US_USER_MAX + 1];
+    memset(name, 'a', sizeof(name) - 1);
+    name[sizeof(name) - 1] = '\0';
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "A", "A", 1000, 5));
+    us_cart_init(&cart);
+    MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &product, 2));
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_order_create(NULL, 1, "student", &cart, NULL, 0, 0));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_order_create(&order, 1, NULL, &cart, NULL, 0, 0));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_order_create(&order, 1, "student", NULL, NULL, 0, 0));
+    MT_ASSERT_INT_EQ(US_ERR_RANGE, us_order_create(&order, 1, name, &cart, NULL, 0, 0));
+    MT_ASSERT_INT_EQ(5, product.stock);
+    MT_ASSERT_INT_EQ(1, cart.count);
+    MT_ASSERT_INT_EQ(2, cart.lines[0].quantity);
+    MT_ASSERT_INT_EQ(0, order.id);
+    MT_ASSERT_INT_EQ(US_ERR_STATE, us_order_ship(NULL));
+    MT_ASSERT_INT_EQ(US_ERR_STATE, us_order_cancel(NULL));
+}
+
 static void test_login_valid(void) {
     us_auth_t auth;
     us_auth_init(&auth);
@@ -286,6 +372,12 @@ static void test_integration_cart_to_order_snapshot(void) {
 }
 
 void run_account_order_tests(void) {
+    MT_RUN(test_auth_rejects_invalid_login_arguments);
+    MT_RUN(test_registration_username_boundaries);
+    MT_RUN(test_register_rejects_email_past_field_limit);
+    MT_RUN(test_reset_rejects_invalid_arguments);
+    MT_RUN(test_reset_rejects_mismatched_token);
+    MT_RUN(test_order_rejects_invalid_arguments);
     MT_RUN(test_auth_init_empty);
     MT_RUN(test_register_null);
     MT_RUN(test_register_accepts_max_email_length);

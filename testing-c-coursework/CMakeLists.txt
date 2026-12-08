@@ -38,6 +38,8 @@ target_link_libraries(unishop_cli PRIVATE unishop)
 
 include(CTest)
 if(BUILD_TESTING)
+    add_test(NAME unishop_cli_smoke COMMAND unishop_cli)
+
     add_executable(unishop_tests
         tests/test_main.c
         tests/minitest.c

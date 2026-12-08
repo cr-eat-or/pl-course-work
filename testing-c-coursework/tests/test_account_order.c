@@ -123,6 +123,16 @@ static void test_order_reservation_rollback(void) {
     MT_ASSERT_INT_EQ(2, cart.count);
     MT_ASSERT_INT_EQ(2, cart.lines[0].quantity);
     MT_ASSERT_INT_EQ(2, cart.lines[1].quantity);
+
+    /* Once both positions can be reserved, a pricing error must also roll back. */
+    second.stock = 6;
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT,
+        us_order_create(&order, 1, "student", &cart, NULL, 0, -1));
+    MT_ASSERT_INT_EQ(5, first.stock);
+    MT_ASSERT_INT_EQ(6, second.stock);
+    MT_ASSERT_INT_EQ(2, cart.count);
+    MT_ASSERT_INT_EQ(2, cart.lines[0].quantity);
+    MT_ASSERT_INT_EQ(2, cart.lines[1].quantity);
 }
 
 /* ---------- TABLE-DRIVEN ---------- */

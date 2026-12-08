@@ -2,11 +2,19 @@
 
 #include <string.h>
 
+static void release_reserved_items(const us_cart_t *cart, size_t count) {
+    while (count > 0) {
+        --count;
+        us_product_release(cart->lines[count].product, cart->lines[count].quantity);
+    }
+}
+
 int us_order_create(us_order_t *order, unsigned id, const char *username,
                     us_cart_t *cart, const char *coupon, int vip, int tax_basis_points) {
     size_t i;
     size_t username_length;
     int rc;
+    us_price_t price;
     if (!order || !username || !cart) {
         return US_ERR_ARGUMENT;
     }
@@ -17,17 +25,16 @@ int us_order_create(us_order_t *order, unsigned id, const char *username,
     for (i = 0; i < cart->count; ++i) {
         rc = us_product_reserve(cart->lines[i].product, cart->lines[i].quantity);
         if (rc != US_OK) {
-            while (i > 0) {
-                --i;
-                us_product_release(cart->lines[i].product, cart->lines[i].quantity);
-            }
+            release_reserved_items(cart, i);
             return rc;
         }
     }
-    rc = us_calculate_total(cart, coupon, vip, tax_basis_points, &order->price);
+    rc = us_calculate_total(cart, coupon, vip, tax_basis_points, &price);
     if (rc != US_OK) {
+        release_reserved_items(cart, cart->count);
         return rc;
     }
+    order->price = price;
     order->id = id;
     memcpy(order->username, username, username_length + 1);
     order->cart = *cart;

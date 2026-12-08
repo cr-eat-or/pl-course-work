@@ -1,0 +1,19 @@
+unishop_tests 0 0
+test_product_init_long_strings 1 0.056592
+test_product_init_negative_price 1 0.01139
+test_product_reserve_whole_stock 1 0.01072
+test_product_reserve_zero_quantity 1 0.011001
+test_product_release_invalid_quantity 1 0.011802
+test_cart_add_capacity 1 0.010427
+test_cart_add_zero_quantity 1 0.011577
+test_cart_add_same_sku_sums 1 0.012387
+test_cart_remove_middle_and_full 1 0.01228
+test_cart_subtotal_large_values 1 0.01015
+test_pricing_negative_tax 1 0.010979
+test_pricing_fixed_coupon_cap 1 0.012657
+test_pricing_tax_overflow 1 0.011729
+test_pricing_invalid_cart 1 0.01297
+test_pricing_table_regression 1 0.010875
+test_pricing_error_keeps_output 1 0.01057
+---
+unishop_tests

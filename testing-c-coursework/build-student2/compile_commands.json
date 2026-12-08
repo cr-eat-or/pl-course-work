@@ -1,0 +1,92 @@
+[
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles\\unishop.dir\\src\\product.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\src\\product.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/src/product.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop.dir/src/product.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles\\unishop.dir\\src\\cart.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\src\\cart.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/src/cart.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop.dir/src/cart.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles\\unishop.dir\\src\\pricing.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\src\\pricing.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/src/pricing.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop.dir/src/pricing.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles\\unishop.dir\\src\\auth.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\src\\auth.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/src/auth.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop.dir/src/auth.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles\\unishop.dir\\src\\order.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\src\\order.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/src/order.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop.dir/src/order.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles\\unishop.dir\\src\\storage.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\src\\storage.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/src/storage.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop.dir/src/storage.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles\\unishop.dir\\src\\files.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\src\\files.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/src/files.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop.dir/src/files.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -o CMakeFiles\\unishop_cli.dir\\src\\main.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\src\\main.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/src/main.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop_cli.dir/src/main.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/tests -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -o CMakeFiles\\unishop_tests.dir\\tests\\test_main.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\tests\\test_main.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_main.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop_tests.dir/tests/test_main.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/tests -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -o CMakeFiles\\unishop_tests.dir\\tests\\minitest.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\tests\\minitest.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/tests/minitest.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop_tests.dir/tests/minitest.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/tests -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -o CMakeFiles\\unishop_tests.dir\\tests\\test_catalog.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\tests\\test_catalog.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_catalog.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop_tests.dir/tests/test_catalog.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/tests -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -o CMakeFiles\\unishop_tests.dir\\tests\\test_account_order.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\tests\\test_account_order.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_account_order.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop_tests.dir/tests/test_account_order.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/tests -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -o CMakeFiles\\unishop_tests.dir\\tests\\test_storage_files.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\tests\\test_storage_files.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -o CMakeFiles\\unishop_tests_pcp.dir\\tests\\test_product_cart_pricing.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\tests\\test_product_cart_pricing.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_product_cart_pricing.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop_tests_pcp.dir/tests/test_product_cart_pricing.c.obj"
+},
+{
+  "directory": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2",
+  "command": "C:\\w64devkit\\bin\\cc.exe -IC:/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -o CMakeFiles\\unishop_tests_pcp.dir\\tests\\minitest.c.obj -c C:\\Users\\parap\\pl_course_work\\testing-c-coursework\\tests\\minitest.c",
+  "file": "C:/Users/parap/pl_course_work/testing-c-coursework/tests/minitest.c",
+  "output": "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/CMakeFiles/unishop_tests_pcp.dir/tests/minitest.c.obj"
+}
+]

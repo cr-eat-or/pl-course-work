@@ -1,0 +1,56 @@
+[
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-cov-wsl",
+  "command": "/usr/bin/gcc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -g --coverage -o CMakeFiles/unishop.dir/src/product.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c",
+  "output": "CMakeFiles/unishop.dir/src/product.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-cov-wsl",
+  "command": "/usr/bin/gcc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -g --coverage -o CMakeFiles/unishop.dir/src/cart.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/cart.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/cart.c",
+  "output": "CMakeFiles/unishop.dir/src/cart.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-cov-wsl",
+  "command": "/usr/bin/gcc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -g --coverage -o CMakeFiles/unishop.dir/src/pricing.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/pricing.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/pricing.c",
+  "output": "CMakeFiles/unishop.dir/src/pricing.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-cov-wsl",
+  "command": "/usr/bin/gcc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -g --coverage -o CMakeFiles/unishop.dir/src/auth.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/auth.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/auth.c",
+  "output": "CMakeFiles/unishop.dir/src/auth.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-cov-wsl",
+  "command": "/usr/bin/gcc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -g --coverage -o CMakeFiles/unishop.dir/src/order.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/order.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/order.c",
+  "output": "CMakeFiles/unishop.dir/src/order.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-cov-wsl",
+  "command": "/usr/bin/gcc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -g --coverage -o CMakeFiles/unishop.dir/src/storage.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/storage.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/storage.c",
+  "output": "CMakeFiles/unishop.dir/src/storage.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-cov-wsl",
+  "command": "/usr/bin/gcc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -g --coverage -o CMakeFiles/unishop.dir/src/files.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/files.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/files.c",
+  "output": "CMakeFiles/unishop.dir/src/files.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-cov-wsl",
+  "command": "/usr/bin/gcc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -O0 -g --coverage -o CMakeFiles/unishop_cli.dir/src/main.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/main.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/main.c",
+  "output": "CMakeFiles/unishop_cli.dir/src/main.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-cov-wsl",
+  "command": "/usr/bin/gcc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -g -std=c11 -O0 -g --coverage -o CMakeFiles/unishop_tests.dir/tests/test_main.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_main.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_main.c",
+  "output": "CMakeFiles/unishop_tests.dir/tests/test_main.c.o"
+}
+]

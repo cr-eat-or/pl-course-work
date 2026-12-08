@@ -1,0 +1,18 @@
+# ninja log v5
+29	264	1796761588606196500	CMakeFiles/unishop.dir/src/pricing.c.o	be67b2f67e43aec8
+27	292	1796761588618533900	CMakeFiles/unishop.dir/src/product.c.o	9456be365055b4c
+28	303	1796761588650421000	CMakeFiles/unishop.dir/src/cart.c.o	1694361dee51f265
+32	411	1796761588747714400	CMakeFiles/unishop.dir/src/order.c.o	9339d2fcd676fb74
+36	431	1796761588775087000	CMakeFiles/unishop.dir/src/storage.c.o	95f61484ae0d27e0
+295	503	1796761588843272400	CMakeFiles/unishop_cli.dir/src/main.c.o	3c6715a56c4d9785
+31	516	1796761588866369100	CMakeFiles/unishop.dir/src/auth.c.o	b7a7e1c0d097fd05
+285	556	1796761588900389700	CMakeFiles/unishop.dir/src/files.c.o	2d6ad66c6ec34d76
+563	748	1796761589095449200	libunishop.a	9999b729c0a4ebdf
+749	964	1796761589296712200	unishop_cli	54d8e84b3518c60
+312	1673	1796761590014580100	CMakeFiles/unishop_tests.dir/tests/test_main.c.o	ed02eae4ae09753
+1682	1899	1796761590235284100	unishop_tests	78ddf574249c8fd4
+54	237	1796761991110171200	CMakeFiles/unishop.dir/src/files.c.o	2d6ad66c6ec34d76
+244	420	1796761991299638300	libunishop.a	9999b729c0a4ebdf
+421	619	1796761991496522200	unishop_cli	54d8e84b3518c60
+55	1290	1796761992142733300	CMakeFiles/unishop_tests.dir/tests/test_main.c.o	ed02eae4ae09753
+1293	1575	1796761992424734800	unishop_tests	78ddf574249c8fd4

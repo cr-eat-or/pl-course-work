@@ -1,0 +1,145 @@
+        -:    0:Source:/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/storage.c
+        -:    0:Graph:CMakeFiles/unishop.dir/src/storage.c.gcno
+        -:    0:Data:CMakeFiles/unishop.dir/src/storage.c.gcda
+        -:    0:Runs:1
+        -:    1:#include "unishop/storage.h"
+        -:    2:
+        -:    3:#include <stdio.h>
+        -:    4:#include <string.h>
+        -:    5:
+function us_repository_init called 3 returned 100% blocks executed 100%
+        3:    6:void us_repository_init(us_repository_t *repo) {
+        3:    7:    if (repo) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+        3:    8:        repo->count = 0;
+        -:    9:    }
+        3:   10:}
+        -:   11:
+function us_repository_put called 39 returned 100% blocks executed 80%
+       39:   12:int us_repository_put(us_repository_t *repo, const us_product_t *product) {
+        -:   13:    us_product_t *existing;
+       39:   14:    if (!repo || !product) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 0% (fallthrough)
+branch  3 taken 100%
+    #####:   15:        return US_ERR_ARGUMENT;
+        -:   16:    }
+       39:   17:    existing = us_repository_find(repo, product->sku);
+call    0 returned 100%
+       39:   18:    if (existing) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   19:        *existing = *product;
+    #####:   20:        return US_OK;
+        -:   21:    }
+       39:   22:    if (repo->count >= US_PRODUCTS_MAX) {
+branch  0 taken 3% (fallthrough)
+branch  1 taken 97%
+        1:   23:        return US_ERR_RANGE;
+        -:   24:    }
+       38:   25:    repo->products[repo->count++] = *product;
+       38:   26:    return US_OK;
+        -:   27:}
+        -:   28:
+function us_repository_find called 41 returned 100% blocks executed 90%
+       41:   29:us_product_t *us_repository_find(us_repository_t *repo, const char *sku) {
+        -:   30:    size_t i;
+       41:   31:    if (!repo || !sku) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 0% (fallthrough)
+branch  3 taken 100%
+    #####:   32:        return NULL;
+        -:   33:    }
+      579:   34:    for (i = 0; i < repo->count; ++i) {
+branch  0 taken 93%
+branch  1 taken 7% (fallthrough)
+      540:   35:        if (strcmp(repo->products[i].sku, sku) == 0) {
+branch  0 taken 1% (fallthrough)
+branch  1 taken 100%
+        2:   36:            return &repo->products[i];
+        -:   37:        }
+        -:   38:    }
+       39:   39:    return NULL;
+        -:   40:}
+        -:   41:
+function us_repository_search called 1 returned 100% blocks executed 92%
+        1:   42:size_t us_repository_search(const us_repository_t *repo, const char *text,
+        -:   43:                            us_product_t *results, size_t capacity) {
+        -:   44:    size_t i;
+        1:   45:    size_t found = 0;
+        1:   46:    if (!repo || !text || !results) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 100% (fallthrough)
+branch  3 taken 0%
+branch  4 taken 0% (fallthrough)
+branch  5 taken 100%
+    #####:   47:        return 0;
+        -:   48:    }
+        3:   49:    for (i = 0; i < repo->count; ++i) {
+branch  0 taken 100%
+branch  1 taken 0% (fallthrough)
+        3:   50:        if (found >= capacity) {
+branch  0 taken 33% (fallthrough)
+branch  1 taken 67%
+        1:   51:            break;
+        -:   52:        }
+        2:   53:        if (strstr(repo->products[i].name, text)) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+        2:   54:            results[found++] = repo->products[i];
+        -:   55:        }
+        -:   56:    }
+        1:   57:    return found;
+        -:   58:}
+        -:   59:
+function us_repository_save called 0 returned 0% blocks executed 0%
+    #####:   60:int us_repository_save(const us_repository_t *repo, const char *path) {
+        -:   61:    FILE *file;
+    #####:   62:    if (!repo || !path) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+    #####:   63:        return US_ERR_ARGUMENT;
+        -:   64:    }
+    #####:   65:    file = fopen(path, "wb");
+call    0 never executed
+    #####:   66:    if (!file) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   67:        return US_ERR_IO;
+        -:   68:    }
+    #####:   69:    fwrite(repo, sizeof(*repo), 1, file);
+call    0 never executed
+    #####:   70:    fclose(file);
+call    0 never executed
+    #####:   71:    return US_OK;
+        -:   72:}
+        -:   73:
+function us_repository_load called 0 returned 0% blocks executed 0%
+    #####:   74:int us_repository_load(us_repository_t *repo, const char *path) {
+        -:   75:    FILE *file;
+    #####:   76:    if (!repo || !path) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+    #####:   77:        return US_ERR_ARGUMENT;
+        -:   78:    }
+    #####:   79:    file = fopen(path, "rb");
+call    0 never executed
+    #####:   80:    if (!file) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   81:        return US_ERR_IO;
+        -:   82:    }
+    #####:   83:    fread(repo, sizeof(*repo), 1, file);
+call    0 never executed
+    #####:   84:    fclose(file);
+call    0 never executed
+    #####:   85:    return US_OK;
+        -:   86:}

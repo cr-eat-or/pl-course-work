@@ -1,0 +1,361 @@
+Start testing: Dec 08 22:14 RTZ 2 (зима)
+----------------------------------------------------------
+1/17 Testing: unishop_tests
+1/17 Test: unishop_tests
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests.exe"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"unishop_tests" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+bad password: wrong
+C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_account_order.c:131: assertion failed: (long long)(5) == (long long)(first.stock)
+bad password: wrong
+bad password: wrong
+bad password: wrong
+bad password: wrong
+bad password: wrong
+bad password: wrong
+bad password: wrong
+bad password: wrong
+bad password: wrong
+bad password: wrong
+bad password: Study1234
+C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c:149: assertion failed: fixture != NULL
+C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c:181: assertion failed: fixture != NULL
+C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c:228: assertion failed: fixture != NULL
+C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c:337: assertion failed: fixture != NULL
+C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c:356: assertion failed: fixture != NULL
+C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c:382: assertion failed: fixture != NULL
+C:/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c:486: assertion failed: fixture != NULL
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+[PASS] test_sku_is_trimmed_and_uppercased
+[PASS] test_price_table
+[PASS] test_integration_products_to_cart_to_subtotal
+[PASS] test_auth_init_empty
+[PASS] test_register_null
+[PASS] test_register_accepts_max_email_length
+[PASS] test_login_valid
+[PASS] test_login_resets_failures
+[PASS] test_normalized_duplicate
+[PASS] test_issue_reset_respects_output_capacity
+[PASS] test_reset_token_single_use
+[PASS] test_order_pay_null
+[PASS] test_order_accepts_max_username_length
+[FAIL] test_order_reservation_rollback
+[PASS] test_registration_table
+[PASS] test_auth_time_table
+[PASS] test_order_transitions_table
+[PASS] test_integration_register_login_reset_login
+[PASS] test_integration_cart_to_order_snapshot
+[PASS] test_repository_init_clears_count
+[PASS] test_repository_put_copies_product
+[PASS] test_repository_put_replaces_same_sku
+[PASS] test_repository_find_requires_exact_sku
+[PASS] test_repository_rejects_missing_arguments
+[PASS] test_file_operations_reject_missing_arguments
+[PASS] test_repository_search_table
+[PASS] test_parse_product_line_table
+[FAIL] test_integration_repository_save_load
+[FAIL] test_repository_save_writes_only_active_fields
+[FAIL] test_integration_import_repository_export
+[PASS] test_repository_search_preserves_result_on_no_match
+[PASS] test_repository_search_respects_result_capacity
+[PASS] test_repository_replaces_existing_product_at_capacity
+[PASS] test_repository_rejects_new_product_at_capacity
+[PASS] test_repository_save_rejects_empty_path
+[PASS] test_repository_load_preserves_data_on_open_failure
+[FAIL] test_repository_load_preserves_data_on_invalid_file
+[FAIL] test_export_csv_rejects_regular_file_as_directory
+[PASS] test_export_csv_rejects_path_over_capacity
+[FAIL] test_backup_file_copies_binary_data_with_long_paths
+[PASS] test_parse_product_line_respects_explicit_size
+[PASS] test_parse_product_line_preserves_64_bit_price
+[PASS] test_repository_search_arguments_table
+[PASS] test_parse_product_line_endings_table
+[FAIL] test_integration_import_save_load_search
+[PASS] test_parse_product_line_invalid_fields_table
+[PASS] test_parse_product_line_accepts_maximum_fields
+50 tests, 8 failures
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Failed.
+"unishop_tests" end time: Dec 08 22:14 RTZ 2 (зима)
+"unishop_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/17 Testing: test_product_init_long_strings
+2/17 Test: test_product_init_long_strings
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_product_init_long_strings"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_product_init_long_strings" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_product_init_long_strings
+1 tests, 0 failures
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"test_product_init_long_strings" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_product_init_long_strings" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/17 Testing: test_product_init_negative_price
+3/17 Test: test_product_init_negative_price
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_product_init_negative_price"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_product_init_negative_price" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_product_init_negative_price
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_product_init_negative_price" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_product_init_negative_price" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/17 Testing: test_product_reserve_whole_stock
+4/17 Test: test_product_reserve_whole_stock
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_product_reserve_whole_stock"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_product_reserve_whole_stock" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_product_reserve_whole_stock
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_product_reserve_whole_stock" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_product_reserve_whole_stock" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/17 Testing: test_product_reserve_zero_quantity
+5/17 Test: test_product_reserve_zero_quantity
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_product_reserve_zero_quantity"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_product_reserve_zero_quantity" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_product_reserve_zero_quantity
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_product_reserve_zero_quantity" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_product_reserve_zero_quantity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/17 Testing: test_product_release_invalid_quantity
+6/17 Test: test_product_release_invalid_quantity
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_product_release_invalid_quantity"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_product_release_invalid_quantity" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_product_release_invalid_quantity
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_product_release_invalid_quantity" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_product_release_invalid_quantity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/17 Testing: test_cart_add_capacity
+7/17 Test: test_cart_add_capacity
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_cart_add_capacity"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_cart_add_capacity" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_cart_add_capacity
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_cart_add_capacity" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_cart_add_capacity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/17 Testing: test_cart_add_zero_quantity
+8/17 Test: test_cart_add_zero_quantity
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_cart_add_zero_quantity"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_cart_add_zero_quantity" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_cart_add_zero_quantity
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_cart_add_zero_quantity" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_cart_add_zero_quantity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/17 Testing: test_cart_add_same_sku_sums
+9/17 Test: test_cart_add_same_sku_sums
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_cart_add_same_sku_sums"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_cart_add_same_sku_sums" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_cart_add_same_sku_sums
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_cart_add_same_sku_sums" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_cart_add_same_sku_sums" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/17 Testing: test_cart_remove_middle_and_full
+10/17 Test: test_cart_remove_middle_and_full
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_cart_remove_middle_and_full"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_cart_remove_middle_and_full" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_cart_remove_middle_and_full
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_cart_remove_middle_and_full" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_cart_remove_middle_and_full" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/17 Testing: test_cart_subtotal_large_values
+11/17 Test: test_cart_subtotal_large_values
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_cart_subtotal_large_values"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_cart_subtotal_large_values" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_cart_subtotal_large_values
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_cart_subtotal_large_values" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_cart_subtotal_large_values" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/17 Testing: test_pricing_negative_tax
+12/17 Test: test_pricing_negative_tax
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_pricing_negative_tax"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_pricing_negative_tax" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_pricing_negative_tax
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_pricing_negative_tax" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_pricing_negative_tax" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/17 Testing: test_pricing_fixed_coupon_cap
+13/17 Test: test_pricing_fixed_coupon_cap
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_pricing_fixed_coupon_cap"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_pricing_fixed_coupon_cap" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_pricing_fixed_coupon_cap
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_pricing_fixed_coupon_cap" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_pricing_fixed_coupon_cap" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/17 Testing: test_pricing_tax_overflow
+14/17 Test: test_pricing_tax_overflow
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_pricing_tax_overflow"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_pricing_tax_overflow" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_pricing_tax_overflow
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_pricing_tax_overflow" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_pricing_tax_overflow" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/17 Testing: test_pricing_invalid_cart
+15/17 Test: test_pricing_invalid_cart
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_pricing_invalid_cart"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_pricing_invalid_cart" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_pricing_invalid_cart
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_pricing_invalid_cart" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_pricing_invalid_cart" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/17 Testing: test_pricing_table_regression
+16/17 Test: test_pricing_table_regression
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_pricing_table_regression"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_pricing_table_regression" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_pricing_table_regression
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_pricing_table_regression" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_pricing_table_regression" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/17 Testing: test_pricing_error_keeps_output
+17/17 Test: test_pricing_error_keeps_output
+Command: "C:/Users/parap/pl_course_work/testing-c-coursework/build-student2/unishop_tests_pcp.exe" "test_pricing_error_keeps_output"
+Directory: C:/Users/parap/pl_course_work/testing-c-coursework/build-student2
+"test_pricing_error_keeps_output" start time: Dec 08 22:14 RTZ 2 (зима)
+Output:
+----------------------------------------------------------
+[PASS] test_pricing_error_keeps_output
+1 tests, 0 failures
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_pricing_error_keeps_output" end time: Dec 08 22:14 RTZ 2 (зима)
+"test_pricing_error_keeps_output" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 08 22:14 RTZ 2 (зима)

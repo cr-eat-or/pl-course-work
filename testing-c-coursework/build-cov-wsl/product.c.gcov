@@ -1,0 +1,89 @@
+        -:    0:Source:/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c
+        -:    0:Graph:CMakeFiles/unishop.dir/src/product.c.gcno
+        -:    0:Data:CMakeFiles/unishop.dir/src/product.c.gcda
+        -:    0:Runs:1
+        -:    1:#include "unishop/product.h"
+        -:    2:
+        -:    3:#include <ctype.h>
+        -:    4:#include <string.h>
+        -:    5:
+function us_product_init called 93 returned 100% blocks executed 100%
+       93:    6:int us_product_init(us_product_t *product, const char *sku, const char *name,
+        -:    7:                    int64_t price_cents, int stock) {
+        -:    8:    size_t begin, end, len, i;
+        -:    9:    char normalized[US_SKU_MAX];
+       93:   10:    if (!product || !sku || !name || price_cents < 0 || stock < 0) {
+branch  0 taken 99% (fallthrough)
+branch  1 taken 1%
+branch  2 taken 99% (fallthrough)
+branch  3 taken 1%
+branch  4 taken 99% (fallthrough)
+branch  5 taken 1%
+branch  6 taken 99% (fallthrough)
+branch  7 taken 1%
+branch  8 taken 1% (fallthrough)
+branch  9 taken 99%
+        5:   11:        return US_ERR_ARGUMENT;
+        -:   12:    }
+       88:   13:    begin = strspn(sku, " \t\r\n");
+       88:   14:    end = strlen(sku);
+       89:   15:    while (end > begin && isspace((unsigned char)sku[end - 1])) {
+branch  0 taken 98% (fallthrough)
+branch  1 taken 2%
+branch  2 taken 1%
+branch  3 taken 99% (fallthrough)
+        1:   16:        end--;
+        -:   17:    }
+       88:   18:    len = end - begin;
+       88:   19:    if (len == 0 || len >= US_SKU_MAX || strlen(name) >= US_NAME_MAX) {
+branch  0 taken 98% (fallthrough)
+branch  1 taken 2%
+branch  2 taken 99% (fallthrough)
+branch  3 taken 1%
+branch  4 taken 1% (fallthrough)
+branch  5 taken 99%
+        4:   20:        return US_ERR_ARGUMENT;
+        -:   21:    }
+      270:   22:    for (i = 0; i < len; ++i) {
+branch  0 taken 69%
+branch  1 taken 31% (fallthrough)
+      186:   23:        normalized[i] = (char)toupper((unsigned char)sku[begin + i]);
+        -:   24:    }
+       84:   25:    normalized[len] = '\0';
+       84:   26:    strcpy(product->sku, normalized);
+       84:   27:    strcpy(product->name, name);
+       84:   28:    product->price_cents = price_cents;
+       84:   29:    product->stock = stock;
+       84:   30:    return US_OK;
+        -:   31:}
+        -:   32:
+function us_product_reserve called 9 returned 100% blocks executed 86%
+        9:   33:int us_product_reserve(us_product_t *product, int quantity) {
+        9:   34:    if (!product || quantity < 0) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 0% (fallthrough)
+branch  3 taken 100%
+    #####:   35:        return US_ERR_ARGUMENT;
+        -:   36:    }
+        9:   37:    if (quantity > product->stock) {
+branch  0 taken 11% (fallthrough)
+branch  1 taken 89%
+        1:   38:        return US_ERR_STOCK;
+        -:   39:    }
+        8:   40:    product->stock -= quantity;
+        8:   41:    return US_OK;
+        -:   42:}
+        -:   43:
+function us_product_release called 3 returned 100% blocks executed 80%
+        3:   44:int us_product_release(us_product_t *product, int quantity) {
+        3:   45:    if (!product || quantity < 0) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 0% (fallthrough)
+branch  3 taken 100%
+    #####:   46:        return US_ERR_ARGUMENT;
+        -:   47:    }
+        3:   48:    product->stock += quantity;
+        3:   49:    return US_OK;
+        -:   50:}

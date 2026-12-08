@@ -1,0 +1,91 @@
+        -:    0:Source:/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/files.c
+        -:    0:Graph:CMakeFiles/unishop.dir/src/files.c.gcno
+        -:    0:Data:CMakeFiles/unishop.dir/src/files.c.gcda
+        -:    0:Runs:1
+        -:    1:#include "unishop/files.h"
+        -:    2:
+        -:    3:#include <stdio.h>
+        -:    4:#include <stdlib.h>
+        -:    5:#include <string.h>
+        -:    6:
+function us_export_csv called 0 returned 0% blocks executed 0%
+    #####:    7:int us_export_csv(const us_repository_t *repo, const char *directory, const char *filename) {
+        -:    8:    char path[128];
+        -:    9:    FILE *file;
+        -:   10:    size_t i;
+    #####:   11:    if (!repo || !directory || !filename) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+    #####:   12:        return US_ERR_ARGUMENT;
+        -:   13:    }
+    #####:   14:    sprintf(path, "%s/%s", directory, filename);
+    #####:   15:    file = fopen(path, "w");
+call    0 never executed
+    #####:   16:    if (!file) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   17:        return US_ERR_IO;
+        -:   18:    }
+    #####:   19:    fputs("sku,name,price_cents,stock\n", file);
+call    0 never executed
+    #####:   20:    for (i = 0; i < repo->count; ++i) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   21:        fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
+    #####:   22:                repo->products[i].name, (long long)repo->products[i].price_cents,
+    #####:   23:                repo->products[i].stock);
+call    0 never executed
+        -:   24:    }
+    #####:   25:    fclose(file);
+call    0 never executed
+    #####:   26:    return US_OK;
+        -:   27:}
+        -:   28:
+function us_backup_file called 0 returned 0% blocks executed 0%
+    #####:   29:int us_backup_file(const char *source, const char *destination) {
+        -:   30:    char command[256];
+    #####:   31:    if (!source || !destination) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+    #####:   32:        return US_ERR_ARGUMENT;
+        -:   33:    }
+    #####:   34:    sprintf(command, "cp %s %s", source, destination);
+    #####:   35:    return system(command);
+call    0 never executed
+        -:   36:}
+        -:   37:
+function us_parse_product_line called 3 returned 100% blocks executed 90%
+        3:   38:int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
+        -:   39:    char buffer[96];
+        -:   40:    char sku[US_SKU_MAX];
+        -:   41:    char name[US_NAME_MAX];
+        -:   42:    long long price;
+        -:   43:    int stock;
+        3:   44:    if (!data || !product) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 0% (fallthrough)
+branch  3 taken 100%
+    #####:   45:        return US_ERR_ARGUMENT;
+        -:   46:    }
+        3:   47:    if (size >= sizeof(buffer)) {
+branch  0 taken 33% (fallthrough)
+branch  1 taken 67%
+        1:   48:        return US_ERR_ARGUMENT; /* reject too-long input before copying */
+        -:   49:    }
+        2:   50:    memcpy(buffer, data, size);
+        2:   51:    buffer[size] = '\0';
+        2:   52:    if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d", sku, name, &price, &stock) != 4) {
+branch  0 taken 50% (fallthrough)
+branch  1 taken 50%
+        1:   53:        return US_ERR_FORMAT;
+        -:   54:    }
+        1:   55:    return us_product_init(product, sku, name, price, stock);
+call    0 returned 100%
+        -:   56:}

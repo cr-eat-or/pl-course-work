@@ -1,0 +1,80 @@
+[
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles/unishop.dir/src/product.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c",
+  "output": "CMakeFiles/unishop.dir/src/product.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles/unishop.dir/src/cart.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/cart.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/cart.c",
+  "output": "CMakeFiles/unishop.dir/src/cart.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles/unishop.dir/src/pricing.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/pricing.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/pricing.c",
+  "output": "CMakeFiles/unishop.dir/src/pricing.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles/unishop.dir/src/auth.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/auth.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/auth.c",
+  "output": "CMakeFiles/unishop.dir/src/auth.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles/unishop.dir/src/order.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/order.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/order.c",
+  "output": "CMakeFiles/unishop.dir/src/order.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles/unishop.dir/src/storage.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/storage.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/storage.c",
+  "output": "CMakeFiles/unishop.dir/src/storage.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -o CMakeFiles/unishop.dir/src/files.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/files.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/files.c",
+  "output": "CMakeFiles/unishop.dir/src/files.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -o CMakeFiles/unishop_cli.dir/src/main.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/main.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/main.c",
+  "output": "CMakeFiles/unishop_cli.dir/src/main.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -o CMakeFiles/unishop_tests.dir/tests/test_main.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_main.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_main.c",
+  "output": "CMakeFiles/unishop_tests.dir/tests/test_main.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -o CMakeFiles/unishop_tests.dir/tests/minitest.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/minitest.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/minitest.c",
+  "output": "CMakeFiles/unishop_tests.dir/tests/minitest.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -o CMakeFiles/unishop_tests.dir/tests/test_catalog.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_catalog.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_catalog.c",
+  "output": "CMakeFiles/unishop_tests.dir/tests/test_catalog.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -o CMakeFiles/unishop_tests.dir/tests/test_account_order.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_account_order.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_account_order.c",
+  "output": "CMakeFiles/unishop_tests.dir/tests/test_account_order.c.o"
+},
+{
+  "directory": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-gcc",
+  "command": "/usr/bin/cc -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests -I/mnt/c/Users/parap/pl_course_work/testing-c-coursework/include -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -std=c11 -o CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.o -c /mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c",
+  "file": "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/tests/test_storage_files.c",
+  "output": "CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.o"
+}
+]

@@ -1,0 +1,117 @@
+        -:    0:Source:/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/order.c
+        -:    0:Graph:CMakeFiles/unishop.dir/src/order.c.gcno
+        -:    0:Data:CMakeFiles/unishop.dir/src/order.c.gcda
+        -:    0:Runs:1
+        -:    1:#include "unishop/order.h"
+        -:    2:
+        -:    3:#include <string.h>
+        -:    4:
+function us_order_create called 8 returned 100% blocks executed 91%
+        8:    5:int us_order_create(us_order_t *order, unsigned id, const char *username,
+        -:    6:                    us_cart_t *cart, const char *coupon, int vip, int tax_basis_points) {
+        8:    7:    size_t i, reserved = 0;
+        -:    8:    int rc;
+        8:    9:    if (!order || !username || !cart) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 100% (fallthrough)
+branch  3 taken 0%
+branch  4 taken 0% (fallthrough)
+branch  5 taken 100%
+    #####:   10:        return US_ERR_ARGUMENT;
+        -:   11:    }
+        8:   12:    if (strlen(username) >= US_USER_MAX) {
+branch  0 taken 12% (fallthrough)
+branch  1 taken 88%
+        1:   13:        return US_ERR_ARGUMENT;
+        -:   14:    }
+       14:   15:    for (i = 0; i < cart->count; ++i) {
+branch  0 taken 57%
+branch  1 taken 43% (fallthrough)
+        8:   16:        rc = us_product_reserve(cart->lines[i].product, cart->lines[i].quantity);
+call    0 returned 100%
+        8:   17:        if (rc != US_OK) {
+branch  0 taken 12% (fallthrough)
+branch  1 taken 88%
+        1:   18:            goto rollback;
+        -:   19:        }
+        7:   20:        reserved = i + 1;
+        -:   21:    }
+        6:   22:    rc = us_calculate_total(cart, coupon, vip, tax_basis_points, &order->price);
+call    0 returned 100%
+        6:   23:    if (rc != US_OK) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   24:        goto rollback;
+        -:   25:    }
+        6:   26:    order->id = id;
+        6:   27:    strcpy(order->username, username);
+        6:   28:    order->cart = *cart;
+        6:   29:    order->status = US_ORDER_NEW;
+        6:   30:    us_cart_clear(cart);
+call    0 returned 100%
+        6:   31:    return US_OK;
+        1:   32:rollback:
+        2:   33:    for (i = 0; i < reserved; ++i) {
+branch  0 taken 50%
+branch  1 taken 50% (fallthrough)
+        1:   34:        us_product_release(cart->lines[i].product, cart->lines[i].quantity);
+call    0 returned 100%
+        -:   35:    }
+        1:   36:    return rc;
+        -:   37:}
+        -:   38:
+function us_order_pay called 3 returned 100% blocks executed 83%
+        3:   39:int us_order_pay(us_order_t *order) {
+        3:   40:    if (!order) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   41:        return US_ERR_ARGUMENT;
+        -:   42:    }
+        3:   43:    if (order->status != US_ORDER_NEW) {
+branch  0 taken 33% (fallthrough)
+branch  1 taken 67%
+        1:   44:        return US_ERR_STATE;
+        -:   45:    }
+        2:   46:    order->status = US_ORDER_PAID;
+        2:   47:    return US_OK;
+        -:   48:}
+        -:   49:
+function us_order_ship called 3 returned 100% blocks executed 83%
+        3:   50:int us_order_ship(us_order_t *order) {
+        3:   51:    if (!order) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   52:        return US_ERR_ARGUMENT;
+        -:   53:    }
+        3:   54:    if (order->status != US_ORDER_PAID) {
+branch  0 taken 33% (fallthrough)
+branch  1 taken 67%
+        1:   55:        return US_ERR_STATE;
+        -:   56:    }
+        2:   57:    order->status = US_ORDER_SHIPPED;
+        2:   58:    return US_OK;
+        -:   59:}
+        -:   60:
+function us_order_cancel called 3 returned 100% blocks executed 90%
+        3:   61:int us_order_cancel(us_order_t *order) {
+        -:   62:    size_t i;
+        3:   63:    if (!order) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   64:        return US_ERR_ARGUMENT;
+        -:   65:    }
+        3:   66:    if (order->status != US_ORDER_NEW) {
+branch  0 taken 33% (fallthrough)
+branch  1 taken 67%
+        1:   67:        return US_ERR_STATE;
+        -:   68:    }
+        4:   69:    for (i = 0; i < order->cart.count; ++i) {
+branch  0 taken 50%
+branch  1 taken 50% (fallthrough)
+        2:   70:        us_product_release(order->cart.lines[i].product, order->cart.lines[i].quantity);
+call    0 returned 100%
+        -:   71:    }
+        2:   72:    order->status = US_ORDER_CANCELLED;
+        2:   73:    return US_OK;
+        -:   74:}

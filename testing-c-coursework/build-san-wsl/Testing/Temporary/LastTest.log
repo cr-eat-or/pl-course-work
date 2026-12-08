@@ -1,0 +1,50 @@
+Start testing: Dec 08 23:33 MSK
+----------------------------------------------------------
+1/1 Testing: unishop_tests
+1/1 Test: unishop_tests
+Command: "/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-san-wsl/unishop_tests"
+Directory: /mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-san-wsl
+"unishop_tests" start time: Dec 08 23:33 MSK
+Output:
+----------------------------------------------------------
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+[PASS] test_pricing_save10_at_10000_inclusive
+[PASS] test_pricing_fixed5_not_negative
+[PASS] test_pricing_vip_after_promo
+[PASS] test_pricing_tax_after_discounts
+[PASS] test_pricing_tax_negative_bps_rejected
+[PASS] test_pricing_free_shipping_at_5000_inclusive
+[PASS] test_pricing_half_up_rounding
+[PASS] test_cart_add_same_sku_increases
+[PASS] test_cart_remove_missing_idempotent
+[PASS] test_cart_remove_middle_shifts
+[PASS] test_cart_subtotal_int64
+[PASS] test_product_sku_normalized
+[PASS] test_product_rejects_bad_input
+[PASS] test_product_reserve_full_stock
+[PASS] test_order_legal_path_new_paid_shipped
+[PASS] test_order_ship_from_new_forbidden
+[PASS] test_order_pay_after_cancel_forbidden
+[PASS] test_order_cancel_after_ship_forbidden
+[PASS] test_order_cancel_from_new_releases_stock
+[PASS] test_order_create_rollback_on_reserve_failure
+[PASS] test_order_snapshot_independent_of_cart
+[PASS] test_repo_regular_put_find
+[PASS] test_parse_line_regular_and_oversize
+[PASS] test_cart_capacity_error
+[PASS] test_product_rejects_oversize_strings
+[PASS] test_order_rejects_oversize_username
+[PASS] test_repo_put_capacity_error
+[PASS] test_repo_search_respects_capacity
+31 tests, 0 failures
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"unishop_tests" end time: Dec 08 23:33 MSK
+"unishop_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 08 23:33 MSK

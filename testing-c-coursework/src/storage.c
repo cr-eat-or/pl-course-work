@@ -19,6 +19,9 @@ int us_repository_put(us_repository_t *repo, const us_product_t *product) {
         *existing = *product;
         return US_OK;
     }
+    if (repo->count >= US_PRODUCTS_MAX) {
+        return US_ERR_RANGE;
+    }
     repo->products[repo->count++] = *product;
     return US_OK;
 }
@@ -44,11 +47,13 @@ size_t us_repository_search(const us_repository_t *repo, const char *text,
         return 0;
     }
     for (i = 0; i < repo->count; ++i) {
+        if (found >= capacity) {
+            break;
+        }
         if (strstr(repo->products[i].name, text)) {
             results[found++] = repo->products[i];
         }
     }
-    (void)capacity;
     return found;
 }
 

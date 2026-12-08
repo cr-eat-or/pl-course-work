@@ -1,0 +1,4 @@
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-scan/CMakeFiles/unishop.dir
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-scan/CMakeFiles/unishop_cli.dir
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-scan/CMakeFiles/edit_cache.dir
+/mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-static-scan/CMakeFiles/rebuild_cache.dir

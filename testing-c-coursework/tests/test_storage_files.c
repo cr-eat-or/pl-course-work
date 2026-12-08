@@ -459,6 +459,21 @@ static void test_export_csv_reports_buffered_write_failure(void) {
 }
 #endif
 
+static void test_backup_file_rejects_unavailable_paths(void) {
+    const char source[] = "unishop-test-backup-unavailable.bin";
+    MT_ASSERT_INT_EQ(US_ERR_IO, us_backup_file("", source));
+
+    FILE *fixture = fopen(source, "wbx");
+    MT_ASSERT_TRUE(fixture != NULL);
+    int closed = fclose(fixture);
+    int status = us_backup_file(source, "");
+    int removed = remove(source);
+
+    MT_ASSERT_INT_EQ(0, closed);
+    MT_ASSERT_INT_EQ(0, removed);
+    MT_ASSERT_INT_EQ(US_ERR_IO, status);
+}
+
 static void test_backup_file_copies_binary_data_with_long_paths(void) {
     const char source[] = "unishop backup source with spaces abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz.bin";
     const char destination[] = "unishop backup destination with spaces abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz.bin";
@@ -657,6 +672,7 @@ void run_storage_files_tests(void) {
     MT_RUN(test_export_csv_reports_buffered_write_failure);
 #endif
     MT_RUN(test_backup_file_copies_binary_data_with_long_paths);
+    MT_RUN(test_backup_file_rejects_unavailable_paths);
     MT_RUN(test_parse_product_line_respects_explicit_size);
     MT_RUN(test_parse_product_line_preserves_64_bit_price);
     MT_RUN(test_repository_search_arguments_table);

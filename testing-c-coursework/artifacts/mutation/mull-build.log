@@ -1,0 +1,205 @@
+Change Dir: '/ws/classic/testing-c-coursework/build-mull'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile
+/usr/bin/cmake -S/ws/classic/testing-c-coursework -B/ws/classic/testing-c-coursework/build-mull --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /ws/classic/testing-c-coursework/build-mull/CMakeFiles /ws/classic/testing-c-coursework/build-mull//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/ws/classic/testing-c-coursework/build-mull'
+/usr/bin/gmake  -f CMakeFiles/unishop.dir/build.make CMakeFiles/unishop.dir/depend
+gmake[2]: Entering directory '/ws/classic/testing-c-coursework/build-mull'
+cd /ws/classic/testing-c-coursework/build-mull && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /ws/classic/testing-c-coursework /ws/classic/testing-c-coursework /ws/classic/testing-c-coursework/build-mull /ws/classic/testing-c-coursework/build-mull /ws/classic/testing-c-coursework/build-mull/CMakeFiles/unishop.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/ws/classic/testing-c-coursework/build-mull'
+/usr/bin/gmake  -f CMakeFiles/unishop.dir/build.make CMakeFiles/unishop.dir/build
+gmake[2]: Entering directory '/ws/classic/testing-c-coursework/build-mull'
+[  5%] Building C object CMakeFiles/unishop.dir/src/product.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/product.c.o -MF CMakeFiles/unishop.dir/src/product.c.o.d -o CMakeFiles/unishop.dir/src/product.c.o -c /ws/classic/testing-c-coursework/src/product.c
+/ws/classic/testing-c-coursework/src/product.c:57:2: warning: no newline at end of file [-Wnewline-eof]
+   57 | }
+      |  ^
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+/ws/classic/testing-c-coursework/src/product.c:57:2: warning: no newline at end of file
+   57 | }
+      |  ^
+1 warning generated.
+[ 10%] Building C object CMakeFiles/unishop.dir/src/cart.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/cart.c.o -MF CMakeFiles/unishop.dir/src/cart.c.o.d -o CMakeFiles/unishop.dir/src/cart.c.o -c /ws/classic/testing-c-coursework/src/cart.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 15%] Building C object CMakeFiles/unishop.dir/src/pricing.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/pricing.c.o -MF CMakeFiles/unishop.dir/src/pricing.c.o.d -o CMakeFiles/unishop.dir/src/pricing.c.o -c /ws/classic/testing-c-coursework/src/pricing.c
+/ws/classic/testing-c-coursework/src/pricing.c:46:2: warning: no newline at end of file [-Wnewline-eof]
+   46 | }
+      |  ^
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+/ws/classic/testing-c-coursework/src/pricing.c:46:2: warning: no newline at end of file
+   46 | }
+      |  ^
+1 warning generated.
+[ 21%] Building C object CMakeFiles/unishop.dir/src/auth.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/auth.c.o -MF CMakeFiles/unishop.dir/src/auth.c.o.d -o CMakeFiles/unishop.dir/src/auth.c.o -c /ws/classic/testing-c-coursework/src/auth.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 26%] Building C object CMakeFiles/unishop.dir/src/order.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/order.c.o -MF CMakeFiles/unishop.dir/src/order.c.o.d -o CMakeFiles/unishop.dir/src/order.c.o -c /ws/classic/testing-c-coursework/src/order.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 31%] Building C object CMakeFiles/unishop.dir/src/storage.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/storage.c.o -MF CMakeFiles/unishop.dir/src/storage.c.o.d -o CMakeFiles/unishop.dir/src/storage.c.o -c /ws/classic/testing-c-coursework/src/storage.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 36%] Building C object CMakeFiles/unishop.dir/src/files.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/unishop.dir/src/files.c.o -MF CMakeFiles/unishop.dir/src/files.c.o.d -o CMakeFiles/unishop.dir/src/files.c.o -c /ws/classic/testing-c-coursework/src/files.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 42%] Linking C static library libunishop.a
+/usr/bin/cmake -P CMakeFiles/unishop.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/unishop.dir/link.txt --verbose=1
+/usr/bin/llvm-ar-18 qc libunishop.a CMakeFiles/unishop.dir/src/product.c.o CMakeFiles/unishop.dir/src/cart.c.o CMakeFiles/unishop.dir/src/pricing.c.o CMakeFiles/unishop.dir/src/auth.c.o CMakeFiles/unishop.dir/src/order.c.o CMakeFiles/unishop.dir/src/storage.c.o CMakeFiles/unishop.dir/src/files.c.o
+/usr/bin/llvm-ranlib-18 libunishop.a
+gmake[2]: Leaving directory '/ws/classic/testing-c-coursework/build-mull'
+[ 42%] Built target unishop
+/usr/bin/gmake  -f CMakeFiles/unishop_cli.dir/build.make CMakeFiles/unishop_cli.dir/depend
+gmake[2]: Entering directory '/ws/classic/testing-c-coursework/build-mull'
+cd /ws/classic/testing-c-coursework/build-mull && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /ws/classic/testing-c-coursework /ws/classic/testing-c-coursework /ws/classic/testing-c-coursework/build-mull /ws/classic/testing-c-coursework/build-mull /ws/classic/testing-c-coursework/build-mull/CMakeFiles/unishop_cli.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/ws/classic/testing-c-coursework/build-mull'
+/usr/bin/gmake  -f CMakeFiles/unishop_cli.dir/build.make CMakeFiles/unishop_cli.dir/build
+gmake[2]: Entering directory '/ws/classic/testing-c-coursework/build-mull'
+[ 47%] Building C object CMakeFiles/unishop_cli.dir/src/main.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -MD -MT CMakeFiles/unishop_cli.dir/src/main.c.o -MF CMakeFiles/unishop_cli.dir/src/main.c.o.d -o CMakeFiles/unishop_cli.dir/src/main.c.o -c /ws/classic/testing-c-coursework/src/main.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 52%] Linking C executable unishop_cli
+/usr/bin/cmake -E cmake_link_script CMakeFiles/unishop_cli.dir/link.txt --verbose=1
+/usr/bin/clang-18 -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g CMakeFiles/unishop_cli.dir/src/main.c.o -o unishop_cli  libunishop.a -lm 
+gmake[2]: Leaving directory '/ws/classic/testing-c-coursework/build-mull'
+[ 52%] Built target unishop_cli
+/usr/bin/gmake  -f CMakeFiles/unishop_tests.dir/build.make CMakeFiles/unishop_tests.dir/depend
+gmake[2]: Entering directory '/ws/classic/testing-c-coursework/build-mull'
+cd /ws/classic/testing-c-coursework/build-mull && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /ws/classic/testing-c-coursework /ws/classic/testing-c-coursework /ws/classic/testing-c-coursework/build-mull /ws/classic/testing-c-coursework/build-mull /ws/classic/testing-c-coursework/build-mull/CMakeFiles/unishop_tests.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/ws/classic/testing-c-coursework/build-mull'
+/usr/bin/gmake  -f CMakeFiles/unishop_tests.dir/build.make CMakeFiles/unishop_tests.dir/build
+gmake[2]: Entering directory '/ws/classic/testing-c-coursework/build-mull'
+[ 57%] Building C object CMakeFiles/unishop_tests.dir/tests/test_main.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/tests -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -MD -MT CMakeFiles/unishop_tests.dir/tests/test_main.c.o -MF CMakeFiles/unishop_tests.dir/tests/test_main.c.o.d -o CMakeFiles/unishop_tests.dir/tests/test_main.c.o -c /ws/classic/testing-c-coursework/tests/test_main.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 63%] Building C object CMakeFiles/unishop_tests.dir/tests/minitest.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/tests -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -MD -MT CMakeFiles/unishop_tests.dir/tests/minitest.c.o -MF CMakeFiles/unishop_tests.dir/tests/minitest.c.o.d -o CMakeFiles/unishop_tests.dir/tests/minitest.c.o -c /ws/classic/testing-c-coursework/tests/minitest.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 68%] Building C object CMakeFiles/unishop_tests.dir/tests/test_catalog.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/tests -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -MD -MT CMakeFiles/unishop_tests.dir/tests/test_catalog.c.o -MF CMakeFiles/unishop_tests.dir/tests/test_catalog.c.o.d -o CMakeFiles/unishop_tests.dir/tests/test_catalog.c.o -c /ws/classic/testing-c-coursework/tests/test_catalog.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 73%] Building C object CMakeFiles/unishop_tests.dir/tests/test_account_order.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/tests -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -MD -MT CMakeFiles/unishop_tests.dir/tests/test_account_order.c.o -MF CMakeFiles/unishop_tests.dir/tests/test_account_order.c.o.d -o CMakeFiles/unishop_tests.dir/tests/test_account_order.c.o -c /ws/classic/testing-c-coursework/tests/test_account_order.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 78%] Building C object CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/tests -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -MD -MT CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.o -MF CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.o.d -o CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.o -c /ws/classic/testing-c-coursework/tests/test_storage_files.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 84%] Linking C executable unishop_tests
+/usr/bin/cmake -E cmake_link_script CMakeFiles/unishop_tests.dir/link.txt --verbose=1
+/usr/bin/clang-18 -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g CMakeFiles/unishop_tests.dir/tests/test_main.c.o CMakeFiles/unishop_tests.dir/tests/minitest.c.o CMakeFiles/unishop_tests.dir/tests/test_catalog.c.o CMakeFiles/unishop_tests.dir/tests/test_account_order.c.o CMakeFiles/unishop_tests.dir/tests/test_storage_files.c.o -o unishop_tests  libunishop.a -lm 
+gmake[2]: Leaving directory '/ws/classic/testing-c-coursework/build-mull'
+[ 84%] Built target unishop_tests
+/usr/bin/gmake  -f CMakeFiles/unishop_tests_pcp.dir/build.make CMakeFiles/unishop_tests_pcp.dir/depend
+gmake[2]: Entering directory '/ws/classic/testing-c-coursework/build-mull'
+cd /ws/classic/testing-c-coursework/build-mull && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /ws/classic/testing-c-coursework /ws/classic/testing-c-coursework /ws/classic/testing-c-coursework/build-mull /ws/classic/testing-c-coursework/build-mull /ws/classic/testing-c-coursework/build-mull/CMakeFiles/unishop_tests_pcp.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/ws/classic/testing-c-coursework/build-mull'
+/usr/bin/gmake  -f CMakeFiles/unishop_tests_pcp.dir/build.make CMakeFiles/unishop_tests_pcp.dir/build
+gmake[2]: Entering directory '/ws/classic/testing-c-coursework/build-mull'
+[ 89%] Building C object CMakeFiles/unishop_tests_pcp.dir/tests/test_product_cart_pricing.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -MD -MT CMakeFiles/unishop_tests_pcp.dir/tests/test_product_cart_pricing.c.o -MF CMakeFiles/unishop_tests_pcp.dir/tests/test_product_cart_pricing.c.o.d -o CMakeFiles/unishop_tests_pcp.dir/tests/test_product_cart_pricing.c.o -c /ws/classic/testing-c-coursework/tests/test_product_cart_pricing.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[ 94%] Building C object CMakeFiles/unishop_tests_pcp.dir/tests/minitest.c.o
+/usr/bin/clang-18  -I/ws/classic/testing-c-coursework/include -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g -std=c11 -MD -MT CMakeFiles/unishop_tests_pcp.dir/tests/minitest.c.o -MF CMakeFiles/unishop_tests_pcp.dir/tests/minitest.c.o.d -o CMakeFiles/unishop_tests_pcp.dir/tests/minitest.c.o -c /ws/classic/testing-c-coursework/tests/minitest.c
+[warning] Failed to read config: /ws/classic/testing-c-coursework/mull.yml: Failed to parse YAML: error: line 5 column 18: invalid trailing content after double-quoted scalar
+ --> <input>:5:18
+  |
+3 |
+4 | excludePaths:
+5 |   - ".*/tests/.*"Ч
+  |                  ^ invalid trailing content after double-quoted scalar. Using some defaults.
+[100%] Linking C executable unishop_tests_pcp
+/usr/bin/cmake -E cmake_link_script CMakeFiles/unishop_tests_pcp.dir/link.txt --verbose=1
+/usr/bin/clang-18 -O0 -g -grecord-command-line -fpass-plugin=/usr/lib/mull-ir-frontend-18 -g CMakeFiles/unishop_tests_pcp.dir/tests/test_product_cart_pricing.c.o CMakeFiles/unishop_tests_pcp.dir/tests/minitest.c.o -o unishop_tests_pcp  libunishop.a -lm 
+gmake[2]: Leaving directory '/ws/classic/testing-c-coursework/build-mull'
+[100%] Built target unishop_tests_pcp
+gmake[1]: Leaving directory '/ws/classic/testing-c-coursework/build-mull'
+/usr/bin/cmake -E cmake_progress_start /ws/classic/testing-c-coursework/build-mull/CMakeFiles 0
+

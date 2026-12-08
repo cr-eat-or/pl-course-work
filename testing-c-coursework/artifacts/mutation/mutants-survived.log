@@ -1,0 +1,49 @@
+[info] Survived mutants (15/76):
+/ws/classic/testing-c-coursework/src/cart.c:17:34: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < cart->count; ++i) {
+                                 ^
+/ws/classic/testing-c-coursework/src/cart.c:19:26: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+            if (quantity > INT_MAX - cart->lines[i].quantity) {
+                         ^
+/ws/classic/testing-c-coursework/src/cart.c:40:19: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+/ws/classic/testing-c-coursework/src/cart.c:40:34: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < cart->count; ++i) {
+                                 ^
+/ws/classic/testing-c-coursework/src/cart.c:43:34: warning: Survived: Replaced - with + [cxx_sub_to_add]
+                    (cart->count - i - 1) * sizeof(cart->lines[0]));
+                                 ^
+/ws/classic/testing-c-coursework/src/cart.c:57:34: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < cart->count; ++i) {
+                                 ^
+/ws/classic/testing-c-coursework/src/pricing.c:7:21: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+    if (cart->count > US_CART_MAX) {
+                    ^
+/ws/classic/testing-c-coursework/src/pricing.c:10:19: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+/ws/classic/testing-c-coursework/src/pricing.c:10:34: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < cart->count; ++i) {
+                                 ^
+/ws/classic/testing-c-coursework/src/pricing.c:34:23: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+    if (out->discount > out->subtotal) {
+                      ^
+/ws/classic/testing-c-coursework/src/product.c:18:20: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+    while (sku_len > 0 && isspace((unsigned char)sku[sku_len - 1])) {
+                   ^
+/ws/classic/testing-c-coursework/src/product.c:18:20: warning: Survived: Replaced > with <= [cxx_gt_to_le]
+    while (sku_len > 0 && isspace((unsigned char)sku[sku_len - 1])) {
+                   ^
+/ws/classic/testing-c-coursework/src/product.c:27:19: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < sku_len; ++i) {
+                  ^
+/ws/classic/testing-c-coursework/src/product.c:49:30: warning: Survived: Replaced <= with < [cxx_le_to_lt]
+    if (!product || quantity <= 0) {
+                             ^
+/ws/classic/testing-c-coursework/src/product.c:52:24: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+    if (product->stock > INT_MAX - quantity) {
+                       ^
+[info] Mutation score: 80%
+[info] Surviving mutants: 15
+[info] Total execution time: 12ms

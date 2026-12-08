@@ -645,6 +645,22 @@ static void test_parse_product_line_accepts_maximum_fields(void) {
     MT_ASSERT_INT_EQ(INT_MAX, product.stock);
 }
 
+static void test_parse_product_line_rejects_invalid_bytes(void) {
+    const uint8_t embedded_nul[] = "A,Name,42,3\0tail";
+    const uint8_t embedded_cr[] = "A,Na\rme,42,3";
+    const uint8_t empty_name[] = "A,,42,3";
+    uint8_t oversized[256];
+    us_product_t product = {.sku = "KEEP", .stock = 13};
+    memset(oversized, 'X', sizeof(oversized));
+
+    MT_ASSERT_INT_EQ(US_ERR_FORMAT, us_parse_product_line(embedded_nul, sizeof(embedded_nul) - 1, &product));
+    MT_ASSERT_INT_EQ(US_ERR_FORMAT, us_parse_product_line(embedded_cr, sizeof(embedded_cr) - 1, &product));
+    MT_ASSERT_INT_EQ(US_ERR_FORMAT, us_parse_product_line(empty_name, sizeof(empty_name) - 1, &product));
+    MT_ASSERT_INT_EQ(US_ERR_RANGE, us_parse_product_line(oversized, sizeof(oversized), &product));
+    MT_ASSERT_STR_EQ("KEEP", product.sku);
+    MT_ASSERT_INT_EQ(13, product.stock);
+}
+
 void run_storage_files_tests(void) {
     MT_RUN(test_repository_init_clears_count);
     MT_RUN(test_repository_put_copies_product);
@@ -680,4 +696,5 @@ void run_storage_files_tests(void) {
     MT_RUN(test_integration_import_save_load_search);
     MT_RUN(test_parse_product_line_invalid_fields_table);
     MT_RUN(test_parse_product_line_accepts_maximum_fields);
+    MT_RUN(test_parse_product_line_rejects_invalid_bytes);
 }

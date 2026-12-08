@@ -41,7 +41,7 @@ int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
     discounted = out->subtotal - out->discount;
     out->tax = discounted / 10000 * tax_basis_points +
                discounted % 10000 * tax_basis_points / 10000;
-    out->shipping = discounted > 5000 ? 0 : 499;
+    out->shipping = discounted >= 5000 ? 0 : 499;
     out->total = discounted + out->tax + out->shipping;
     return US_OK;
 }

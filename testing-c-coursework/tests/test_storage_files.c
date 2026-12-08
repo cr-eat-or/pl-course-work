@@ -3,6 +3,9 @@
 #include "unishop/files.h"
 
 #include <limits.h>
+#if defined(__linux__)
+#include <sys/stat.h>
+#endif
 
 static void test_repository_init_clears_count(void) {
     us_repository_t repo = {.count = 1};
@@ -372,6 +375,16 @@ static void test_export_csv_rejects_path_over_capacity(void) {
     MT_ASSERT_INT_EQ(US_ERR_RANGE, us_export_csv(&repo, directory, "products.csv"));
 }
 
+#if defined(__linux__)
+static void test_export_csv_reports_buffered_write_failure(void) {
+    const us_repository_t repo = {0};
+    struct stat device;
+
+    MT_ASSERT_TRUE(stat("/dev/full", &device) == 0 && S_ISCHR(device.st_mode));
+    MT_ASSERT_INT_EQ(US_ERR_IO, us_export_csv(&repo, "/dev", "full"));
+}
+#endif
+
 static void test_backup_file_copies_binary_data_with_long_paths(void) {
     const char source[] = "unishop backup source with spaces abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz.bin";
     const char destination[] = "unishop backup destination with spaces abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz.bin";
@@ -564,6 +577,9 @@ void run_storage_files_tests(void) {
     MT_RUN(test_repository_load_preserves_data_on_invalid_file);
     MT_RUN(test_export_csv_rejects_regular_file_as_directory);
     MT_RUN(test_export_csv_rejects_path_over_capacity);
+#if defined(__linux__)
+    MT_RUN(test_export_csv_reports_buffered_write_failure);
+#endif
     MT_RUN(test_backup_file_copies_binary_data_with_long_paths);
     MT_RUN(test_parse_product_line_respects_explicit_size);
     MT_RUN(test_parse_product_line_preserves_64_bit_price);

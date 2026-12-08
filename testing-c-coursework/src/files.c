@@ -22,14 +22,13 @@ int us_export_csv(const us_repository_t *repo, const char *directory, const char
     if (!file) {
         return US_ERR_IO;
     }
-    fputs("sku,name,price_cents,stock\n", file);
-    for (i = 0; i < repo->count; ++i) {
-        fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
-                repo->products[i].name, (long long)repo->products[i].price_cents,
-                repo->products[i].stock);
+    int ok = fputs("sku,name,price_cents,stock\n", file) != EOF;
+    for (i = 0; ok && i < repo->count; ++i) {
+        ok = fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
+                     repo->products[i].name, (long long)repo->products[i].price_cents,
+                     repo->products[i].stock) >= 0;
     }
-    fclose(file);
-    return US_OK;
+    return fclose(file) == 0 && ok ? US_OK : US_ERR_IO;
 }
 
 static int copy_stream(FILE *input, FILE *output) {

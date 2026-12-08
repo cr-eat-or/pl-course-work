@@ -15,7 +15,6 @@ static int cart_is_valid(const us_cart_t *cart) {
     return 1;
 }
 
-
 int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
                        int tax_basis_points, us_price_t *out) {
     int64_t discounted;
@@ -32,8 +31,8 @@ int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
     } else if (coupon && strcmp(coupon, "FIXED5") == 0) {
         out->discount += 500;
     }
-    if (vip) {
-        out->discount += out->subtotal / 20;
+    if (out->discount > out->subtotal) {
+        out->discount = out->subtotal;
     }
     if (vip) {
         out->discount += (out->subtotal - out->discount) / 20;

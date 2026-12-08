@@ -1,6 +1,5 @@
 # Карта API и модель угроз - модули студента 1
 
-## Карта API (заполните столбцы по заголовкам в include/unishop/ и коду в src/)
 
 | Функция | Сигнатура | Вход | Выход / коды | Что изменяет | Вызывает | Ограничения из спецификации |
 |---|---|---|---|---|---|---|
@@ -14,7 +13,7 @@
 | us_cart_clear | void us_cart_clear(us_cart_t *cart) | | | | | |
 | us_calculate_total | int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip, int tax_basis_points, us_price_t *out) | | | | | |
 
-## Поток данных (опишите стрелками)
+## Поток данных 
 
 товар (us_product_t) -> корзина (us_cart_t хранит УКАЗАТЕЛИ на товары) -> subtotal -> us_calculate_total -> us_price_t
 

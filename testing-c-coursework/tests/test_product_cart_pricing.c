@@ -212,15 +212,18 @@ static void test_pricing_table_regression(void) {
     us_price_t price;
     cart_with_one(&cart, &p, 10000, 1);
     MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&cart, "SAVE10", 0, 0, &price));
-    MT_ASSERT_INT_EQ(0, price.discount);
-    MT_ASSERT_INT_EQ(10000, price.total);
+    MT_ASSERT_INT_EQ(1000, price.discount);
+    MT_ASSERT_INT_EQ(9000, price.total);
     cart_with_one(&cart, &p, 10001, 1);
     MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&cart, "SAVE10", 0, 0, &price));
     MT_ASSERT_INT_EQ(1000, price.discount);
     MT_ASSERT_INT_EQ(9001, price.total);
+    cart_with_one(&cart, &p, 4999, 1);
+    MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&cart, NULL, 0, 0, &price));
+    MT_ASSERT_INT_EQ(5498, price.total);
     cart_with_one(&cart, &p, 5000, 1);
     MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&cart, NULL, 0, 0, &price));
-    MT_ASSERT_INT_EQ(5499, price.total);
+    MT_ASSERT_INT_EQ(5000, price.total);
     cart_with_one(&cart, &p, 5001, 1);
     MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&cart, NULL, 0, 0, &price));
     MT_ASSERT_INT_EQ(5001, price.total);
@@ -229,10 +232,17 @@ static void test_pricing_table_regression(void) {
     MT_ASSERT_INT_EQ(2399, price.total);
     cart_with_one(&cart, &p, 20000, 1);
     MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&cart, "SAVE10", 1, 0, &price));
-    MT_ASSERT_INT_EQ(3000, price.discount);
-    MT_ASSERT_INT_EQ(17000, price.total);
+    MT_ASSERT_INT_EQ(2900, price.discount);
+    MT_ASSERT_INT_EQ(17100, price.total);
     MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&cart, "save10", 0, 0, &price));
     MT_ASSERT_INT_EQ(20000, price.total);
+    /* пример из плана курсовой */
+    cart_with_one(&cart, &p, 10000, 1);
+    MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&cart, "SAVE10", 1, 2000, &price));
+    MT_ASSERT_INT_EQ(1450, price.discount);
+    MT_ASSERT_INT_EQ(1710, price.tax);
+    MT_ASSERT_INT_EQ(0, price.shipping);
+    MT_ASSERT_INT_EQ(10260, price.total);
 }
 
 static void test_pricing_error_keeps_output(void) {

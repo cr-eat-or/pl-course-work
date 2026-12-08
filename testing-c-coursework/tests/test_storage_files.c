@@ -74,8 +74,11 @@ static void test_file_operations_reject_missing_arguments(void) {
     us_product_t product;
     const uint8_t line[] = "KB-1,Keyboard,2500,3";
 
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_export_csv(NULL, ".", "test.csv"));
     MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_export_csv(&repo, NULL, "test.csv"));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_export_csv(&repo, ".", NULL));
     MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_backup_file(NULL, "test.bak"));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_backup_file("test.csv", NULL));
     MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_parse_product_line(NULL, 0, &product));
     MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_parse_product_line(line, sizeof(line) - 1, NULL));
 }

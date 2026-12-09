@@ -1,5 +1,6 @@
 #include "unishop/auth.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,10 +14,30 @@ static unsigned long weak_hash(const char *text) {
     return hash;
 }
 
-static us_user_t *find_user(us_auth_t *auth, const char *username) {
+static void to_lower(const char *src, char *dst, size_t n) {
     size_t i;
+    for (i = 0; i < n - 1 && src[i]; ++i) {
+        dst[i] = (char)tolower((unsigned char)src[i]);
+    }
+    dst[i] = '\0';
+}
+
+static int has_letters_and_digits(const char *s) {
+    int alpha = 0, digit = 0;
+    while (*s) {
+        if (isalpha((unsigned char)*s)) alpha = 1;
+        if (isdigit((unsigned char)*s)) digit = 1;
+        s++;
+    }
+    return alpha && digit;
+}
+
+static us_user_t *find_user(us_auth_t *auth, const char *username) {
+    char lower[US_USER_MAX];
+    size_t i;
+    to_lower(username, lower, sizeof(lower));
     for (i = 0; i < auth->count; ++i) {
-        if (strcmp(auth->users[i].username, username) == 0) {
+        if (strcmp(auth->users[i].username, lower) == 0) {
             return &auth->users[i];
         }
     }
@@ -32,16 +53,23 @@ void us_auth_init(us_auth_t *auth) {
 int us_auth_register(us_auth_t *auth, const char *username, const char *password,
                      const char *email) {
     us_user_t *user;
-    if (!auth || !username || !password || !email || strlen(password) <= 8) {
+    if (!auth || !username || !password || !email) {
+        return US_ERR_ARGUMENT;
+    }
+    if (strlen(password) < 8 || !has_letters_and_digits(password)) {
         return US_ERR_ARGUMENT;
     }
     if (find_user(auth, username)) {
         return US_ERR_STATE;
     }
+    if (auth->count >= US_USERS_MAX) {
+        return US_ERR_RANGE;
+    }
     user = &auth->users[auth->count++];
-    strcpy(user->username, username);
+    to_lower(username, user->username, sizeof(user->username));
     sprintf(user->password_hash, "%lx", weak_hash(password));
-    strcpy(user->email, email);
+    strncpy(user->email, email, US_EMAIL_MAX - 1);
+    user->email[US_EMAIL_MAX - 1] = '\0';
     user->failed_attempts = 0;
     user->locked_until = 0;
     user->reset_token[0] = '\0';
@@ -61,13 +89,13 @@ int us_auth_login(us_auth_t *auth, const char *username, const char *password, t
     }
     sprintf(digest, "%lx", weak_hash(password));
     if (strcmp(digest, user->password_hash) != 0) {
-        fprintf(stderr, "bad password: %s\n", password);
         user->failed_attempts++;
-        if (user->failed_attempts > 5) {
+        if (user->failed_attempts >= 5) {
             user->locked_until = now + 600;
         }
         return US_ERR_AUTH;
     }
+    user->failed_attempts = 0;
     return US_OK;
 }
 
@@ -75,7 +103,7 @@ int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
                         char *token, size_t token_size) {
     us_user_t *user;
     unsigned value;
-    if (!auth || !username || !token) {
+    if (!auth || !username || !token || token_size < US_TOKEN_MAX) {
         return US_ERR_ARGUMENT;
     }
     user = find_user(auth, username);
@@ -85,8 +113,8 @@ int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
     value = (unsigned)rand();
     snprintf(user->reset_token, sizeof(user->reset_token), "%08x", value);
     user->reset_expires = now + 900;
-    strcpy(token, user->reset_token);
-    (void)token_size;
+    strncpy(token, user->reset_token, token_size);
+    token[token_size - 1] = '\0';
     return US_OK;
 }
 
@@ -97,9 +125,15 @@ int us_auth_reset_password(us_auth_t *auth, const char *username, const char *to
         return US_ERR_ARGUMENT;
     }
     user = find_user(auth, username);
-    if (!user || strcmp(user->reset_token, token) != 0 || now > user->reset_expires) {
+    if (!user || user->reset_token[0] == '\0' || strcmp(user->reset_token, token) != 0
+        || now > user->reset_expires) {
         return US_ERR_AUTH;
     }
+    if (strlen(new_password) < 8 || !has_letters_and_digits(new_password)) {
+        return US_ERR_ARGUMENT;
+    }
     sprintf(user->password_hash, "%lx", weak_hash(new_password));
+    user->reset_token[0] = '\0';
+    user->reset_expires = 0;
     return US_OK;
 }

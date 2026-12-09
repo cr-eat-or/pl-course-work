@@ -12,15 +12,23 @@ int us_order_create(us_order_t *order, unsigned id, const char *username,
     for (i = 0; i < cart->count; ++i) {
         rc = us_product_reserve(cart->lines[i].product, cart->lines[i].quantity);
         if (rc != US_OK) {
+            size_t j;
+            for (j = 0; j < i; ++j) {
+                us_product_release(cart->lines[j].product, cart->lines[j].quantity);
+            }
             return rc;
         }
     }
     rc = us_calculate_total(cart, coupon, vip, tax_basis_points, &order->price);
     if (rc != US_OK) {
+        for (i = 0; i < cart->count; ++i) {
+            us_product_release(cart->lines[i].product, cart->lines[i].quantity);
+        }
         return rc;
     }
     order->id = id;
-    strcpy(order->username, username);
+    strncpy(order->username, username, US_USER_MAX - 1);
+    order->username[US_USER_MAX - 1] = '\0';
     order->cart = *cart;
     order->status = US_ORDER_NEW;
     us_cart_clear(cart);
@@ -31,12 +39,18 @@ int us_order_pay(us_order_t *order) {
     if (!order) {
         return US_ERR_ARGUMENT;
     }
+    if (order->status != US_ORDER_NEW) {
+        return US_ERR_STATE;
+    }
     order->status = US_ORDER_PAID;
     return US_OK;
 }
 
 int us_order_ship(us_order_t *order) {
-    if (!order || order->status == US_ORDER_CANCELLED) {
+    if (!order) {
+        return US_ERR_ARGUMENT;
+    }
+    if (order->status != US_ORDER_PAID) {
         return US_ERR_STATE;
     }
     order->status = US_ORDER_SHIPPED;
@@ -45,7 +59,10 @@ int us_order_ship(us_order_t *order) {
 
 int us_order_cancel(us_order_t *order) {
     size_t i;
-    if (!order || order->status == US_ORDER_PAID) {
+    if (!order) {
+        return US_ERR_ARGUMENT;
+    }
+    if (order->status != US_ORDER_NEW) {
         return US_ERR_STATE;
     }
     for (i = 0; i < order->cart.count; ++i) {

@@ -41,7 +41,7 @@ int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *produc
     char name[US_NAME_MAX];
     long long price;
     int stock;
-    if (!data || !product) {
+    if (!data || !product || size >= sizeof(buffer)) {
         return US_ERR_ARGUMENT;
     }
     memcpy(buffer, data, size);

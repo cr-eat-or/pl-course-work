@@ -1,0 +1,22 @@
+scan-build: Using '/usr/lib/llvm-18/bin/clang' for static analysis
+-- The C compiler identification is Clang 18.1.3
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (3.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-scan
+scan-build: Analysis run complete.
+scan-build: Removing directory '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/artifacts/ai-assisted/3.2.5/scan-build/2026-12-09-123204-435-1' because it contains no reports.
+scan-build: No bugs found.
+scan-build: Using '/usr/lib/llvm-18/bin/clang' for static analysis
+[20/20] Linking C executable test_unit
+scan-build: Analysis run complete.
+scan-build: Removing directory '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/artifacts/ai-assisted/3.2.5/scan-build/2026-12-09-123208-467-1' because it contains no reports.
+scan-build: No bugs found.
+
+Result: 0 bugs found across all 8 source files (src/*.c).
+Clang version: 18.1.3 (Ubuntu LLVM 18)
+Build type: Debug, Ninja generator

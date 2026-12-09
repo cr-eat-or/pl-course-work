@@ -1,0 +1,8 @@
+=== src/auth.c ===
+=== src/cart.c ===
+=== src/files.c ===
+=== src/main.c ===
+=== src/order.c ===
+=== src/pricing.c ===
+=== src/product.c ===
+=== src/storage.c ===

@@ -1,0 +1,13 @@
+scan-build: Using '/usr/lib/llvm-18/bin/clang' for static analysis
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/share/clang/scan-build-18/libexec/ccc-analyzer - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (3.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/unishop-325-clang-uNf3Uh
+scan-build: Analysis run complete.
+scan-build: Removing directory '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/artifacts/ai-assisted/3.2.5/validation-scan-html/2026-12-09-123823-477-1' because it contains no reports.
+scan-build: No bugs found.

@@ -1,11 +1,14 @@
 #include "minitest.h"
 
+#include "unishop/auth.h"
 #include "unishop/cart.h"
+#include "unishop/files.h"
 #include "unishop/order.h"
 #include "unishop/pricing.h"
 #include "unishop/product.h"
 #include "unishop/storage.h"
-#include "unishop/auth.h"
+
+#include <stdio.h>
 
 /* === Интеграция 1: Полный жизненный цикл заказа (NEW → PAID → SHIPPED) === */
 
@@ -113,6 +116,63 @@ static void test_int_auth_then_order(void) {
     MT_ASSERT_INT_EQ(18, p.stock);
 }
 
+/* === Интеграция 7: Экспорт CSV — успешный путь === */
+
+static void test_int_export_csv_success(void) {
+    us_repository_t r;
+    us_product_t p;
+    FILE *f;
+    char line[128];
+    us_repository_init(&r);
+    us_product_init(&p, "CSV", "TestItem", 999, 7);
+    us_repository_put(&r, &p);
+    MT_ASSERT_INT_EQ(US_OK, us_export_csv(&r, ".", "test_export.csv"));
+    f = fopen("test_export.csv", "r");
+    MT_ASSERT_TRUE(f != NULL);
+    MT_ASSERT_TRUE(fgets(line, sizeof(line), f) != NULL);
+    MT_ASSERT_STR_EQ("sku,name,price_cents,stock\n", line);
+    MT_ASSERT_TRUE(fgets(line, sizeof(line), f) != NULL);
+    MT_ASSERT_STR_EQ("CSV,TestItem,999,7\n", line);
+    MT_ASSERT_TRUE(fgets(line, sizeof(line), f) == NULL);
+    fclose(f);
+    remove("test_export.csv");
+}
+
+/* === Интеграция 8: Backup file — успешный путь === */
+
+static void test_int_backup_file_success(void) {
+    FILE *f;
+    const unsigned char expected[] = {'h', 'e', 'l', 'l', 'o', 0, 'w', 'o', 'r', 'l', 'd'};
+    unsigned char actual[sizeof(expected)];
+    f = fopen("test_orig.txt", "wb");
+    MT_ASSERT_TRUE(f != NULL);
+    MT_ASSERT_INT_EQ(sizeof(expected), fwrite(expected, 1, sizeof(expected), f));
+    MT_ASSERT_INT_EQ(0, fclose(f));
+    MT_ASSERT_INT_EQ(US_OK, us_backup_file("test_orig.txt", "test_bak.txt"));
+    f = fopen("test_bak.txt", "rb");
+    MT_ASSERT_TRUE(f != NULL);
+    MT_ASSERT_INT_EQ(sizeof(actual), fread(actual, 1, sizeof(actual), f));
+    MT_ASSERT_TRUE(memcmp(expected, actual, sizeof(expected)) == 0);
+    MT_ASSERT_INT_EQ(EOF, fgetc(f));
+    MT_ASSERT_INT_EQ(0, fclose(f));
+    remove("test_orig.txt");
+    remove("test_bak.txt");
+}
+
+/* === Интеграция 9: Rollback при ошибке us_calculate_total === */
+
+static void test_int_order_pricing_rollback(void) {
+    us_product_t p;
+    us_cart_t cart;
+    us_order_t order;
+    us_product_init(&p, "PB", "Prod", 1000, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &p, 3);
+    int rc = us_order_create(&order, 501, "u", &cart, NULL, 0, -1);
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, rc);
+    MT_ASSERT_INT_EQ(10, p.stock);
+}
+
 int main(void) {
     MT_RUN(test_int_order_lifecycle_happy);
     MT_RUN(test_int_order_cancel_restores_stock);
@@ -120,5 +180,8 @@ int main(void) {
     MT_RUN(test_int_cart_pricing_with_promo);
     MT_RUN(test_int_storage_roundtrip);
     MT_RUN(test_int_auth_then_order);
+    MT_RUN(test_int_export_csv_success);
+    MT_RUN(test_int_backup_file_success);
+    MT_RUN(test_int_order_pricing_rollback);
     return MT_RESULT();
 }

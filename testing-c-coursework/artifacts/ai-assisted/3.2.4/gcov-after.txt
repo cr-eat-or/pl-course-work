@@ -1,0 +1,50 @@
+File '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/auth.c'
+Lines executed:92.94% of 85
+Branches executed:100.00% of 84
+Taken at least once:71.43% of 84
+Calls executed:100.00% of 12
+Creating 'auth.c.gcov'
+
+File '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/cart.c'
+Lines executed:97.37% of 38
+Branches executed:100.00% of 28
+Taken at least once:82.14% of 28
+No calls
+Creating 'cart.c.gcov'
+
+File '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/files.c'
+Lines executed:83.67% of 49
+Branches executed:100.00% of 46
+Taken at least once:78.26% of 46
+Calls executed:78.57% of 14
+Creating 'files.c.gcov'
+
+File '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/order.c'
+Lines executed:100.00% of 44
+Branches executed:100.00% of 30
+Taken at least once:100.00% of 30
+Calls executed:100.00% of 6
+Creating 'order.c.gcov'
+
+File '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/pricing.c'
+Lines executed:100.00% of 19
+Branches executed:100.00% of 24
+Taken at least once:83.33% of 24
+Calls executed:100.00% of 1
+Creating 'pricing.c.gcov'
+
+File '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c'
+Lines executed:96.00% of 25
+Branches executed:100.00% of 24
+Taken at least once:87.50% of 24
+No calls
+Creating 'product.c.gcov'
+
+File '/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/storage.c'
+Lines executed:94.03% of 67
+Branches executed:100.00% of 54
+Taken at least once:79.63% of 54
+Calls executed:100.00% of 8
+Creating 'storage.c.gcov'
+
+Lines executed:93.88% of 327

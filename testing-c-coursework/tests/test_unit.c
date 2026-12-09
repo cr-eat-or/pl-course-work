@@ -259,6 +259,182 @@ static void test_unit_repo_search(void) {
     MT_ASSERT_STR_EQ("A2", results[0].sku);
 }
 
+static void test_unit_repo_put_update_existing(void) {
+    us_repository_t r;
+    us_product_t p1, p2;
+    us_repository_init(&r);
+    us_product_init(&p1, "AB", "Old", 100, 5);
+    us_repository_put(&r, &p1);
+    us_product_init(&p2, "AB", "New", 200, 3);
+    MT_ASSERT_INT_EQ(US_OK, us_repository_put(&r, &p2));
+    us_product_t *found = us_repository_find(&r, "AB");
+    MT_ASSERT_TRUE(found != NULL);
+    MT_ASSERT_INT_EQ(200, found->price_cents);
+    MT_ASSERT_INT_EQ(1, (int)r.count);
+}
+
+/* --- auth lock after 5 failures --- */
+
+static void test_unit_auth_login_lock_after_5(void) {
+    us_auth_t a;
+    int i;
+    us_auth_init(&a);
+    us_auth_register(&a, "bob", "pass1234", "b@x.com");
+    for (i = 0; i < 5; ++i) {
+        us_auth_login(&a, "bob", "wrong123", 1000 + i);
+    }
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_login(&a, "bob", "pass1234", 1005));
+}
+
+/* --- auth reset password success --- */
+
+static void test_unit_auth_reset_password_success(void) {
+    us_auth_t a;
+    char tok[32];
+    us_auth_init(&a);
+    us_auth_register(&a, "bob", "pass1234", "b@x.com");
+    MT_ASSERT_INT_EQ(US_OK, us_auth_issue_reset(&a, "bob", 1000, tok, sizeof(tok)));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_reset_password(&a, "bob", tok, "newpass123", 1500));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&a, "bob", "newpass123", 1600));
+}
+
+/* --- auth reset token single-use --- */
+
+static void test_unit_auth_reset_token_single_use(void) {
+    us_auth_t a;
+    char tok[32];
+    us_auth_init(&a);
+    us_auth_register(&a, "bob", "pass1234", "b@x.com");
+    us_auth_issue_reset(&a, "bob", 1000, tok, sizeof(tok));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_reset_password(&a, "bob", tok, "newpass123", 1500));
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_reset_password(&a, "bob", tok, "other12345", 1500));
+}
+
+/* --- auth issue reset unknown user --- */
+
+static void test_unit_auth_issue_reset_not_found(void) {
+    us_auth_t a;
+    char tok[32];
+    us_auth_init(&a);
+    MT_ASSERT_INT_EQ(US_ERR_NOT_FOUND, us_auth_issue_reset(&a, "ghost", 1000, tok, sizeof(tok)));
+}
+
+/* --- order NULL guards --- */
+
+static void test_unit_order_create_null(void) {
+    us_order_t order;
+    us_cart_t cart;
+    us_cart_init(&cart);
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_order_create(NULL, 1, "u", &cart, NULL, 0, 0));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_order_create(&order, 1, NULL, &cart, NULL, 0, 0));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_order_create(&order, 1, "u", NULL, NULL, 0, 0));
+}
+
+static void test_unit_order_pay_null(void) {
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_order_pay(NULL));
+}
+
+static void test_unit_order_ship_null(void) {
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_order_ship(NULL));
+}
+
+static void test_unit_order_cancel_null(void) {
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_order_cancel(NULL));
+}
+
+/* --- storage NULL guards --- */
+
+static void test_unit_repo_null_args(void) {
+    us_product_t p;
+    us_product_init(&p, "N", "N", 100, 1);
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_repository_put(NULL, &p));
+    MT_ASSERT_TRUE(us_repository_find(NULL, "N") == NULL);
+    MT_ASSERT_TRUE(us_repository_find((us_repository_t[1]){0}, NULL) == NULL);
+    MT_ASSERT_INT_EQ(0, (int)us_repository_search(NULL, "x", &p, 1));
+}
+
+static void test_unit_repo_save_load_null(void) {
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_repository_save(NULL, "path"));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_repository_load(NULL, "path"));
+}
+
+static void test_unit_repo_load_missing_file(void) {
+    us_repository_t r;
+    us_repository_init(&r);
+    MT_ASSERT_INT_EQ(US_ERR_IO, us_repository_load(&r, "nonexistent_file_xyz.bin"));
+}
+
+/* --- files NULL guards --- */
+
+static void test_unit_export_csv_null(void) {
+    us_repository_t r;
+    us_repository_init(&r);
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_export_csv(NULL, ".", "x.csv"));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_export_csv(&r, NULL, "x.csv"));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_export_csv(&r, ".", NULL));
+}
+
+static void test_unit_backup_null(void) {
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_backup_file(NULL, "b"));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_backup_file("a", NULL));
+}
+
+static void test_unit_backup_nonexistent_src(void) {
+    MT_ASSERT_INT_EQ(US_ERR_IO, us_backup_file("no_such_file.txt", "out.txt"));
+}
+
+static void test_unit_parse_null(void) {
+    uint8_t data[] = "A,B,100,5";
+    us_product_t p;
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_parse_product_line(NULL, 8, &p));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_parse_product_line(data, 8, NULL));
+}
+
+/* --- дополнительные ветви --- */
+
+static void test_unit_cart_add_null_args(void) {
+    us_product_t p;
+    us_cart_t c;
+    us_product_init(&p, "Q", "Q", 100, 5);
+    us_cart_init(&c);
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_cart_add(NULL, &p, 1));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_cart_add(&c, NULL, 1));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_cart_add(&c, &p, -1));
+}
+
+static void test_unit_repo_search_null_results(void) {
+    us_repository_t r;
+    us_repository_init(&r);
+    MT_ASSERT_INT_EQ(0, (int)us_repository_search(&r, "x", NULL, 4));
+}
+
+static void test_unit_auth_reset_no_token(void) {
+    us_auth_t a;
+    us_auth_init(&a);
+    us_auth_register(&a, "bob", "pass1234", "b@x.com");
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_reset_password(&a, "bob", "anytoken", "newpass123", 1000));
+}
+
+static void test_unit_auth_reset_wrong_token(void) {
+    us_auth_t a;
+    char tok[32];
+    us_auth_init(&a);
+    us_auth_register(&a, "bob", "pass1234", "b@x.com");
+    us_auth_issue_reset(&a, "bob", 1000, tok, sizeof(tok));
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_reset_password(&a, "bob", "wrongtok", "newpass123", 1500));
+}
+
+static void test_unit_pricing_unknown_coupon(void) {
+    us_product_t p;
+    us_cart_t c;
+    us_price_t price;
+    us_product_init(&p, "C", "C", 20000, 10);
+    us_cart_init(&c);
+    us_cart_add(&c, &p, 1);
+    MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&c, "BOGUS", 0, 0, &price));
+    MT_ASSERT_INT_EQ(0, price.discount);
+}
+
 int main(void) {
     MT_RUN(test_unit_product_init_normal);
     MT_RUN(test_unit_product_init_empty_sku_rejected);
@@ -289,5 +465,26 @@ int main(void) {
     MT_RUN(test_unit_repo_put_find);
     MT_RUN(test_unit_repo_put_at_capacity);
     MT_RUN(test_unit_repo_search);
+    MT_RUN(test_unit_repo_put_update_existing);
+    MT_RUN(test_unit_auth_login_lock_after_5);
+    MT_RUN(test_unit_auth_reset_password_success);
+    MT_RUN(test_unit_auth_reset_token_single_use);
+    MT_RUN(test_unit_auth_issue_reset_not_found);
+    MT_RUN(test_unit_order_create_null);
+    MT_RUN(test_unit_order_pay_null);
+    MT_RUN(test_unit_order_ship_null);
+    MT_RUN(test_unit_order_cancel_null);
+    MT_RUN(test_unit_repo_null_args);
+    MT_RUN(test_unit_repo_save_load_null);
+    MT_RUN(test_unit_repo_load_missing_file);
+    MT_RUN(test_unit_export_csv_null);
+    MT_RUN(test_unit_backup_null);
+    MT_RUN(test_unit_backup_nonexistent_src);
+    MT_RUN(test_unit_parse_null);
+    MT_RUN(test_unit_cart_add_null_args);
+    MT_RUN(test_unit_repo_search_null_results);
+    MT_RUN(test_unit_auth_reset_no_token);
+    MT_RUN(test_unit_auth_reset_wrong_token);
+    MT_RUN(test_unit_pricing_unknown_coupon);
     return MT_RESULT();
 }

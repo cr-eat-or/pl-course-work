@@ -1,0 +1,70 @@
+        -:    0:Source:/mnt/c/Users/parap/pl_course_work/testing-c-coursework/src/product.c
+        -:    1:#include "unishop/product.h"
+        -:    2:
+        -:    3:#include <string.h>
+        -:    4:
+function us_product_init called 127 returned 100% blocks executed 92%
+      127:    5:int us_product_init(us_product_t *product, const char *sku, const char *name,
+        -:    6:                    int64_t price_cents, int stock) {
+        -:    7:    size_t sku_len;
+      127:    8:    if (!product || !sku || !name || stock < 0) {
+branch  0 taken 99% (fallthrough)
+branch  1 taken 1%
+branch  2 taken 98% (fallthrough)
+branch  3 taken 2%
+branch  4 taken 99% (fallthrough)
+branch  5 taken 1%
+branch  6 taken 2% (fallthrough)
+branch  7 taken 98%
+        6:    9:        return US_ERR_ARGUMENT;
+        -:   10:    }
+      121:   11:    sku_len = strlen(sku);
+      121:   12:    if (sku_len == 0 || sku_len >= US_SKU_MAX) {
+branch  0 taken 98% (fallthrough)
+branch  1 taken 2%
+branch  2 taken 1% (fallthrough)
+branch  3 taken 99%
+        3:   13:        return US_ERR_ARGUMENT;
+        -:   14:    }
+      118:   15:    if (strlen(name) >= US_NAME_MAX) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   16:        return US_ERR_ARGUMENT;
+        -:   17:    }
+      118:   18:    strcpy(product->sku, sku);
+      118:   19:    strcpy(product->name, name);
+      118:   20:    product->price_cents = price_cents;
+      118:   21:    product->stock = stock;
+      118:   22:    return US_OK;
+        -:   23:}
+        -:   24:
+function us_product_reserve called 17 returned 100% blocks executed 100%
+       17:   25:int us_product_reserve(us_product_t *product, int quantity) {
+       17:   26:    if (!product || quantity < 0) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 6% (fallthrough)
+branch  3 taken 94%
+        1:   27:        return US_ERR_ARGUMENT;
+        -:   28:    }
+       16:   29:    if (quantity > product->stock) {
+branch  0 taken 25% (fallthrough)
+branch  1 taken 75%
+        4:   30:        return US_ERR_STOCK;
+        -:   31:    }
+       12:   32:    product->stock -= quantity;
+       12:   33:    return US_OK;
+        -:   34:}
+        -:   35:
+function us_product_release called 6 returned 100% blocks executed 100%
+        6:   36:int us_product_release(us_product_t *product, int quantity) {
+        6:   37:    if (!product || quantity < 0) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 0%
+branch  2 taken 17% (fallthrough)
+branch  3 taken 83%
+        1:   38:        return US_ERR_ARGUMENT;
+        -:   39:    }
+        5:   40:    product->stock += quantity;
+        5:   41:    return US_OK;
+        -:   42:}

@@ -1,0 +1,30 @@
+File 'auth.c'
+Lines executed:83.53% of 85
+Branches executed:92.86% of 84
+Taken at least once:60.71% of 84
+File 'cart.c'
+Lines executed:94.74% of 38
+Branches executed:100.00% of 28
+Taken at least once:71.43% of 28
+File 'files.c'
+Lines executed:48.98% of 49
+Branches executed:82.61% of 46
+Taken at least once:45.65% of 46
+File 'order.c'
+Lines executed:84.09% of 44
+Branches executed:93.33% of 30
+Taken at least once:70.00% of 30
+File 'pricing.c'
+Lines executed:94.74% of 19
+Branches executed:100.00% of 24
+Taken at least once:75.00% of 24
+File 'product.c'
+Lines executed:96.00% of 25
+Branches executed:100.00% of 24
+Taken at least once:87.50% of 24
+File 'storage.c'
+Lines executed:82.09% of 67
+Branches executed:100.00% of 54
+Taken at least once:62.96% of 54
+
+Lines executed:81.04% of 327

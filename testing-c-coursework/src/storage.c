@@ -56,20 +56,40 @@ size_t us_repository_search(const us_repository_t *repo, const char *text,
 
 int us_repository_save(const us_repository_t *repo, const char *path) {
     FILE *file;
+    us_repository_t clean;
+    size_t i;
     if (!repo || !path) {
         return US_ERR_ARGUMENT;
+    }
+    if (repo->count > US_PRODUCTS_MAX) {
+        return US_ERR_FORMAT;
+    }
+    memset(&clean, 0, sizeof(clean));
+    clean.count = repo->count;
+    for (i = 0; i < repo->count; ++i) {
+        const us_product_t *product = &repo->products[i];
+        const char *sku_end = memchr(product->sku, '\0', sizeof(product->sku));
+        const char *name_end = memchr(product->name, '\0', sizeof(product->name));
+        if (!sku_end || !name_end) {
+            return US_ERR_FORMAT;
+        }
+        memcpy(clean.products[i].sku, product->sku, (size_t)(sku_end - product->sku) + 1);
+        memcpy(clean.products[i].name, product->name, (size_t)(name_end - product->name) + 1);
+        clean.products[i].price_cents = product->price_cents;
+        clean.products[i].stock = product->stock;
     }
     file = fopen(path, "wb");
     if (!file) {
         return US_ERR_IO;
     }
-    fwrite(repo, sizeof(*repo), 1, file);
+    fwrite(&clean, sizeof(clean), 1, file);
     fclose(file);
     return US_OK;
 }
 
 int us_repository_load(us_repository_t *repo, const char *path) {
     FILE *file;
+    us_repository_t tmp;
     if (!repo || !path) {
         return US_ERR_ARGUMENT;
     }
@@ -77,7 +97,14 @@ int us_repository_load(us_repository_t *repo, const char *path) {
     if (!file) {
         return US_ERR_IO;
     }
-    fread(repo, sizeof(*repo), 1, file);
+    if (fread(&tmp, sizeof(tmp), 1, file) != 1) {
+        fclose(file);
+        return US_ERR_FORMAT;
+    }
     fclose(file);
+    if (tmp.count > US_PRODUCTS_MAX) {
+        return US_ERR_FORMAT;
+    }
+    *repo = tmp;
     return US_OK;
 }

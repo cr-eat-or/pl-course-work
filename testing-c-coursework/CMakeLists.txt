@@ -53,6 +53,10 @@ if(BUILD_TESTING)
     add_executable(test_integration tests/test_integration.c)
     target_link_libraries(test_integration PRIVATE unishop)
     add_test(NAME test_integration COMMAND test_integration)
+
+    add_executable(test_memory tests/test_memory.c)
+    target_link_libraries(test_memory PRIVATE unishop)
+    add_test(NAME test_memory COMMAND test_memory)
 endif()
 
 if(BUILD_FUZZERS)

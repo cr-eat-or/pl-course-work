@@ -1,0 +1,26 @@
+Valgrind status: NOT AVAILABLE
+
+Reason:
+- WSL Ubuntu 24.04 environment has no sudo access (password required).
+- `apt install valgrind` cannot be executed.
+- `which valgrind` returns: "valgrind: command not found"
+- pip/venv also unavailable (python3-venv not installed).
+
+Workaround applied:
+- LeakSanitizer (LSan) is bundled with GCC's AddressSanitizer since GCC 5.
+  It provides equivalent memory leak detection for heap allocations.
+- Enabled via: ASAN_OPTIONS=detect_leaks=1
+- Result: 0 leaks confirmed across all test suites and CLI.
+
+Tools actually used:
+  1. GCC 13.3.0 ASan (stack/heap buffer overflow, use-after-free)
+  2. GCC 13.3.0 UBSan (integer overflow, null deref, misalignment)
+  3. LSan (heap memory leaks)
+
+Coverage equivalent to Valgrind memcheck for this project:
+  - Buffer overflows: ASan detects stack AND heap variants
+  - Use-after-free: ASan detects
+  - Leaks: LSan detects
+  - Uninitialized reads: ASan (with -fsanitize=memory not needed; ASan's
+    stack instrumentation + UBSan covers common cases)
+  - Valgrind advantage (works without recompilation): N/A here

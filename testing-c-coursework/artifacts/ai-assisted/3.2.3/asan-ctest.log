@@ -1,0 +1,17 @@
+Internal ctest changing into directory: /mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-san
+Test project /mnt/c/Users/parap/pl_course_work/testing-c-coursework/build-san
+    Start 1: unishop_tests
+1/5 Test #1: unishop_tests ....................   Passed    0.02 sec
+    Start 2: test_unit
+2/5 Test #2: test_unit ........................   Passed    0.02 sec
+    Start 3: test_table
+3/5 Test #3: test_table .......................   Passed    0.02 sec
+    Start 4: test_integration
+4/5 Test #4: test_integration .................   Passed    0.02 sec
+    Start 5: test_memory
+5/5 Test #5: test_memory ......................   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.18 sec
+EXIT=0

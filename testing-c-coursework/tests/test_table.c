@@ -106,26 +106,27 @@ typedef struct {
     const char *op;
     int expected_rc;
     us_order_status_t expected_status;
+    int expected_stock;
 } order_state_case_t;
 
 static void test_table_order_states(void) {
     static const order_state_case_t cases[] = {
         /* NEW */
-        {US_ORDER_NEW,      "pay",    US_OK,        US_ORDER_PAID},
-        {US_ORDER_NEW,      "ship",   US_ERR_STATE, US_ORDER_NEW},
-        {US_ORDER_NEW,      "cancel", US_OK,        US_ORDER_CANCELLED},
+        {US_ORDER_NEW,      "pay",    US_OK,        US_ORDER_PAID,     50},
+        {US_ORDER_NEW,      "ship",   US_ERR_STATE, US_ORDER_NEW,      50},
+        {US_ORDER_NEW,      "cancel", US_OK,        US_ORDER_CANCELLED,51},
         /* PAID */
-        {US_ORDER_PAID,     "pay",    US_ERR_STATE, US_ORDER_PAID},
-        {US_ORDER_PAID,     "ship",   US_OK,        US_ORDER_SHIPPED},
-        {US_ORDER_PAID,     "cancel", US_ERR_STATE, US_ORDER_PAID},
+        {US_ORDER_PAID,     "pay",    US_ERR_STATE, US_ORDER_PAID,     50},
+        {US_ORDER_PAID,     "ship",   US_OK,        US_ORDER_SHIPPED,  50},
+        {US_ORDER_PAID,     "cancel", US_ERR_STATE, US_ORDER_PAID,     50},
         /* SHIPPED */
-        {US_ORDER_SHIPPED,  "pay",    US_ERR_STATE, US_ORDER_SHIPPED},
-        {US_ORDER_SHIPPED,  "ship",   US_ERR_STATE, US_ORDER_SHIPPED},
-        {US_ORDER_SHIPPED,  "cancel", US_ERR_STATE, US_ORDER_SHIPPED},
+        {US_ORDER_SHIPPED,  "pay",    US_ERR_STATE, US_ORDER_SHIPPED,  50},
+        {US_ORDER_SHIPPED,  "ship",   US_ERR_STATE, US_ORDER_SHIPPED,  50},
+        {US_ORDER_SHIPPED,  "cancel", US_ERR_STATE, US_ORDER_SHIPPED,  50},
         /* CANCELLED */
-        {US_ORDER_CANCELLED,"pay",    US_ERR_STATE, US_ORDER_CANCELLED},
-        {US_ORDER_CANCELLED,"ship",   US_ERR_STATE, US_ORDER_CANCELLED},
-        {US_ORDER_CANCELLED,"cancel", US_ERR_STATE, US_ORDER_CANCELLED},
+        {US_ORDER_CANCELLED,"pay",    US_ERR_STATE, US_ORDER_CANCELLED,50},
+        {US_ORDER_CANCELLED,"ship",   US_ERR_STATE, US_ORDER_CANCELLED,50},
+        {US_ORDER_CANCELLED,"cancel", US_ERR_STATE, US_ORDER_CANCELLED,50},
     };
     size_t i;
     for (i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
@@ -150,6 +151,7 @@ static void test_table_order_states(void) {
         }
         MT_ASSERT_INT_EQ(cases[i].expected_rc, rc);
         MT_ASSERT_INT_EQ((int)cases[i].expected_status, (int)order.status);
+        MT_ASSERT_INT_EQ(cases[i].expected_stock, p.stock);
     }
 }
 

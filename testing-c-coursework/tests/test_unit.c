@@ -36,6 +36,17 @@ static void test_unit_product_init_negative_stock(void) {
     MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_product_init(&p, "A", "N", 100, -1));
 }
 
+static void test_unit_negative_price_rejected(void) {
+    us_product_t p;
+    static const uint8_t negative[] = "A,Item,-1,2";
+    static const uint8_t zero[] = "A,Item,0,2";
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT, us_product_init(&p, "A", "Item", -1, 2));
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT,
+                     us_parse_product_line(negative, sizeof(negative) - 1, &p));
+    MT_ASSERT_INT_EQ(US_OK, us_parse_product_line(zero, sizeof(zero) - 1, &p));
+    MT_ASSERT_INT_EQ(0, p.price_cents);
+}
+
 static void test_unit_product_init_oversized_sku(void) {
     us_product_t p;
     MT_ASSERT_TRUE(us_product_init(&p, "TOO_LONG_SKU_1234567890", "N", 100, 1) != US_OK);
@@ -440,6 +451,7 @@ int main(void) {
     MT_RUN(test_unit_product_init_empty_sku_rejected);
     MT_RUN(test_unit_product_init_null_args);
     MT_RUN(test_unit_product_init_negative_stock);
+    MT_RUN(test_unit_negative_price_rejected);
     MT_RUN(test_unit_product_init_oversized_sku);
     MT_RUN(test_unit_product_reserve_normal);
     MT_RUN(test_unit_product_reserve_all_stock);

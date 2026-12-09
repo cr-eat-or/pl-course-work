@@ -1,0 +1,12 @@
+== Root cause: negative price_cents ==
+7 unique crash inputs (all reason=100 = property violation, NOT ASan crash)
+Root cause: us_product_init does not reject negative price_cents (§2.1.4)
+Fix applied: added "price_cents < 0" check in product.c:8
+
+AB,Item,-890,10
+X,Item,-2650,250
+X,Fallback,-2746,154
+AB,Fallback,-3066,834
+AB,Product Name,-4474,426
+X,A very long name that goes on,-1082,818
+AB,A very long name that goes on,-3322,578

@@ -60,11 +60,19 @@ if(BUILD_TESTING)
 endif()
 
 if(BUILD_FUZZERS)
-    if(NOT CMAKE_C_COMPILER_ID MATCHES "Clang")
-        message(FATAL_ERROR "BUILD_FUZZERS requires Clang")
+    target_compile_options(unishop PUBLIC -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined)
+    target_link_options(unishop PUBLIC -fsanitize=address,undefined)
+
+    add_executable(fuzz_driver
+        fuzz/driver.c
+        fuzz/fuzz_import.c
+    )
+    target_link_libraries(fuzz_driver PRIVATE unishop)
+
+    add_executable(gen_seed fuzz/gen_seed.c)
+
+    if(CMAKE_C_COMPILER_ID MATCHES "Clang")
+        target_compile_options(fuzz_driver PRIVATE -g -O1 -fsanitize=fuzzer)
+        target_link_options(fuzz_driver PRIVATE -fsanitize=fuzzer)
     endif()
-    add_executable(fuzz_import fuzz/fuzz_import.c)
-    target_link_libraries(fuzz_import PRIVATE unishop)
-    target_compile_options(fuzz_import PRIVATE -g -O1 -fsanitize=fuzzer,address,undefined)
-    target_link_options(fuzz_import PRIVATE -fsanitize=fuzzer,address,undefined)
 endif()

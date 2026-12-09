@@ -1,0 +1,17 @@
+Loaded 20 corpus entries from corpus/
+Fuzz driver: pid=10530, seed=1796800653, max_iters=1000000, timeout=900s
+Progress: 100000 iters, 0 crashes, 88s elapsed
+Progress: 200000 iters, 0 crashes, 173s elapsed
+Progress: 300000 iters, 0 crashes, 283s elapsed
+Progress: 400000 iters, 0 crashes, 398s elapsed
+Progress: 500000 iters, 0 crashes, 523s elapsed
+Progress: 600000 iters, 0 crashes, 663s elapsed
+Progress: 700000 iters, 0 crashes, 773s elapsed
+Progress: 800000 iters, 0 crashes, 886s elapsed
+TIMEOUT reached at iteration 811416
+DONE: iterations=811416, crashes=0, time=900s
+
+Compiler: GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+Sanitizers: ASan + UBSan (applied to unishop library AND fuzz_driver)
+Corpus: 20 seed entries loaded (including 016_null_bytes.csv with embedded \0)
+Strategy mix: 25% structured, 25% random, 50% corpus-mutation

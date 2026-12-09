@@ -446,6 +446,60 @@ static void test_unit_pricing_unknown_coupon(void) {
     MT_ASSERT_INT_EQ(0, price.discount);
 }
 
+/* Границы, выявленные при мутационном тестировании. */
+static void test_auth_lock_duration_boundary(void) {
+    us_auth_t auth;
+    int i;
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "bob", "pass1234", "b@x.com"));
+    for (i = 0; i < 5; ++i)
+        MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_login(&auth, "bob", "wrong123", 1000 + i));
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_login(&auth, "bob", "pass1234", 1603));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_login(&auth, "bob", "pass1234", 1604));
+}
+
+static void test_auth_reset_expiry_boundaries(void) {
+    us_auth_t auth;
+    char token[US_TOKEN_MAX];
+    us_auth_init(&auth);
+    MT_ASSERT_INT_EQ(US_OK, us_auth_register(&auth, "bob", "pass1234", "b@x.com"));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_issue_reset(&auth, "bob", 1000, token, sizeof(token)));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_reset_password(&auth, "bob", token, "newpass123", 1900));
+    MT_ASSERT_INT_EQ(US_OK, us_auth_issue_reset(&auth, "bob", 1000, token, sizeof(token)));
+    MT_ASSERT_INT_EQ(US_ERR_AUTH, us_auth_reset_password(&auth, "bob", token, "other123", 1901));
+}
+
+static void test_repo_load_full_capacity(void) {
+    us_repository_t original, loaded;
+    us_product_t product;
+    size_t i;
+    char sku[US_SKU_MAX];
+    const char *path = "test_repo_full.bin";
+    us_repository_init(&original);
+    for (i = 0; i < US_PRODUCTS_MAX; ++i) {
+        snprintf(sku, sizeof(sku), "S%u", (unsigned)i);
+        MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, sku, "Item", 100, 1));
+        MT_ASSERT_INT_EQ(US_OK, us_repository_put(&original, &product));
+    }
+    MT_ASSERT_INT_EQ(US_OK, us_repository_save(&original, path));
+    MT_ASSERT_INT_EQ(US_OK, us_repository_load(&loaded, path));
+    remove(path);
+    MT_ASSERT_INT_EQ(US_PRODUCTS_MAX, loaded.count);
+    MT_ASSERT_TRUE(us_repository_find(&loaded, sku) != NULL);
+}
+
+static void test_pricing_maximum_tax(void) {
+    us_cart_t cart;
+    us_product_t product;
+    us_price_t price;
+    us_cart_init(&cart);
+    MT_ASSERT_INT_EQ(US_OK, us_product_init(&product, "A", "Item", 10000, 1));
+    MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &product, 1));
+    MT_ASSERT_INT_EQ(US_OK, us_calculate_total(&cart, NULL, 0, 10000, &price));
+    MT_ASSERT_INT_EQ(10000, price.tax);
+    MT_ASSERT_INT_EQ(20000, price.total);
+}
+
 int main(void) {
     MT_RUN(test_unit_product_init_normal);
     MT_RUN(test_unit_product_init_empty_sku_rejected);
@@ -498,5 +552,9 @@ int main(void) {
     MT_RUN(test_unit_auth_reset_no_token);
     MT_RUN(test_unit_auth_reset_wrong_token);
     MT_RUN(test_unit_pricing_unknown_coupon);
+    MT_RUN(test_auth_lock_duration_boundary);
+    MT_RUN(test_auth_reset_expiry_boundaries);
+    MT_RUN(test_repo_load_full_capacity);
+    MT_RUN(test_pricing_maximum_tax);
     return MT_RESULT();
 }

@@ -1,0 +1,116 @@
+{
+  "baseline": {
+    "returncode": 0,
+    "output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................   Passed    0.00 sec\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   0.02 sec\n"
+  },
+  "mutants": [
+    {
+      "id": "reserve_boundary",
+      "file": "src/product.c",
+      "old": "quantity > product->stock",
+      "new": "quantity >= product->stock",
+      "line": 29,
+      "status": "killed",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................***Failed    0.00 sec\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_unit.c:67: assertion failed: (long long)(US_OK) == (long long)(us_product_reserve(&p, 5))\n[PASS] test_unit_product_init_normal\n[PASS] test_unit_product_init_empty_sku_rejected\n[PASS] test_unit_product_init_null_args\n[PASS] test_unit_product_init_negative_stock\n[PASS] test_unit_negative_price_rejected\n[PASS] test_unit_product_init_oversized_sku\n[PASS] test_unit_product_reserve_normal\n[FAIL] test_unit_product_reserve_all_stock\n[PASS] test_unit_product_reserve_exceeds\n[PASS] test_unit_product_reserve_negative\n[PASS] test_unit_product_release_normal\n[PASS] test_unit_product_release_negative_rejected\n[PASS] test_unit_cart_add_new_item\n[PASS] test_unit_cart_add_duplicate_increments\n[PASS] test_unit_cart_add_at_capacity\n[PASS] test_unit_cart_remove_existing\n[PASS] test_unit_cart_remove_missing_idempotent\n[PASS] test_unit_cart_subtotal_null\n[PASS] test_unit_cart_clear\n[PASS] test_unit_auth_register_valid\n[PASS] test_unit_auth_register_password_exactly_8\n[PASS] test_unit_auth_register_password_too_short\n[PASS] test_unit_auth_register_dup_case_insensitive\n[PASS] test_unit_auth_login_correct\n[PASS] test_unit_auth_login_wrong\n[PASS] test_unit_auth_issue_reset\n[PASS] test_unit_auth_reset_expired\n[PASS] test_unit_repo_put_find\n[PASS] test_unit_repo_put_at_capacity\n[PASS] test_unit_repo_search\n[PASS] test_unit_repo_put_update_existing\n[PASS] test_unit_auth_login_lock_after_5\n[PASS] test_unit_auth_reset_password_success\n[PASS] test_unit_auth_reset_token_single_use\n[PASS] test_unit_auth_issue_reset_not_found\n[PASS] test_unit_order_create_null\n[PASS] test_unit_order_pay_null\n[PASS] test_unit_order_ship_null\n[PASS] test_unit_order_cancel_null\n[PASS] test_unit_repo_null_args\n[PASS] test_unit_repo_save_load_null\n[PASS] test_unit_repo_load_missing_file\n[PASS] test_unit_export_csv_null\n[PASS] test_unit_backup_null\n[PASS] test_unit_backup_nonexistent_src\n[PASS] test_unit_parse_null\n[PASS] test_unit_cart_add_null_args\n[PASS] test_unit_repo_search_null_results\n[PASS] test_unit_auth_reset_no_token\n[PASS] test_unit_auth_reset_wrong_token\n[PASS] test_unit_pricing_unknown_coupon\n51 tests, 1 failures\n\n    Start 3: test_table\n3/5 Test #3: test_table .......................***Failed    0.01 sec\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_table.c:64: assertion failed: (long long)(cases[i].expected_rc) == (long long)(rc)\n[PASS] test_table_product_init\n[FAIL] test_table_product_reserve\n[PASS] test_table_pricing\n[PASS] test_table_order_states\n[PASS] test_table_auth_register_passwords\n[PASS] test_table_parse_product_line\n[PASS] test_table_repository\n[PASS] test_table_shipping_boundary\n8 tests, 1 failures\n\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n60% tests passed, 2 tests failed out of 5\n\nTotal Test time (real) =   0.02 sec\n\nThe following tests FAILED:\n\t  2 - test_unit (Failed)\n\t  3 - test_table (Failed)\nErrors while running CTest\n"
+    },
+    {
+      "id": "negative_price",
+      "file": "src/product.c",
+      "old": "stock < 0 || price_cents < 0",
+      "new": "stock < 0",
+      "line": 8,
+      "status": "killed",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................***Failed    0.01 sec\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_unit.c:43: assertion failed: (long long)(US_ERR_ARGUMENT) == (long long)(us_product_init(&p, \"A\", \"Item\", -1, 2))\n[PASS] test_unit_product_init_normal\n[PASS] test_unit_product_init_empty_sku_rejected\n[PASS] test_unit_product_init_null_args\n[PASS] test_unit_product_init_negative_stock\n[FAIL] test_unit_negative_price_rejected\n[PASS] test_unit_product_init_oversized_sku\n[PASS] test_unit_product_reserve_normal\n[PASS] test_unit_product_reserve_all_stock\n[PASS] test_unit_product_reserve_exceeds\n[PASS] test_unit_product_reserve_negative\n[PASS] test_unit_product_release_normal\n[PASS] test_unit_product_release_negative_rejected\n[PASS] test_unit_cart_add_new_item\n[PASS] test_unit_cart_add_duplicate_increments\n[PASS] test_unit_cart_add_at_capacity\n[PASS] test_unit_cart_remove_existing\n[PASS] test_unit_cart_remove_missing_idempotent\n[PASS] test_unit_cart_subtotal_null\n[PASS] test_unit_cart_clear\n[PASS] test_unit_auth_register_valid\n[PASS] test_unit_auth_register_password_exactly_8\n[PASS] test_unit_auth_register_password_too_short\n[PASS] test_unit_auth_register_dup_case_insensitive\n[PASS] test_unit_auth_login_correct\n[PASS] test_unit_auth_login_wrong\n[PASS] test_unit_auth_issue_reset\n[PASS] test_unit_auth_reset_expired\n[PASS] test_unit_repo_put_find\n[PASS] test_unit_repo_put_at_capacity\n[PASS] test_unit_repo_search\n[PASS] test_unit_repo_put_update_existing\n[PASS] test_unit_auth_login_lock_after_5\n[PASS] test_unit_auth_reset_password_success\n[PASS] test_unit_auth_reset_token_single_use\n[PASS] test_unit_auth_issue_reset_not_found\n[PASS] test_unit_order_create_null\n[PASS] test_unit_order_pay_null\n[PASS] test_unit_order_ship_null\n[PASS] test_unit_order_cancel_null\n[PASS] test_unit_repo_null_args\n[PASS] test_unit_repo_save_load_null\n[PASS] test_unit_repo_load_missing_file\n[PASS] test_unit_export_csv_null\n[PASS] test_unit_backup_null\n[PASS] test_unit_backup_nonexistent_src\n[PASS] test_unit_parse_null\n[PASS] test_unit_cart_add_null_args\n[PASS] test_unit_repo_search_null_results\n[PASS] test_unit_auth_reset_no_token\n[PASS] test_unit_auth_reset_wrong_token\n[PASS] test_unit_pricing_unknown_coupon\n51 tests, 1 failures\n\n    Start 3: test_table\n3/5 Test #3: test_table .......................   Passed    0.01 sec\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.01 sec\n\n80% tests passed, 1 tests failed out of 5\n\nTotal Test time (real) =   0.03 sec\n\nThe following tests FAILED:\n\t  2 - test_unit (Failed)\nErrors while running CTest\n"
+    },
+    {
+      "id": "coupon_boundary",
+      "file": "src/pricing.c",
+      "old": "out->subtotal >= 10000",
+      "new": "out->subtotal > 10000",
+      "line": 13,
+      "status": "killed",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................***Failed    0.00 sec\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_table.c:98: assertion failed: (long long)(cases[i].expect_total) == (long long)(price.total)\n[PASS] test_table_product_init\n[PASS] test_table_product_reserve\n[FAIL] test_table_pricing\n[PASS] test_table_order_states\n[PASS] test_table_auth_register_passwords\n[PASS] test_table_parse_product_line\n[PASS] test_table_repository\n[PASS] test_table_shipping_boundary\n8 tests, 1 failures\n\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n80% tests passed, 1 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n\nThe following tests FAILED:\n\t  3 - test_table (Failed)\nErrors while running CTest\n"
+    },
+    {
+      "id": "shipping_boundary",
+      "file": "src/pricing.c",
+      "old": "discounted >= 5000 ? 0 : 499",
+      "new": "discounted > 5000 ? 0 : 499",
+      "line": 27,
+      "status": "killed",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................***Failed    0.00 sec\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_table.c:98: assertion failed: (long long)(cases[i].expect_total) == (long long)(price.total)\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_table.c:261: assertion failed: (long long)(0) == (long long)(price.shipping)\n[PASS] test_table_product_init\n[PASS] test_table_product_reserve\n[FAIL] test_table_pricing\n[PASS] test_table_order_states\n[PASS] test_table_auth_register_passwords\n[PASS] test_table_parse_product_line\n[PASS] test_table_repository\n[FAIL] test_table_shipping_boundary\n8 tests, 2 failures\n\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n80% tests passed, 1 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n\nThe following tests FAILED:\n\t  3 - test_table (Failed)\nErrors while running CTest\n"
+    },
+    {
+      "id": "discount_cap_equivalent",
+      "file": "src/pricing.c",
+      "old": "out->discount > out->subtotal",
+      "new": "out->discount >= out->subtotal",
+      "line": 18,
+      "status": "survived",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................   Passed    0.00 sec\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n"
+    },
+    {
+      "id": "lock_duration",
+      "file": "src/auth.c",
+      "old": "user->locked_until = now + 600",
+      "new": "user->locked_until = now + 601",
+      "line": 94,
+      "status": "survived",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................   Passed    0.00 sec\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n"
+    },
+    {
+      "id": "reset_duration",
+      "file": "src/auth.c",
+      "old": "user->reset_expires = now + 900",
+      "new": "user->reset_expires = now + 901",
+      "line": 115,
+      "status": "survived",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................   Passed    0.00 sec\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n"
+    },
+    {
+      "id": "reset_expiry_boundary",
+      "file": "src/auth.c",
+      "old": "now > user->reset_expires",
+      "new": "now >= user->reset_expires",
+      "line": 129,
+      "status": "survived",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................   Passed    0.00 sec\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n"
+    },
+    {
+      "id": "cart_zero_quantity",
+      "file": "src/cart.c",
+      "old": "if (!cart || !product || quantity < 0)",
+      "new": "if (!cart || !product || quantity <= 0)",
+      "line": 13,
+      "status": "survived",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................   Passed    0.00 sec\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n"
+    },
+    {
+      "id": "load_full_capacity",
+      "file": "src/storage.c",
+      "old": "if (tmp.count > US_PRODUCTS_MAX)",
+      "new": "if (tmp.count >= US_PRODUCTS_MAX)",
+      "line": 105,
+      "status": "survived",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................   Passed    0.00 sec\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n"
+    },
+    {
+      "id": "tax_maximum",
+      "file": "src/pricing.c",
+      "old": "tax_basis_points > 10000",
+      "new": "tax_basis_points >= 10000",
+      "line": 8,
+      "status": "survived",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................   Passed    0.00 sec\n    Start 3: test_table\n3/5 Test #3: test_table .......................   Passed    0.00 sec\n    Start 4: test_integration\n4/5 Test #4: test_integration .................   Passed    0.00 sec\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n"
+    },
+    {
+      "id": "reserve_amount",
+      "file": "src/product.c",
+      "old": "product->stock -= quantity",
+      "new": "product->stock -= quantity + 1",
+      "line": 32,
+      "status": "killed",
+      "test_output": "Internal ctest changing into directory: /tmp/unishop-mutation-qnok5ovx/project/build\nTest project /tmp/unishop-mutation-qnok5ovx/project/build\n    Start 1: unishop_tests\n1/5 Test #1: unishop_tests ....................   Passed    0.00 sec\n    Start 2: test_unit\n2/5 Test #2: test_unit ........................***Failed    0.00 sec\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_unit.c:61: assertion failed: (long long)(7) == (long long)(p.stock)\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_unit.c:68: assertion failed: (long long)(0) == (long long)(p.stock)\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_unit.c:91: assertion failed: (long long)(4) == (long long)(p.stock)\n[PASS] test_unit_product_init_normal\n[PASS] test_unit_product_init_empty_sku_rejected\n[PASS] test_unit_product_init_null_args\n[PASS] test_unit_product_init_negative_stock\n[PASS] test_unit_negative_price_rejected\n[PASS] test_unit_product_init_oversized_sku\n[FAIL] test_unit_product_reserve_normal\n[FAIL] test_unit_product_reserve_all_stock\n[PASS] test_unit_product_reserve_exceeds\n[PASS] test_unit_product_reserve_negative\n[FAIL] test_unit_product_release_normal\n[PASS] test_unit_product_release_negative_rejected\n[PASS] test_unit_cart_add_new_item\n[PASS] test_unit_cart_add_duplicate_increments\n[PASS] test_unit_cart_add_at_capacity\n[PASS] test_unit_cart_remove_existing\n[PASS] test_unit_cart_remove_missing_idempotent\n[PASS] test_unit_cart_subtotal_null\n[PASS] test_unit_cart_clear\n[PASS] test_unit_auth_register_valid\n[PASS] test_unit_auth_register_password_exactly_8\n[PASS] test_unit_auth_register_password_too_short\n[PASS] test_unit_auth_register_dup_case_insensitive\n[PASS] test_unit_auth_login_correct\n[PASS] test_unit_auth_login_wrong\n[PASS] test_unit_auth_issue_reset\n[PASS] test_unit_auth_reset_expired\n[PASS] test_unit_repo_put_find\n[PASS] test_unit_repo_put_at_capacity\n[PASS] test_unit_repo_search\n[PASS] test_unit_repo_put_update_existing\n[PASS] test_unit_auth_login_lock_after_5\n[PASS] test_unit_auth_reset_password_success\n[PASS] test_unit_auth_reset_token_single_use\n[PASS] test_unit_auth_issue_reset_not_found\n[PASS] test_unit_order_create_null\n[PASS] test_unit_order_pay_null\n[PASS] test_unit_order_ship_null\n[PASS] test_unit_order_cancel_null\n[PASS] test_unit_repo_null_args\n[PASS] test_unit_repo_save_load_null\n[PASS] test_unit_repo_load_missing_file\n[PASS] test_unit_export_csv_null\n[PASS] test_unit_backup_null\n[PASS] test_unit_backup_nonexistent_src\n[PASS] test_unit_parse_null\n[PASS] test_unit_cart_add_null_args\n[PASS] test_unit_repo_search_null_results\n[PASS] test_unit_auth_reset_no_token\n[PASS] test_unit_auth_reset_wrong_token\n[PASS] test_unit_pricing_unknown_coupon\n51 tests, 3 failures\n\n    Start 3: test_table\n3/5 Test #3: test_table .......................***Failed    0.00 sec\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_table.c:65: assertion failed: (long long)(cases[i].expected_stock_after) == (long long)(p.stock)\n[PASS] test_table_product_init\n[FAIL] test_table_product_reserve\n[PASS] test_table_pricing\n[PASS] test_table_order_states\n[PASS] test_table_auth_register_passwords\n[PASS] test_table_parse_product_line\n[PASS] test_table_repository\n[PASS] test_table_shipping_boundary\n8 tests, 1 failures\n\n    Start 4: test_integration\n4/5 Test #4: test_integration .................***Failed    0.00 sec\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_integration.c:24: assertion failed: (long long)(4) == (long long)(p.stock)\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_integration.c:41: assertion failed: (long long)(7) == (long long)(p.stock)\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_integration.c:60: assertion failed: (long long)(5) == (long long)(p1.stock)\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_integration.c:116: assertion failed: (long long)(18) == (long long)(p.stock)\n/tmp/unishop-mutation-qnok5ovx/project/tests/test_integration.c:173: assertion failed: (long long)(10) == (long long)(p.stock)\n[FAIL] test_int_order_lifecycle_happy\n[FAIL] test_int_order_cancel_restores_stock\n[FAIL] test_int_order_create_rollback\n[PASS] test_int_cart_pricing_with_promo\n[PASS] test_int_storage_roundtrip\n[FAIL] test_int_auth_then_order\n[PASS] test_int_export_csv_success\n[PASS] test_int_backup_file_success\n[FAIL] test_int_order_pricing_rollback\n9 tests, 5 failures\n\n    Start 5: test_memory\n5/5 Test #5: test_memory ......................   Passed    0.00 sec\n\n40% tests passed, 3 tests failed out of 5\n\nTotal Test time (real) =   0.01 sec\n\nThe following tests FAILED:\n\t  2 - test_unit (Failed)\n\t  3 - test_table (Failed)\n\t  4 - test_integration (Failed)\nErrors while running CTest\n"
+    }
+  ]
+}

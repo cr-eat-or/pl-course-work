@@ -1,0 +1,30 @@
+|1|product.c|GT→GEQ boundary in reserve|killed|quantity > product->stock → quantity >= product->stock|
+|2|product.c|Remove price check|killed|stock < 0 || price_cents < 0 → stock < 0|
+|3|cart.c|GEQ→GT boundary in cart capacity|killed|cart->count >= US_CART_MAX → cart->count > US_CART_MAX|
+|4|pricing.c|SAVE10 threshold GEQ→GT|killed|>= 10000 → > 10000|
+|5|pricing.c|Shipping free GEQ→GT|killed|>= 5000 ? 0 : 499 → > 5000 ? 0 : 499|
+|6|pricing.c|Discount cap GT→GEQ|killed|out->discount > out->subtotal → out->discount >= out->subtotal|
+|7|order.c|Pay guard inverted|killed|!= US_ORDER_NEW → == US_ORDER_NEW|
+|8|order.c|Ship guard inverted|killed|!= US_ORDER_PAID → == US_ORDER_PAID|
+|9|auth.c|Password length boundary|killed|< 8 → <= 8|
+|10|auth.c|Lock threshold GEQ→GT|killed|>= 5 → > 5|
+|11|storage.c|Repo capacity GEQ→GT|killed|>= US_PRODUCTS_MAX → > US_PRODUCTS_MAX|
+|12|storage.c|Search capacity LT→LE|killed|found < capacity → found <= capacity|
+|13|pricing.c|VIP 5%→4.76% (off-by-one divisor)|killed|discounted / 20 → discounted / 21|
+|14|pricing.c|SAVE10 10%→9.09% (off-by-one divisor)|killed|subtotal / 10 → subtotal / 11|
+|15|pricing.c|Tax divisor off-by-one|killed|* tax_basis_points / 10000 → * tax_basis_points / 10001|
+|16|auth.c|Lock duration off-by-one|killed|now + 600 → now + 601|
+|17|auth.c|Reset TTL off-by-one|killed|now + 900 → now + 901|
+|18|cart.c|Cart add: increment→set|killed|lines[i].quantity += quantity → lines[i].quantity = quantity|
+|19|order.c|Cancel guard NEW→PAID|killed|status != US_ORDER_NEW → status != US_ORDER_PAID|
+|20|product.c|Reserve off-by-one|killed|product->stock -= quantity → product->stock -= quantity + 1|
+|21|files.c|Parse GEQ→GT size check|killed|size >= sizeof(buffer) → size > sizeof(buffer)|
+|22|pricing.c|Shipping cost +1|killed|499 → 500|
+|23|auth.c|Users max GEQ→GT (untested overflow)|killed|if (auth->count >= US_USERS_MAX) → if (auth->count > US_USERS_MAX)|
+|24|storage.c|Save error guard inverted (untested fopen fail)|skipped|-|
+|25|files.c|Path GEQ→GT (untested snprintf truncation)|killed|if (len < 0 || (size_t)len >= sizeof(path)) → if (len < 0 || (size_t)len > sizeof(path))|
+|26|auth.c|Token size check LT→LE (boundary)|killed|token_size < US_TOKEN_MAX → token_size <= US_TOKEN_MAX|
+|27|cart.c|Cart add quantity <0 → <=0 (rejects qty=0)|killed|if (!cart || !product || quantity < 0) → if (!cart || !product || quantity <= 0)|
+|28|product.c|Reserve qty <0 → <=0 (rejects qty=0)|killed|if (!product || quantity < 0) → if (!product || quantity <= 0)|
+|29|storage.c|Load validation GT→GEQ|killed|if (tmp.count > US_PRODUCTS_MAX) → if (tmp.count >= US_PRODUCTS_MAX)|
+|30|pricing.c|Tax bp upper GT→GEQ (10000 valid)|killed|if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) → if (!cart || !out || tax_basis_points < 0 || tax_basis_points >= 10000)|
